@@ -415,7 +415,7 @@ def test_local_model_selection_by_env_variable(asr_env, monkeypatch, model_name)
     created = []
 
     class FakeTranscriber:
-        def __init__(self, model, offline=True, vad_filter=True, vad_parameters=None):
+        def __init__(self, model, offline=True, vad_filter=True, vad_parameters=None, threads=4):
             self.model = model
             self.offline = offline
             self.vad_filter = vad_filter
