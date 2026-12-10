@@ -148,10 +148,10 @@ apps/web/spikes/vision/datasets/predictions/
 supabase/signing_keys.json
 
 # Pruebas de carga: claves de Supabase local y escenario generado (tokens)
-loadtests/.datos/
-loadtests/.venv/
-loadtests/resultados/
+tests/carga/.datos/
+tests/carga/.venv/
+tests/carga/resultados/
 
 # Resultados crudos de las baterías de pruebas (los informes van en PDF aparte).
 pruebas-out/
-pruebas/**/capturas*/
+tests/**/capturas*/
