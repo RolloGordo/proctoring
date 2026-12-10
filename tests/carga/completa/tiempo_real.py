@@ -202,7 +202,7 @@ async def estudiante(
         "POST",
         f"/exam/{sid}/enroll",
         tok,
-        {"accepts_supervision": True},
+        {"accepts_supervision": True, "access_code": examen["codigo"]},
     )
     # Espera a que el docente lo admita (lo sabrá por Realtime; aquí basta mirar el dict).
     while yo["id"] not in admisiones_vistas and time.monotonic() < hasta:

@@ -190,7 +190,7 @@ def test_cn16_examen_terminado(c: httpx.Client, docente: Persona) -> None:
     e = crear_examen(docente, inicio=inicio, duracion=60, tolerancia=0)
     p = persona()
     r1 = c.post("/sessions/join", headers=p.h, json={"access_code": e.codigo})
-    r2 = c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True})
+    r2 = c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True, "access_code": e.codigo})
     assert r1.status_code >= 400 or not r1.json()["can_enter_now"]
     assert r2.status_code >= 400
 
@@ -201,7 +201,7 @@ def test_cn17_examen_cancelado(c: httpx.Client, docente: Persona) -> None:
     assert c.post(f"/sessions/{e.id}/cancel", headers=docente.h).status_code in (200, 204)
     p = persona()
     c.post("/sessions/join", headers=p.h, json={"access_code": e.codigo})
-    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True}).status_code >= 400
+    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True, "access_code": e.codigo}).status_code >= 400
 
 
 def test_cn18_consentimiento_obligatorio(c: httpx.Client, docente: Persona) -> None:
@@ -210,8 +210,8 @@ def test_cn18_consentimiento_obligatorio(c: httpx.Client, docente: Persona) -> N
     p = persona()
     c.post("/sessions/join", headers=p.h, json={"access_code": e.codigo})
     assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={}).status_code == 422
-    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": False}).status_code >= 400
-    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True}).status_code in (200, 201)
+    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": False, "access_code": e.codigo}).status_code >= 400
+    assert c.post(f"/exam/{e.id}/enroll", headers=p.h, json={"accepts_supervision": True, "access_code": e.codigo}).status_code in (200, 201)
 
 
 def test_cn19_limite_intentos_codigo(c: httpx.Client) -> None:

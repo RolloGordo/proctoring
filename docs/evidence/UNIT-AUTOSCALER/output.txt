@@ -1,0 +1,15 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- $HOME\AppData\Local\uv\cache\builds-v0\.tmphC1sVu\Scripts\python.exe
+rootdir: $REPO\deploy\autoescalado
+collecting ... collected 7 items
+
+test_autoescalador.py::test_una_rafaga_corta_no_sube PASSED              [ 14%]
+test_autoescalador.py::test_carga_sostenida_sube_una PASSED              [ 28%]
+test_autoescalador.py::test_espera_tras_subir_antes_de_volver_a_subir PASSED [ 42%]
+test_autoescalador.py::test_no_pasa_del_maximo PASSED                    [ 57%]
+test_autoescalador.py::test_baja_solo_tras_rato_largo_en_calma PASSED    [ 71%]
+test_autoescalador.py::test_un_pico_en_la_calma_impide_bajar PASSED      [ 85%]
+test_autoescalador.py::test_no_baja_del_minimo_y_repone_si_falta PASSED  [100%]
+
+- generated xml file: $REPO\docs\evidence\UNIT-AUTOSCALER\junit.xml -
+============================== 7 passed in 0.07s ==============================

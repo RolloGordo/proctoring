@@ -70,7 +70,9 @@ def preparar_estudiantes(esc: dict[str, Any]) -> list[dict[str, Any]]:
                     "/sessions/join", headers=h, json={"access_code": e["codigo"]}
                 ).raise_for_status()
                 r = api.post(
-                    f"/exam/{e['id']}/enroll", headers=h, json={"accepts_supervision": True}
+                    f"/exam/{e['id']}/enroll",
+                    headers=h,
+                    json={"accepts_supervision": True, "access_code": e["codigo"]},
                 )
                 if r.status_code >= 400 and "ya" not in r.text.lower():
                     r.raise_for_status()

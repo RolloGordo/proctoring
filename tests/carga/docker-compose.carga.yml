@@ -12,6 +12,7 @@ name: carga
 services:
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -22,6 +23,9 @@ services:
   api:
     build:
       context: ../../services/api
+    # Como Swarm en producción: si el proceso muere, Docker lo levanta otra vez.
+    # La prueba de disponibilidad (disponibilidad.py) mide cuánto tarda.
+    restart: unless-stopped
     # Sin container_name ni ports: así `--scale api=N` puede crear N copias.
     env_file:
       - .datos/api.env

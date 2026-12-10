@@ -135,7 +135,7 @@ class Estudiante(HttpUser):
         )
         with self.client.post(
             f"/api/v1/exam/{self.sid}/enroll",
-            json={"accepts_supervision": True},
+            json={"accepts_supervision": True, "access_code": self.examen["codigo"]},
             name="ingreso: matrícula",
             catch_response=True,
         ) as r:

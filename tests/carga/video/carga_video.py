@@ -131,7 +131,10 @@ class Estudiante:
             h = {"Authorization": f"Bearer {self.yo['token']}"}
             async with httpx.AsyncClient(base_url=API, headers=h, timeout=30) as yo:
                 (await yo.post("/sessions/join", json={"access_code": self.codigo})).raise_for_status()
-                r = await yo.post(f"/exam/{self.sid}/enroll", json={"accepts_supervision": True})
+                r = await yo.post(
+                    f"/exam/{self.sid}/enroll",
+                    json={"accepts_supervision": True, "access_code": self.codigo},
+                )
                 if r.status_code not in (200, 201, 400):
                     r.raise_for_status()
             (

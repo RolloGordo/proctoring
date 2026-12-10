@@ -237,7 +237,7 @@ a6 = persona()
 ingresar(e6, a6)
 httpx.post(f"{API}/exam/{e6.id}/submit", headers=a6.h)
 httpx.post(f"{API}/sessions/join", headers=a6.h, json={"access_code": e6.codigo})
-httpx.post(f"{API}/exam/{e6.id}/enroll", headers=a6.h, json={"accepts_supervision": True})
+httpx.post(f"{API}/exam/{e6.id}/enroll", headers=a6.h, json={"accepts_supervision": True, "access_code": e6.codigo})
 yo = httpx.get(f"{API}/exam/{e6.id}/me", headers=a6.h).json()
 img6, rs6 = peticiones(
     [

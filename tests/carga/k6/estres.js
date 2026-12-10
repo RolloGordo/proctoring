@@ -141,7 +141,7 @@ export function ingreso() {
   const t0 = Date.now()
   const o = json(a.token)
   const r1 = http.post(`${API}/sessions/join`, JSON.stringify({ access_code: a.codigo }), { ...o, tags: { name: 'ingreso: código' } })
-  const r2 = http.post(`${API}/exam/${a.sid}/enroll`, JSON.stringify({ accepts_supervision: true }), { ...o, tags: { name: 'ingreso: matrícula' } })
+  const r2 = http.post(`${API}/exam/${a.sid}/enroll`, JSON.stringify({ accepts_supervision: true, access_code: a.codigo }), { ...o, tags: { name: 'ingreso: matrícula' } })
   const r3 = http.get(`${API}/exam/${a.sid}/me`, { ...o, tags: { name: 'ingreso: mi estado' } })
   check(r1, { 'código 200': (r) => r.status === 200 })
   check(r2, { 'matrícula 2xx': (r) => r.status >= 200 && r.status < 300 })

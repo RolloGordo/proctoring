@@ -1,0 +1,22 @@
+{
+  "id": "UNIT-AI",
+  "tipo": "Unitarias",
+  "comando": "uv run pytest -v -p no:cacheprovider --junitxml=../../docs/evidence/UNIT-AI/junit.xml",
+  "cwd": "services/ai",
+  "requiere": "ninguno",
+  "commit": "1ca3f61",
+  "rama": "feat/EN-037-registro-y-validaciones",
+  "fecha": "2026-12-10T17:45:00Z",
+  "duracion_s": 11.1,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 232,
+    "pasan": 226,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 6,
+    "segundos": 4.81
+  }
+}

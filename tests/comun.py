@@ -136,7 +136,7 @@ def ingresar(e: Examen, alumno: Persona, *, admitir: bool = True) -> None:
     with cliente() as c:
         r = c.post("/sessions/join", headers=alumno.h, json={"access_code": e.codigo})
         assert r.status_code == 200, r.text
-        r = c.post(f"/exam/{e.id}/enroll", headers=alumno.h, json={"accepts_supervision": True})
+        r = c.post(f"/exam/{e.id}/enroll", headers=alumno.h, json={"accepts_supervision": True, "access_code": e.codigo})
         assert r.status_code in (200, 201), r.text
         if admitir:
             r = c.post(

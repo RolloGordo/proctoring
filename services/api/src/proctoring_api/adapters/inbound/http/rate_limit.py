@@ -98,6 +98,10 @@ class VentanaDeslizante:
     def __init__(self) -> None:
         self._marcas: dict[str, deque[float]] = defaultdict(deque)
         self._lock = threading.Lock()
+        # La ventana más larga vista y el último barrido: con eso se sabe qué
+        # claves ya no pueden contar para nada y se pueden soltar.
+        self._ventana_max = 0.0
+        self._ultimo_barrido = 0.0
 
     def admite(self, clave: str, limite: Limite) -> tuple[bool, int]:
         """Registra un intento y dice si se admite y cuántos segundos esperar."""
@@ -114,13 +118,25 @@ class VentanaDeslizante:
                 return False, max(espera, 1)
 
             marcas.append(ahora)
-
-            # Las claves que se quedan vacías se eliminan: si no, el diccionario
-            # crece con cada IP que pasa por el servicio y nunca baja.
-            if not marcas:
-                del self._marcas[clave]
-
+            self._ventana_max = max(self._ventana_max, float(limite.ventana_segundos))
+            self._barrer(ahora)
             return True, 0
+
+    def _barrer(self, ahora: float) -> None:
+        """Suelta las claves de quien no volvió (hallazgo CB-33).
+
+        Antes se intentaba borrar la clave justo después de añadirle una marca,
+        así que nunca estaba vacía y el diccionario crecía con cada IP que
+        pasaba. Ahora, como mucho una vez por ventana, se borran las claves
+        cuya última marca ya salió de la ventana más larga: no pueden limitar a
+        nadie. Se llama con el candado tomado.
+        """
+        if ahora - self._ultimo_barrido < self._ventana_max:
+            return
+        self._ultimo_barrido = ahora
+        corte = ahora - self._ventana_max
+        for clave in [c for c, m in self._marcas.items() if not m or m[-1] < corte]:
+            del self._marcas[clave]
 
     def limpiar(self) -> None:
         """Vacía el contador. Solo para pruebas."""

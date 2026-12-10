@@ -271,7 +271,7 @@ def test_rf13_un_solo_intento(c: httpx.Client, docente: Persona) -> None:
     ingresar(e, a)
     c.post(f"/exam/{e.id}/submit", headers=a.h)
     c.post("/sessions/join", headers=a.h, json={"access_code": e.codigo})
-    c.post(f"/exam/{e.id}/enroll", headers=a.h, json={"accepts_supervision": True})
+    c.post(f"/exam/{e.id}/enroll", headers=a.h, json={"accepts_supervision": True, "access_code": e.codigo})
     yo = c.get(f"/exam/{e.id}/me", headers=a.h).json()
     assert yo["submitted_at"] and yo["can_take_exam"] is False
 
