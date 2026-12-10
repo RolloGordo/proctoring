@@ -600,6 +600,7 @@ def create_app(
     app.state.register_account = RegisterAccount(app.state.account_registry)
     app.state.job_queue = job_queue
     app.state.identify_user = identify_user or _build_identify_user(settings, profile_repository)
+    risk_score_repository = _build_risk_score_repository(settings, client)
     app.state.register_event = RegisterEvent(
         event_repository,
         job_queue,
@@ -615,6 +616,7 @@ def create_app(
         session_repository,
         # Para exigir que quien reporta este matriculado en ese examen (SEC-07).
         participant_repository,
+        risk_score_repository,
     )
     app.state.list_session_events = ListSessionEvents(event_repository, session_repository)
     app.state.list_session_alerts = ListSessionAlerts(alert_repository, session_repository)
@@ -780,7 +782,7 @@ def create_app(
         session_repository,
         bank_repository,
         event_repository,
-        _build_risk_score_repository(settings, client),
+        risk_score_repository,
     )
     app.state.list_my_exams = ListMyExams(
         participant_repository,

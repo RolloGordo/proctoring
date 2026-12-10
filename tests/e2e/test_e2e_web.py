@@ -213,10 +213,21 @@ def test_e2e07_rinde_y_guarda(alumno_pg: Page, record_property: Any) -> None:
     p = alumno_pg
     p.goto(f"{WEB}/examen/{estado['sid']}/rendir")
     expect(p.get_by_text(re.compile("Pregunta 1 de 2")).first).to_be_visible(timeout=60_000)
-    p.get_by_text("Dominio", exact=True).first.click()
+
+    # «Mezclar preguntas» está activo: el orden cambia por estudiante. En cada
+    # página se marca la opción conocida que esté a la vista.
+    def responder() -> None:
+        for opcion in ("Dominio", "Redis"):
+            boton = p.get_by_text(opcion, exact=True)
+            if boton.count() and boton.first.is_visible():
+                boton.first.click()
+                return
+        raise AssertionError("no aparece ninguna de las opciones esperadas")
+
+    responder()
     p.get_by_role("button", name=re.compile("^Siguiente")).first.click()
     expect(p.get_by_text(re.compile("Pregunta 2 de 2")).first).to_be_visible()
-    p.get_by_text("Redis", exact=True).first.click()
+    responder()
     captura(p, "e2e07-rindiendo", record_property)
     fin = time.time() + 20
     guardadas: list[Any] = []

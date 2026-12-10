@@ -21,13 +21,13 @@ from proctoring_api.application.ports.reference_face_repository import (
     ReferenceFaceRepository,
 )
 from proctoring_api.application.ports.risk_score_repository import RiskScoreRepository
+from proctoring_api.application.risk_snapshot import save_risk_snapshot
 from proctoring_api.application.session_access import ensure_teacher_owns_session
 from proctoring_api.application.use_cases.create_exam_session import DEFAULT_DEV_TEACHER_ID
 from proctoring_api.domain.errors import AuthorizationError, DomainError
 from proctoring_api.domain.exam_session import DEFAULT_MAX_SCORE, EntryState
 from proctoring_api.domain.grading import score_exam
 from proctoring_api.domain.participant import InvalidEnrollmentError, SessionParticipant
-from proctoring_api.domain.risk import assess_risk
 from proctoring_api.domain.user import AuthenticatedUser, ProfileSummary
 
 #: Estudiante ficticio por defecto cuando la autenticacion esta desactivada.
@@ -364,19 +364,8 @@ class SubmitExam:
         return entregado
 
     def _guardar_riesgo(self, session_id: UUID, estudiante: UUID) -> None:
-        """Deja en `risk_scores` la foto del riesgo al entregar (hallazgo H-02).
-
-        El semáforo del docente se sigue calculando al vuelo; esta foto queda
-        como registro de cómo estaba el caso al cerrar el examen. Si falla, la
-        entrega ya está guardada: no se le hace pagar al estudiante.
-        """
-        if self._events is None or self._risk_scores is None:
-            return
-        try:
-            eventos = self._events.list_by_session(session_id, estudiante)
-            self._risk_scores.save(session_id, estudiante, assess_risk(eventos), self._clock.now())
-        except Exception:
-            logger.exception("No se pudo guardar el riesgo de %s en %s", estudiante, session_id)
+        """La foto del riesgo al entregar (hallazgo H-02); ver `risk_snapshot`."""
+        save_risk_snapshot(self._events, self._risk_scores, self._clock, session_id, estudiante)
 
     def _grade(self, session_id: UUID, participante: SessionParticipant) -> SessionParticipant:
         """Califica lo que se corrige solo y guarda la correccion de cada respuesta.
