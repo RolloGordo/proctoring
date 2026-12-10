@@ -226,18 +226,29 @@ class Microfono:
         with self._lock:
             self.audios.append(enviado)
 
-    def esperar(self, limite_s: float) -> None:
-        pendientes = {e["id"]: e for e in self.audios if "id" in e}
-        fin = time.time() + limite_s
+    def vigilar(self, fin_envios: threading.Event, limite_s: float) -> None:
+        """Mira cada 0,5 s qué análisis ya están, **mientras** dura la carga.
+
+        Así el tiempo evento→análisis es el real; mirarlo solo al final del
+        escalón le sumaba lo que quedaba de escalón.
+        """
+        tope: float | None = None
         with httpx.Client(base_url=AUTH_LOCAL, headers=self.servicio, timeout=30) as db:
-            while pendientes and time.time() < fin:
-                ids = list(pendientes)[:100]
-                r = db.get("/rest/v1/audio_analyses", params={"event_id": f"in.({','.join(ids)})", "select": "event_id,similarity,processing_ms"})
-                ahora = time.time()
-                for f in r.json() if r.is_success else []:
-                    e = pendientes.pop(f["event_id"], None)
-                    if e:
-                        e.update({"e2e_ms": (ahora - e["t_evento"]) * 1000, "proceso_ms": f["processing_ms"], "similitud": f["similarity"]})
+            while True:
+                with self._lock:
+                    pendientes = {e["id"]: e for e in self.audios if "id" in e and "e2e_ms" not in e}
+                if fin_envios.is_set():
+                    tope = tope or time.time() + limite_s
+                    if not pendientes or time.time() > tope:
+                        return
+                ids = list(pendientes)
+                for i in range(0, len(ids), 100):
+                    r = db.get("/rest/v1/audio_analyses", params={"event_id": f"in.({','.join(ids[i : i + 100])})", "select": "event_id,similarity,processing_ms"})
+                    ahora = time.time()
+                    for f in r.json() if r.is_success else []:
+                        e = pendientes.get(f["event_id"])
+                        if e:
+                            e.update({"e2e_ms": (ahora - e["t_evento"]) * 1000, "proceso_ms": f["processing_ms"], "similitud": f["similarity"]})
                 time.sleep(0.5)
 
 
@@ -270,12 +281,16 @@ def escalon(n: int, a: argparse.Namespace, salida: Path, imgs: tuple[bytes, byte
         ["locust", "-f", "locustfile.py", "--headless", "-H", "http://localhost:8080", "-u", str(n + 1), "-r", str(min(n + 1, 50)), "-t", f"{segundos}s", "--only-summary", "--csv", str(salida / nombre), "--html", str(salida / f"{nombre}.html")],
         cwd=AQUI, env=entorno, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
+    fin_envios = threading.Event()
+    vigia = threading.Thread(target=microfono.vigilar, args=(fin_envios, a.espera_ia), daemon=True)
+    vigia.start()
     with ThreadPoolExecutor(max_workers=min(64, 2 * n + 2)) as hilos:
         for i, al in enumerate(alumnos):
             hilos.submit(camara.estudiante, al, examen["id"], numerica["id"], hasta)
             hilos.submit(microfono.estudiante, al, numerica, 20 + (segundos - 60) * i / max(1, n))
         codigo_locust = locust.wait()
-    microfono.esperar(a.espera_ia)
+    fin_envios.set()
+    vigia.join()
     duracion = time.time() - inicio
     muestreo.terminate()
     muestreo.wait(timeout=10)
