@@ -796,3 +796,16 @@ def test_invalid_similarity_backend_fails_without_echoing_secret(asr_env):
     with pytest.raises(ValueError, match="Unknown SIMILARITY_BACKEND") as exc_info:
         audio_runtime.similarity_backend()
     assert "secret-key-999" not in str(exc_info.value)
+
+
+def test_asr_threads_follow_the_configuration(monkeypatch):
+    """Los hilos de faster-whisper salen de ASR_LOCAL_THREADS u OMP_NUM_THREADS (antes, siempre 4)."""
+    import audio_runtime as ar
+
+    monkeypatch.delenv("ASR_LOCAL_THREADS", raising=False)
+    monkeypatch.delenv("OMP_NUM_THREADS", raising=False)
+    assert ar.asr_local_threads() == 4
+    monkeypatch.setenv("OMP_NUM_THREADS", "2")
+    assert ar.asr_local_threads() == 2
+    monkeypatch.setenv("ASR_LOCAL_THREADS", "3")
+    assert ar.asr_local_threads() == 3
