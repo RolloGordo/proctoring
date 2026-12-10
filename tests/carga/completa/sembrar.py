@@ -81,7 +81,7 @@ def sembrar(presets: list[str], por_examen: int, salida: str) -> None:
                 "title": f"Batería completa · {nombre} · {e + 1}",
                 "starts_at": (ahora - timedelta(minutes=1)).isoformat(),
                 "duration_minutes": 180,
-                "entry_tolerance_minutes": 120,
+                "entry_tolerance_minutes": 60,  # máximo permitido desde el 10/12
                 "preset": preset,
             }
             if preset == "custom":
