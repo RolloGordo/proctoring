@@ -114,7 +114,8 @@ def test_in04_riesgo_persistido(escenario: dict[str, Any], servicio: httpx.Clien
         caso = c.get(f"/sessions/{e.id}/students/{a.id}/case", headers=d.h).json()["risk"]
     fila = servicio.get("/rest/v1/risk_scores", params={"session_id": f"eq.{e.id}", "student_id": f"eq.{a.id}", "select": "score,breakdown"}).json()
     assert fila, "risk_scores está vacío: la API calcula el riesgo al leer y nunca lo guarda (SPEC-009 CA-1 dice que se guarda)"
-    assert fila[0]["score"] == caso["score"]
+    # La columna guarda el riesgo entre 0 y 1 (esquema inicial); la API lo muestra sobre 100.
+    assert round(fila[0]["score"] * 100) == round(caso["score"])
     assert fila[0]["breakdown"], "el desglose está vacío"
 
 
