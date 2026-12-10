@@ -1,3 +1,9 @@
+import {
+  DURACION_MAXIMA,
+  TOLERANCIA_MAXIMA,
+  primerError,
+  revisarExamen
+} from '../lib/validar-examen'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
@@ -115,6 +121,21 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
     setAviso(undefined)
     if (preset === 'custom' && modulos.size === 0) {
       setError('Elige al menos un módulo de supervisión, o un nivel ya armado.')
+      return
+    }
+    // La fecha pasada solo cuenta si se cambió: corregir el título de un examen
+    // que ya empezó sigue valiendo (igual que en la API).
+    const original = sesion ? aLocal(sesion.starts_at) : undefined
+    const horaCambiada = !original || original.fecha !== fecha || original.hora !== hora
+    const problema = primerError(
+      revisarExamen(
+        { titulo: enPanel ? (sesion?.title ?? titulo) : titulo, fecha, hora, duracion, tolerancia },
+        new Date(),
+        horaCambiada
+      )
+    )
+    if (problema) {
+      setError(problema)
       return
     }
     // Lo que vigila el examen solo viaja si cambió: con estudiantes dentro la
@@ -284,7 +305,8 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
                   <input
                     type="number"
                     min={1}
-                    max={600}
+                    max={DURACION_MAXIMA}
+                    step={1}
                     value={duracion}
                     onChange={(e) => setDuracion(Number(e.target.value))}
                     required
@@ -296,7 +318,8 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
                   <input
                     type="number"
                     min={0}
-                    max={120}
+                    max={Math.min(TOLERANCIA_MAXIMA, duracion || TOLERANCIA_MAXIMA)}
+                    step={1}
                     value={tolerancia}
                     onChange={(e) => setTolerancia(Number(e.target.value))}
                   />

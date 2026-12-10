@@ -65,6 +65,9 @@ export function EditorExamen() {
   const [errorContenido, setErrorContenido] = useState<string>()
   const [guardandoPregunta, setGuardandoPregunta] = useState(false)
   const [resumenContenido, setResumenContenido] = useState<{ cantidad: number; puntos: number }>()
+  // Sube cuando la lista embebida cambia una pregunta: solo vuelve a contar,
+  // sin remontar la lista (eso haría `versionContenido`).
+  const [revisionPreguntas, setRevisionPreguntas] = useState(0)
   // HU-038: los números rojos de Participantes y Actividad.
   const { esperando, alertasNuevas, marcarVistas } = useAvisosExamen(id, token, vista === 'actividad')
   const globos: Partial<Record<VistaEditor, { texto?: string; descripcion: string }>> = {
@@ -133,7 +136,7 @@ export function EditorExamen() {
       if (!cancelado) setResumenContenido(undefined)
     })
     return () => { cancelado = true }
-  }, [id, token, versionContenido, revisionBancos])
+  }, [id, token, versionContenido, revisionBancos, revisionPreguntas])
 
   const actualizarCantidadBancos = useCallback((cantidad: number) => {
     setBancosAsociados(cantidad)
@@ -314,7 +317,11 @@ export function EditorExamen() {
                   onGuardado={() => setVersionContenido((version) => version + 1)}
                 />
               )}
-              {bancosAsociados === 0 && <Preguntas key={versionContenido} enLienzo />}
+              {bancosAsociados === 0 && <Preguntas
+                  key={versionContenido}
+                  enLienzo
+                  onCambio={() => setRevisionPreguntas((r) => r + 1)}
+                />}
             </>
           ) : vista === 'participantes' ? (
             <Participantes />
