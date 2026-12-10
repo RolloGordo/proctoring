@@ -28,15 +28,24 @@ def questions_for(
 ) -> Sequence[Question]:
     """Las preguntas de ese estudiante en ese examen.
 
-    Sin bancos atados, las del propio examen y en su orden: es como funcionaba
-    antes de que existieran los bancos, y los exámenes ya creados siguen igual.
+    Sin bancos atados, las del propio examen; con bancos, las de los bancos. En
+    los dos casos se aplican `question_pool_size` y `shuffle_questions`.
 
-    Con bancos, se sortean. La semilla es la **matrícula**, no el estudiante, así
+    La semilla es la **matrícula**, no el estudiante, así
     que un segundo intento del mismo examen trae otras preguntas.
     """
     atados = banks.list_session_banks(session.id) if banks is not None else []
     if banks is None or not atados:
-        return questions.list_by_session(session.id)
+        # Las preguntas propias también respetan «mezclar» y «cuántas recibe»:
+        # antes solo lo hacían las de banco y el docente marcaba opciones que no
+        # pasaban (hallazgos F-01 y F-02 de las pruebas funcionales).
+        return draw_questions(
+            questions.list_by_session(session.id),
+            session_id=session.id,
+            participant_id=participant_id,
+            pool_size=session.question_pool_size,
+            shuffle=session.shuffle_questions,
+        )
 
     disponibles = questions.list_by_banks([banco.id for banco in atados])
     excluidas = banks.list_excluded_questions(session.id)

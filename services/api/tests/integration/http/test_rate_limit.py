@@ -199,3 +199,46 @@ class TestVentanaDeslizante:
 def test_el_limite_viene_activado_por_defecto() -> None:
     # Si la variable falta en un despliegue, se protege.
     assert Settings(_env_file=None).rate_limit_enabled is True  # type: ignore[call-arg]
+
+
+class TestTokensFalsos:
+    """AS-H07: un token con firma falsa no gasta el cupo de la persona del `sub`."""
+
+    def test_tokens_falsos_no_bloquean_a_la_victima(self) -> None:
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient as Cliente
+
+        from proctoring_api.adapters.inbound.http.rate_limit import RateLimitMiddleware
+
+        autentico = jwt_de("victima", firma="firma-buena")
+
+        def verificar(token: str) -> str | None:
+            return "victima" if token == autentico else None
+
+        app = FastAPI()
+
+        @app.post("/api/v1/sessions/join")
+        def unirse() -> dict[str, str]:
+            return {"ok": "si"}
+
+        app.add_middleware(
+            RateLimitMiddleware,
+            general=Limite(peticiones=100, ventana_segundos=60),
+            estrictas={"/api/v1/sessions/join": Limite(peticiones=3, ventana_segundos=60)},
+            verificar_sujeto=verificar,
+        )
+        with Cliente(app) as atacante:
+            falsos = [
+                atacante.post(
+                    "/api/v1/sessions/join",
+                    headers={"Authorization": "Bearer " + jwt_de("victima", firma=f"falsa{i}")},
+                ).status_code
+                for i in range(5)
+            ]
+            # El atacante agota su propia ventana (la de su IP)...
+            assert falsos[-1] == 429
+            # ...pero la víctima, con su token auténtico, sigue entrando.
+            victima = atacante.post(
+                "/api/v1/sessions/join", headers={"Authorization": "Bearer " + autentico}
+            )
+        assert victima.status_code == 200

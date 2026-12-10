@@ -25,12 +25,12 @@ from __future__ import annotations
 import hashlib
 import random
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from uuid import UUID, uuid4
 
 from proctoring_api.domain.errors import DomainError
-from proctoring_api.domain.question import Question
+from proctoring_api.domain.question import ExamQuestion, Question
 
 MAX_NAME_LENGTH = 120
 MAX_DESCRIPTION_LENGTH = 1000
@@ -142,3 +142,25 @@ def draw_questions(
         aleatorio.shuffle(elegidas)
 
     return list(elegidas)
+
+
+def shuffle_options(
+    question: ExamQuestion, *, session_id: UUID, participant_id: UUID
+) -> ExamQuestion:
+    """La misma pregunta con sus alternativas en otro orden, siempre el mismo.
+
+    La semilla incluye la pregunta: si fuera solo la del estudiante, todas sus
+    preguntas de cuatro alternativas quedarían barajadas igual. Se renumera
+    `position` porque es lo que usa la pantalla para ordenarlas. La respuesta se
+    guarda por id de alternativa, así que calificar no cambia.
+    """
+    if len(question.options) < 2:
+        return question
+    material = f"{session_id}:{participant_id}:{question.id}".encode()
+    aleatorio = random.Random(int.from_bytes(hashlib.sha256(material).digest()[:8], "big"))
+    opciones = sorted(question.options, key=lambda o: (o.position, str(o.id)))
+    aleatorio.shuffle(opciones)
+    return replace(
+        question,
+        options=tuple(replace(o, position=i) for i, o in enumerate(opciones, start=1)),
+    )

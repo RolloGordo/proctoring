@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
 from uuid import UUID
@@ -9,6 +10,7 @@ from uuid import UUID
 from proctoring_api.application.exam_questions import questions_for
 from proctoring_api.application.ports.answer_repository import AnswerRepository
 from proctoring_api.application.ports.clock import Clock
+from proctoring_api.application.ports.event_repository import EventRepository
 from proctoring_api.application.ports.exam_session_repository import ExamSessionRepository
 from proctoring_api.application.ports.participant_repository import ParticipantRepository
 from proctoring_api.application.ports.profile_repository import ProfileRepository
@@ -18,12 +20,14 @@ from proctoring_api.application.ports.reference_face_repository import (
     ReferenceFace,
     ReferenceFaceRepository,
 )
+from proctoring_api.application.ports.risk_score_repository import RiskScoreRepository
 from proctoring_api.application.session_access import ensure_teacher_owns_session
 from proctoring_api.application.use_cases.create_exam_session import DEFAULT_DEV_TEACHER_ID
 from proctoring_api.domain.errors import AuthorizationError, DomainError
 from proctoring_api.domain.exam_session import DEFAULT_MAX_SCORE, EntryState
 from proctoring_api.domain.grading import score_exam
 from proctoring_api.domain.participant import InvalidEnrollmentError, SessionParticipant
+from proctoring_api.domain.risk import assess_risk
 from proctoring_api.domain.user import AuthenticatedUser, ProfileSummary
 
 #: Estudiante ficticio por defecto cuando la autenticacion esta desactivada.
@@ -31,6 +35,9 @@ from proctoring_api.domain.user import AuthenticatedUser, ProfileSummary
 #: Fijo y no aleatorio para que todas las matriculas de desarrollo sean del
 #: mismo "estudiante" y el flujo se pueda recorrer entero.
 DEFAULT_DEV_STUDENT_ID = UUID("00000000-0000-4000-8000-000000000002")
+
+
+logger = logging.getLogger(__name__)
 
 
 class ConsentRequiredError(DomainError):
@@ -95,6 +102,7 @@ class EnrollInExam:
         accepts_supervision: bool,
         actor: AuthenticatedUser | None = None,
         student_id: UUID | None = None,
+        access_code: str | None = None,
     ) -> EnrollmentResult:
         """Matricula al estudiante, o devuelve su matrícula si ya existía.
 
@@ -125,6 +133,18 @@ class EnrollInExam:
         sesion = self._sessions.find_by_id(session_id)
         if sesion is None:
             raise AuthorizationError("No tienes acceso a este examen")
+
+        # Matricularse por primera vez exige el código de acceso, no solo el id
+        # del examen (hallazgo AT-09): el id viaja en URLs y en el panel de otro
+        # estudiante; el código lo reparte el docente. Quien ya está matriculado
+        # vuelve sin él (camino de arriba).
+        if (
+            access_code is None
+            or access_code.strip().upper().replace(" ", "").replace("-", "") != sesion.access_code
+        ):
+            raise AuthorizationError(
+                "Para entrar a este examen escribe su codigo de acceso. Pideselo a tu docente."
+            )
 
         ahora = self._clock.now()
 
@@ -301,6 +321,8 @@ class SubmitExam:
         answers: AnswerRepository | None = None,
         sessions: ExamSessionRepository | None = None,
         banks: QuestionBankRepository | None = None,
+        events: EventRepository | None = None,
+        risk_scores: RiskScoreRepository | None = None,
     ) -> None:
         self._participants = participants
         self._clock = clock
@@ -309,6 +331,8 @@ class SubmitExam:
         self._answers = answers
         self._sessions = sessions
         self._banks = banks
+        self._events = events
+        self._risk_scores = risk_scores
 
     def execute(
         self,
@@ -336,7 +360,23 @@ class SubmitExam:
         entregado = participante.submitted(self._clock.now())
         entregado = self._grade(session_id, entregado)
         self._participants.save(entregado)
+        self._guardar_riesgo(session_id, quien)
         return entregado
+
+    def _guardar_riesgo(self, session_id: UUID, estudiante: UUID) -> None:
+        """Deja en `risk_scores` la foto del riesgo al entregar (hallazgo H-02).
+
+        El semáforo del docente se sigue calculando al vuelo; esta foto queda
+        como registro de cómo estaba el caso al cerrar el examen. Si falla, la
+        entrega ya está guardada: no se le hace pagar al estudiante.
+        """
+        if self._events is None or self._risk_scores is None:
+            return
+        try:
+            eventos = self._events.list_by_session(session_id, estudiante)
+            self._risk_scores.save(session_id, estudiante, assess_risk(eventos), self._clock.now())
+        except Exception:
+            logger.exception("No se pudo guardar el riesgo de %s en %s", estudiante, session_id)
 
     def _grade(self, session_id: UUID, participante: SessionParticipant) -> SessionParticipant:
         """Califica lo que se corrige solo y guarda la correccion de cada respuesta.

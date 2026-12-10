@@ -85,7 +85,9 @@ class TestConsentimiento:
         supervisar y espiar.
         """
         with pytest.raises(ConsentRequiredError, match="aceptar la supervision"):
-            enroll.execute(sesion.id, accepts_supervision=False, actor=ANA)
+            enroll.execute(
+                sesion.id, accepts_supervision=False, actor=ANA, access_code=sesion.access_code
+            )
 
     def test_no_queda_matricula_si_no_consintio(
         self,
@@ -94,14 +96,18 @@ class TestConsentimiento:
         participants: InMemoryParticipantRepository,
     ) -> None:
         with pytest.raises(ConsentRequiredError):
-            enroll.execute(sesion.id, accepts_supervision=False, actor=ANA)
+            enroll.execute(
+                sesion.id, accepts_supervision=False, actor=ANA, access_code=sesion.access_code
+            )
 
         assert participants.find(sesion.id, ANA.id) is None
 
     def test_al_aceptar_queda_registrado_cuando(
         self, enroll: EnrollInExam, sesion: ExamSession
     ) -> None:
-        resultado = enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        resultado = enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         assert resultado.participant.consent_at == NOW
         assert resultado.participant.has_consented
@@ -109,7 +115,9 @@ class TestConsentimiento:
     def test_entra_pendiente_de_verificar(self, enroll: EnrollInExam, sesion: ExamSession) -> None:
         # La verificación facial es el paso siguiente; hasta entonces no debería
         # ver las preguntas.
-        resultado = enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        resultado = enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         assert resultado.participant.verification_status is VerificationStatus.PENDING
         assert resultado.participant.can_take_exam is False
@@ -117,10 +125,14 @@ class TestConsentimiento:
     def test_volver_a_entrar_no_pide_consentir_otra_vez(
         self, enroll: EnrollInExam, sesion: ExamSession
     ) -> None:
-        primera = enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        primera = enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         # Recarga la página: no debe volver a pedírselo ni reiniciar su estado.
-        segunda = enroll.execute(sesion.id, accepts_supervision=False, actor=ANA)
+        segunda = enroll.execute(
+            sesion.id, accepts_supervision=False, actor=ANA, access_code=sesion.access_code
+        )
 
         assert segunda.participant.id == primera.participant.id
         assert segunda.participant.consent_at == primera.participant.consent_at
@@ -155,11 +167,13 @@ class TestConsultasPorPeticion:
     ) -> None:
         caso = EnrollInExam(participants, contadas, clock)
         sesion = contadas.list_by_teacher(DOCENTE.id)[0]
-        caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        caso.execute(sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code)
         contadas.lecturas = 0
 
         for _ in range(3):
-            caso.execute(sesion.id, accepts_supervision=False, actor=ANA)
+            caso.execute(
+                sesion.id, accepts_supervision=False, actor=ANA, access_code=sesion.access_code
+            )
 
         assert contadas.lecturas == 0
 
@@ -172,7 +186,7 @@ class TestConsultasPorPeticion:
         sesion = contadas.list_by_teacher(DOCENTE.id)[0]
 
         EnrollInExam(participants, contadas, clock).execute(
-            sesion.id, accepts_supervision=True, actor=ANA
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
         )
 
         assert contadas.lecturas == 1
@@ -186,10 +200,12 @@ class TestConsultasPorPeticion:
         """El atajo es por persona: Luis sin matrícula pasa por todas las reglas."""
         caso = EnrollInExam(participants, contadas, clock)
         sesion = contadas.list_by_teacher(DOCENTE.id)[0]
-        caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        caso.execute(sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code)
 
         with pytest.raises(ConsentRequiredError):
-            caso.execute(sesion.id, accepts_supervision=False, actor=LUIS)
+            caso.execute(
+                sesion.id, accepts_supervision=False, actor=LUIS, access_code=sesion.access_code
+            )
         assert participants.find(sesion.id, LUIS.id) is None
 
     def test_una_matricula_en_otra_sesion_no_sirve_para_esta(
@@ -200,7 +216,7 @@ class TestConsultasPorPeticion:
     ) -> None:
         caso = EnrollInExam(participants, contadas, clock)
         sesion = contadas.list_by_teacher(DOCENTE.id)[0]
-        caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        caso.execute(sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code)
 
         with pytest.raises(AuthorizationError, match="No tienes acceso"):
             caso.execute(uuid4(), accepts_supervision=True, actor=ANA)
@@ -218,7 +234,7 @@ class TestVentanaDeIngreso:
 
         with pytest.raises(AuthorizationError, match="plazo de ingreso"):
             EnrollInExam(participants, sessions, clock).execute(
-                vencida.id, accepts_supervision=True, actor=ANA
+                vencida.id, accepts_supervision=True, actor=ANA, access_code=vencida.access_code
             )
 
     def test_una_sesion_inexistente_responde_como_una_ajena(self, enroll: EnrollInExam) -> None:
@@ -231,7 +247,9 @@ class TestQuienPuedeMatricularse:
         self, enroll: EnrollInExam, sesion: ExamSession
     ) -> None:
         with pytest.raises(AuthorizationError, match="docente"):
-            enroll.execute(sesion.id, accepts_supervision=True, actor=DOCENTE)
+            enroll.execute(
+                sesion.id, accepts_supervision=True, actor=DOCENTE, access_code=sesion.access_code
+            )
 
 
 class TestAccesoAlExamen:
@@ -250,7 +268,9 @@ class TestAccesoAlExamen:
         participants: InMemoryParticipantRepository,
         sesion: ExamSession,
     ) -> None:
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         with pytest.raises(AuthorizationError, match="identidad"):
             ensure_can_take_exam(participants, sesion.id, ANA)
@@ -261,7 +281,9 @@ class TestAccesoAlExamen:
         participants: InMemoryParticipantRepository,
         sesion: ExamSession,
     ) -> None:
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
         matricula = participants.find(sesion.id, ANA.id)
         assert matricula is not None
         participants.save(matricula.verified(NOW))
@@ -274,7 +296,9 @@ class TestAccesoAlExamen:
         participants: InMemoryParticipantRepository,
         sesion: ExamSession,
     ) -> None:
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
         matricula = participants.find(sesion.id, ANA.id)
         assert matricula is not None
         participants.save(matricula.verified(NOW).submitted(NOW))
@@ -297,7 +321,9 @@ class TestRevisionManualDeIdentidad:
         clock: FixedClock,
     ) -> None:
         """Un reconocimiento que falla con mala luz no puede costar un examen."""
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
         matricula = participants.find(sesion.id, ANA.id)
         assert matricula is not None
         participants.save(matricula.verification_failed())
@@ -337,7 +363,9 @@ class TestRevisionManualDeIdentidad:
         falsa, y contra PostgreSQL un fallo de clave ajena a `profiles`. La
         columna existe para responder "quién lo admitió".
         """
-        enroll.execute(sesion.id, accepts_supervision=True, actor=None)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=None, access_code=sesion.access_code
+        )
         matricula = next(iter(participants.list_by_session(sesion.id)))
         participants.save(matricula.verification_failed())
         docente_dev = uuid4()
@@ -359,7 +387,9 @@ class TestRevisionManualDeIdentidad:
         clock: FixedClock,
     ) -> None:
         """Rechazar pasa por la misma línea, así que se comprueba igual."""
-        enroll.execute(sesion.id, accepts_supervision=True, actor=None)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=None, access_code=sesion.access_code
+        )
         matricula = next(iter(participants.list_by_session(sesion.id)))
         docente_dev = uuid4()
 
@@ -379,7 +409,9 @@ class TestEntrega:
         sesion: ExamSession,
         clock: FixedClock,
     ) -> None:
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         entregado = SubmitExam(participants, clock).execute(sesion.id, actor=ANA)
 
@@ -394,7 +426,9 @@ class TestEntrega:
         clock: FixedClock,
     ) -> None:
         # Sobrescribir la hora de entrega destruiría evidencia.
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
         submit = SubmitExam(participants, clock)
         submit.execute(sesion.id, actor=ANA)
 
@@ -419,8 +453,12 @@ class TestSalaDeEsperaDelDocente:
         sessions: InMemoryExamSessionRepository,
         sesion: ExamSession,
     ) -> None:
-        enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
-        enroll.execute(sesion.id, accepts_supervision=True, actor=LUIS)
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=LUIS, access_code=sesion.access_code
+        )
 
         lista = ListSessionParticipants(participants, sessions).execute(sesion.id, actor=DOCENTE)
 
@@ -475,18 +513,24 @@ class TestLlegarAntesDeTiempo:
         caso, sesion = self.escenario(timedelta(minutes=30))
 
         with pytest.raises(ExamNotStartedError, match="todavia no empieza"):
-            caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+            caso.execute(
+                sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+            )
 
     def test_pasada_la_tolerancia_dice_que_hable_con_su_docente(self) -> None:
         caso, sesion = self.escenario(timedelta(minutes=-30))
 
         with pytest.raises(AuthorizationError, match="cerrado"):
-            caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+            caso.execute(
+                sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+            )
 
     def test_dentro_de_la_ventana_entra(self) -> None:
         caso, sesion = self.escenario(timedelta(minutes=-5))
 
-        resultado = caso.execute(sesion.id, accepts_supervision=True, actor=ANA)
+        resultado = caso.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
 
         assert resultado.participant.has_consented
 
@@ -525,3 +569,30 @@ class TestEstadoDeLaVentana:
         sesion = self.sesion(timedelta(minutes=-90), tolerancia=180)
 
         assert sesion.entry_state_at(NOW) is EntryState.CLOSED
+
+
+class TestCodigoDeAcceso:
+    """AT-09: conocer el id del examen no basta para matricularse."""
+
+    def test_sin_codigo_no_se_matricula(self, enroll: EnrollInExam, sesion: ExamSession) -> None:
+        with pytest.raises(AuthorizationError, match="codigo de acceso"):
+            enroll.execute(sesion.id, accepts_supervision=True, actor=ANA)
+
+    def test_con_codigo_equivocado_tampoco(self, enroll: EnrollInExam, sesion: ExamSession) -> None:
+        with pytest.raises(AuthorizationError, match="codigo de acceso"):
+            enroll.execute(sesion.id, accepts_supervision=True, actor=ANA, access_code="ZZZZZZ")
+
+    def test_el_codigo_se_normaliza(self, enroll: EnrollInExam, sesion: ExamSession) -> None:
+        tecleado = " " + sesion.access_code.lower()[:3] + "-" + sesion.access_code.lower()[3:]
+        resultado = enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=tecleado
+        )
+        assert resultado.participant.student_id == ANA.id
+
+    def test_quien_ya_esta_matriculado_vuelve_sin_codigo(
+        self, enroll: EnrollInExam, sesion: ExamSession
+    ) -> None:
+        enroll.execute(
+            sesion.id, accepts_supervision=True, actor=ANA, access_code=sesion.access_code
+        )
+        assert enroll.execute(sesion.id, accepts_supervision=True, actor=ANA).participant

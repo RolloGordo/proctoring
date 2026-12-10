@@ -78,6 +78,7 @@ from proctoring_api.application.ports.profile_repository import ProfileRepositor
 from proctoring_api.application.ports.question_bank_repository import QuestionBankRepository
 from proctoring_api.application.ports.question_repository import QuestionRepository
 from proctoring_api.application.ports.reference_face_repository import ReferenceFaceRepository
+from proctoring_api.application.ports.risk_score_repository import RiskScoreRepository
 from proctoring_api.application.use_cases.ai_jobs import (
     GetAudioJob,
     GetFaceJob,
@@ -255,6 +256,23 @@ def _build_account_registry(
     return InMemoryAccountRegistry(
         profiles if isinstance(profiles, InMemoryProfileRepository) else None
     )
+
+
+def _build_risk_score_repository(settings: Settings, client: object | None) -> RiskScoreRepository:
+    if settings.event_repository == "supabase":
+        from supabase import Client
+
+        from proctoring_api.adapters.outbound.supabase.risk_score_repository import (
+            SupabaseRiskScoreRepository,
+        )
+
+        assert isinstance(client, Client)
+        return SupabaseRiskScoreRepository(client)
+    from proctoring_api.adapters.outbound.memory.risk_score_repository import (
+        InMemoryRiskScoreRepository,
+    )
+
+    return InMemoryRiskScoreRepository()
 
 
 def _build_question_repository(settings: Settings, client: object | None) -> QuestionRepository:
@@ -438,6 +456,15 @@ def _build_job_queue(settings: Settings) -> JobQueue:
     return InMemoryJobQueue()
 
 
+def _sujeto_verificado(app: FastAPI, token: str) -> str | None:
+    """El usuario de un token con firma válida, para el límite de peticiones."""
+    identify = getattr(app.state, "identify_user", None)
+    if identify is None:
+        return None
+    sujeto = identify.verified_subject(token)
+    return str(sujeto) if sujeto is not None else None
+
+
 def _build_identify_user(settings: Settings, profiles: ProfileRepository) -> IdentifyUser | None:
     """`None` significa autenticacion desactivada.
 
@@ -528,6 +555,8 @@ def create_app(
             RateLimitMiddleware,
             ventana=_build_rate_limit_window(settings),
             proxies_de_confianza=settings.trusted_proxies.split(","),
+            # Se resuelve al llamar: `identify_user` se arma más abajo.
+            verificar_sujeto=lambda token: _sujeto_verificado(app, token),
         )
 
     app.add_middleware(
@@ -750,6 +779,8 @@ def create_app(
         answer_repository,
         session_repository,
         bank_repository,
+        event_repository,
+        _build_risk_score_repository(settings, client),
     )
     app.state.list_my_exams = ListMyExams(
         participant_repository,
@@ -776,7 +807,7 @@ def create_app(
         EvidenceKind.REFERENCE_FACE: settings.supabase_reference_faces_bucket,
     }
     app.state.create_evidence_upload_url = CreateEvidenceUploadUrl(
-        evidence_storage, buckets, session_repository
+        evidence_storage, buckets, session_repository, participant_repository
     )
     app.state.evidence_read_url = CreateEvidenceReadUrl(
         evidence_storage, buckets, session_repository

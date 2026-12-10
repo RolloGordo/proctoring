@@ -516,6 +516,8 @@ class EnrollRequest(BaseModel):
 
     #: Sin valor por defecto a proposito: el consentimiento se da, no se asume.
     accepts_supervision: bool
+    #: Obligatorio la primera vez; quien ya esta matriculado vuelve sin el.
+    access_code: str | None = Field(default=None, max_length=16)
 
 
 class ParticipantResponse(BaseModel):

@@ -55,7 +55,10 @@ def enroll_in_exam(
     Si ya estaba matriculado, devuelve su estado sin pedir nada otra vez.
     """
     resultado = use_case.execute(
-        session_id, accepts_supervision=payload.accepts_supervision, actor=current_user
+        session_id,
+        accepts_supervision=payload.accepts_supervision,
+        actor=current_user,
+        access_code=payload.access_code,
     )
     return ParticipantResponse.from_entity(resultado.participant)
 

@@ -32,12 +32,13 @@ import threading
 import time
 import uuid
 from collections import defaultdict, deque
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from fastapi import Request, status
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.types import ASGIApp
 
@@ -215,8 +216,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         estrictas: dict[str, Limite] | None = None,
         ventana: Ventana | None = None,
         proxies_de_confianza: Iterable[str] = (),
+        verificar_sujeto: Callable[[str], str | None] | None = None,
     ) -> None:
         super().__init__(app)
+        self._verificar = verificar_sujeto
         self._general = general
         self._estrictas = estrictas if estrictas is not None else dict(RUTAS_ESTRICTAS)
         self._ventana: Ventana = ventana or VentanaEnMemoria()
@@ -234,7 +237,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 return await call_next(request)  # type: ignore[return-value]
             limite = self._general
 
-        quien = _identificar(request, self._proxies)
+        quien = await self._quien(request)
         clave = f"{quien}|{ruta if ruta in self._estrictas else '*'}"
         admitida, espera = await self._ventana.admite(clave, limite)
 
@@ -251,6 +254,23 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             )
 
         return await call_next(request)  # type: ignore[return-value]
+
+    async def _quien(self, request: Request) -> str:
+        """Por persona solo si el token es auténtico; si no, por IP.
+
+        Antes bastaba con que el `sub` se pudiera leer, sin verificar la firma:
+        un atacante fabricaba tokens con el `sub` de otro estudiante y le agotaba
+        su cupo, dejándolo fuera del examen (hallazgo AS-H07). Ahora un token
+        que no pasa la verificación cuenta contra la IP de quien lo manda.
+        """
+        if self._verificar is None:
+            return _identificar(request, self._proxies)
+        autorizacion = request.headers.get("Authorization", "")
+        if autorizacion.startswith("Bearer ") and _sujeto(autorizacion[7:]) is not None:
+            sujeto = await run_in_threadpool(self._verificar, autorizacion[7:])
+            if sujeto is not None:
+                return f"u:{sujeto}"
+        return f"ip:{_ip_del_cliente(request, self._proxies)}"
 
 
 def redes(proxies: Iterable[str]) -> tuple[Red, ...]:
