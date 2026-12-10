@@ -200,7 +200,7 @@ class Camara:
         with httpx.Client(base_url=AUTH_LOCAL, headers=self.servicio, timeout=30) as db:
             while time.time() - t0 < 300:
                 r = db.get("/rest/v1/events", params={"session_id": f"eq.{sid}", "student_id": f"eq.{estudiante}", "event_type": "eq.identity_check", "select": "metadata", "limit": "1"})
-                if r.ok and r.json():
+                if r.is_success and r.json():
                     m = r.json()[0]["metadata"] or {}
                     return {"resultado": m.get("result"), "similitud": m.get("similarity"), "modelo_ms": m.get("latency_ms"), "total_ms": round((time.time() - t0) * 1000)}
                 time.sleep(0.5)
@@ -234,7 +234,7 @@ class Microfono:
                 ids = list(pendientes)[:100]
                 r = db.get("/rest/v1/audio_analyses", params={"event_id": f"in.({','.join(ids)})", "select": "event_id,similarity,processing_ms"})
                 ahora = time.time()
-                for f in r.json() if r.ok else []:
+                for f in r.json() if r.is_success else []:
                     e = pendientes.pop(f["event_id"], None)
                     if e:
                         e.update({"e2e_ms": (ahora - e["t_evento"]) * 1000, "proceso_ms": f["processing_ms"], "similitud": f["similarity"]})
