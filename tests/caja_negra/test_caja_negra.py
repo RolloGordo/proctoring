@@ -106,29 +106,32 @@ def test_cn08_docente_lista_sus_examenes(c: httpx.Client, docente: Persona) -> N
 
 
 @pytest.mark.parametrize(
-    ("campo", "valor", "esperado"),
+    ("campos", "esperado"),
     [
-        ("title", "", 422),
-        ("title", "x", 201),
-        ("title", "x" * 200, 201),
-        ("title", "x" * 201, 422),
-        ("duration_minutes", 0, 422),
-        ("duration_minutes", 1, 201),
-        ("duration_minutes", 600, 201),
-        ("duration_minutes", 601, 422),
-        ("entry_tolerance_minutes", -1, 422),
-        ("entry_tolerance_minutes", 0, 201),
-        ("entry_tolerance_minutes", 120, 201),
-        ("entry_tolerance_minutes", 121, 422),
-        ("max_attempts", 0, 422),
-        ("max_attempts", 1, 201),
-        ("max_attempts", 10, 201),
-        ("max_attempts", 11, 422),
+        ({"title": ""}, 422),
+        ({"title": "ab"}, 400),
+        ({"title": "!!! ---"}, 400),
+        ({"title": "abc"}, 201),
+        ({"title": "x" * 200}, 201),
+        ({"title": "x" * 201}, 422),
+        ({"duration_minutes": 0}, 422),
+        ({"duration_minutes": 1, "entry_tolerance_minutes": 0}, 201),
+        ({"duration_minutes": 300}, 201),
+        ({"duration_minutes": 301}, 422),
+        ({"entry_tolerance_minutes": -1}, 422),
+        ({"entry_tolerance_minutes": 0}, 201),
+        ({"entry_tolerance_minutes": 60}, 201),
+        ({"entry_tolerance_minutes": 61}, 422),
+        ({"duration_minutes": 30, "entry_tolerance_minutes": 31}, 400),
+        ({"max_attempts": 0}, 422),
+        ({"max_attempts": 1}, 201),
+        ({"max_attempts": 10}, 201),
+        ({"max_attempts": 11}, 422),
     ],
 )
-def test_cn09_limites_de_sesion(c: httpx.Client, docente: Persona, campo: str, valor: object, esperado: int) -> None:
-    """CN-09 | VL | Título 1–200, duración 1–600 min, tolerancia 0–120 min, intentos 1–10: el límite se acepta (201) y uno más allá se rechaza (422)."""
-    assert c.post("/sessions", headers=docente.h, json=sesion(docente, **{campo: valor})).status_code == esperado
+def test_cn09_limites_de_sesion(c: httpx.Client, docente: Persona, campos: dict[str, object], esperado: int) -> None:
+    """CN-09 | VL | Título 3–200 con al menos 3 letras o dígitos, duración 1–300 min, tolerancia 0–60 min y no mayor que la duración, intentos 1–10: el límite se acepta (201) y uno más allá se rechaza (400/422). Límites del 10/12/2026."""
+    assert c.post("/sessions", headers=docente.h, json=sesion(docente, **campos)).status_code == esperado
 
 
 @pytest.mark.parametrize("preset", ["strict", "standard", "basic", "intermedio", ""])
@@ -254,7 +257,8 @@ def test_cn22_entrega_unica(c: httpx.Client, docente: Persona) -> None:
     e = crear_examen(docente)
     p = persona()
     ingresar(e, p)
-    q = c.get(f"/exam/{e.id}/questions", headers=p.h).json()[0]
+    # Con «mezclar preguntas» la primera puede ser la numérica: se toma una con opciones.
+    q = next(x for x in c.get(f"/exam/{e.id}/questions", headers=p.h).json() if x["options"])
     assert c.post(f"/exam/{e.id}/submit", headers=p.h).status_code == 200
     g = c.put(f"/exam/{e.id}/answers", headers=p.h, json={"answers": [{"question_id": q["id"], "selected_option_id": q["options"][0]["id"]}]})
     assert g.status_code >= 400

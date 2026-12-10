@@ -108,9 +108,14 @@ def crear_examen(
     preguntas: list[dict[str, Any]] | None = None,
     **extra: Any,
 ) -> Examen:
+    inicio = inicio or datetime.now(UTC) - timedelta(minutes=1)
+    # La API ya no crea exámenes que empezaron hace más de 5 minutos (10/12/2026).
+    # Para probar uno que «ya pasó» se crea en el futuro y se mueve la fecha en la
+    # base local, que es lo que haría el paso del tiempo.
+    en_el_pasado = inicio < datetime.now(UTC) - timedelta(minutes=4)
     cuerpo: dict[str, Any] = {
         "title": f"Examen de prueba {MARCA}",
-        "starts_at": (inicio or datetime.now(UTC) - timedelta(minutes=1)).isoformat(),
+        "starts_at": (datetime.now(UTC) + timedelta(hours=1) if en_el_pasado else inicio).isoformat(),
         "duration_minutes": duracion,
         "entry_tolerance_minutes": tolerancia,
         "preset": preset,
@@ -122,6 +127,11 @@ def crear_examen(
         r = c.post("/sessions", headers=docente.h, json=cuerpo)
         assert r.status_code == 201, r.text
         s = r.json()
+        if en_el_pasado:
+            admin().patch(
+                "/rest/v1/exam_sessions", params={"id": f"eq.{s['id']}"}, json={"starts_at": inicio.isoformat()}
+            ).raise_for_status()
+            s["starts_at"] = inicio.isoformat()
         lista = preguntas if preguntas is not None else PREGUNTAS[:3] + PREGUNTAS[-1:]
         if not lista:
             # Un examen que tomará sus preguntas de un banco.

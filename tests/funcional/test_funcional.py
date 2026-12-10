@@ -244,7 +244,8 @@ def test_rf10b_pool_con_banco(c: httpx.Client, docente: Persona) -> None:
 
 def test_rf11_editar_y_cancelar(c: httpx.Client, docente: Persona) -> None:
     """RF-11 | Edición del examen | El docente cambia título y duración de un examen programado; al cancelarlo queda cancelado y deja de aceptar ingresos."""
-    e = crear_examen(docente, inicio=datetime.now(UTC) + timedelta(days=1))
+    # Tolerancia de 15: tiene que caber en la duración nueva (regla del 10/12).
+    e = crear_examen(docente, inicio=datetime.now(UTC) + timedelta(days=1), tolerancia=15)
     r = c.patch(f"/sessions/{e.id}", headers=docente.h, json={"title": "Examen reprogramado", "duration_minutes": 45})
     assert r.status_code == 200 and r.json()["title"] == "Examen reprogramado" and r.json()["duration_minutes"] == 45
     assert c.post(f"/sessions/{e.id}/cancel", headers=docente.h).status_code in (200, 204)

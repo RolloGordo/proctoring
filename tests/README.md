@@ -1,4 +1,28 @@
-# Baterías de pruebas (27/11/2026)
+# Baterías de pruebas
+
+## Evidencias en `docs/evidence/<ID>/` (10/12/2026)
+
+Todas las baterías se corren con un solo script, que deja su evidencia en una carpeta con nombres
+fijos para que el informe pueda citarla:
+
+```bash
+python tests/evidencia.py --list         # baterías, tipo y qué necesita cada una
+python tests/evidencia.py --locales      # las que corren en cualquier equipo (unitarias y caja blanca)
+python tests/evidencia.py SECURITY STRESS-STEPS AVAILABILITY   # con el entorno aislado arriba
+```
+
+Cada `docs/evidence/<ID>/` tiene `output.txt` (salida de la herramienta), `junit.xml`, `results.json`
+(casos con su ID y técnica), `run.json` (comando, commit, fecha, duración, código de salida) y
+`summary.md`, armado solo con esos archivos. Las de carga añaden el HTML y los CSV de Locust, los CSV de
+recursos, `metrics.json` y `report.md`. `docs/evidence/README.md` es el índice.
+
+| Carpeta | Tipo nuevo | Qué mide |
+|---|---|---|
+| `seguridad/` | Seguridad | Grants y RLS vistos desde PostgREST, tokens falsos, límites, registro, inyección |
+| `carga/escalones.py` | Estrés escalonado | 1→300 estudiantes con todo encendido (HTTP, rostro, capturas, voz): capacidad del VPS y umbral para escalar |
+| `carga/disponibilidad.py` | Disponibilidad | MTTR con caídas provocadas y MTBF de producción (cota inferior) |
+
+## Baterías del 27/11/2026
 
 Ocho tipos de prueba, cada uno con su informe en PDF generado desde los resultados de la corrida
 (`tests/informes/`). Ninguna cifra de un informe se escribe a mano.

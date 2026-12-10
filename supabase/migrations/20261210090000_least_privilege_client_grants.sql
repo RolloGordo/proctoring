@@ -28,3 +28,14 @@ drop policy if exists events_student_insert on public.events;
 
 -- Tables created by future migrations start closed too; open them explicitly.
 alter default privileges in schema public revoke all on tables from anon, authenticated;
+
+-- The course policies reference each other (courses -> course_enrollments ->
+-- courses). Postgres expands RLS policies before it checks table privileges, so
+-- even without a grant a client got HTTP 500 "infinite recursion detected in
+-- policy" (AT-34 / AS-H06) instead of a clean "permission denied". Clients no
+-- longer touch these tables (the API uses the service role, which bypasses RLS),
+-- so the policies go: RLS stays enabled and, with no policy, denies everything.
+drop policy if exists courses_teacher_all on public.courses;
+drop policy if exists courses_student_select on public.courses;
+drop policy if exists course_enrollments_teacher_all on public.course_enrollments;
+drop policy if exists course_enrollments_student_select on public.course_enrollments;
