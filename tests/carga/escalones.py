@@ -273,29 +273,39 @@ def escalon(n: int, a: argparse.Namespace, salida: Path, imgs: tuple[bytes, byte
     entorno = {**os.environ, "PYTHONIOENCODING": "utf-8", "PERFIL": "infracciones", "EXAMEN_SEGUNDOS": str(max(30, segundos - 60)), "MARGEN_ENTREGA_SEGUNDOS": "20"}
     muestreo = subprocess.Popen([sys.executable, "recursos.py", str(salida / f"{nombre}-resources.csv")], cwd=AQUI, env=entorno, stdout=subprocess.DEVNULL)
     host.start()
-    camara = Camara(servicio, *imgs, cada_s=a.captura_cada)
-    microfono = Microfono(servicio, wav)
-    inicio = time.time()
-    hasta = inicio + segundos
-    locust = subprocess.Popen(
-        ["locust", "-f", "locustfile.py", "--headless", "-H", "http://localhost:8080", "-u", str(n + 1), "-r", str(min(n + 1, 50)), "-t", f"{segundos}s", "--only-summary", "--csv", str(salida / nombre), "--html", str(salida / f"{nombre}.html")],
-        cwd=AQUI, env=entorno, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    fin_envios = threading.Event()
-    vigia = threading.Thread(target=microfono.vigilar, args=(fin_envios, a.espera_ia), daemon=True)
-    vigia.start()
-    with ThreadPoolExecutor(max_workers=min(64, 2 * n + 2)) as hilos:
-        for i, al in enumerate(alumnos):
-            hilos.submit(camara.estudiante, al, examen["id"], numerica["id"], hasta)
-            hilos.submit(microfono.estudiante, al, numerica, 20 + (segundos - 60) * i / max(1, n))
-        codigo_locust = locust.wait()
-    fin_envios.set()
-    vigia.join()
-    duracion = time.time() - inicio
-    muestreo.terminate()
-    muestreo.wait(timeout=10)
-    host.parar.set()
-    host.join()
+    locust: subprocess.Popen[bytes] | None = None
+    try:
+        camara = Camara(servicio, *imgs, cada_s=a.captura_cada)
+        microfono = Microfono(servicio, wav)
+        inicio = time.time()
+        hasta = inicio + segundos
+        locust = subprocess.Popen(
+            ["locust", "-f", "locustfile.py", "--headless", "-H", "http://localhost:8080", "-u", str(n + 1), "-r", str(min(n + 1, 50)), "-t", f"{segundos}s", "--only-summary", "--csv", str(salida / nombre), "--html", str(salida / f"{nombre}.html")],
+            cwd=AQUI, env=entorno, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        fin_envios = threading.Event()
+        vigia = threading.Thread(target=microfono.vigilar, args=(fin_envios, a.espera_ia), daemon=True)
+        vigia.start()
+        with ThreadPoolExecutor(max_workers=min(64, 2 * n + 2)) as hilos:
+            for i, al in enumerate(alumnos):
+                hilos.submit(camara.estudiante, al, examen["id"], numerica["id"], hasta)
+                hilos.submit(microfono.estudiante, al, numerica, 20 + (segundos - 60) * i / max(1, n))
+            codigo_locust = locust.wait()
+        fin_envios.set()
+        vigia.join()
+        duracion = time.time() - inicio
+    finally:
+        # Si el escalón falla, que no queden el muestreo ni Locust corriendo:
+        # un muestreo huérfano sigue escribiendo CSV y gastando CPU durante horas.
+        if locust is not None and locust.poll() is None:
+            locust.kill()
+        muestreo.terminate()
+        try:
+            muestreo.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            muestreo.kill()
+        host.parar.set()
+        host.join()
 
     (salida / f"{nombre}-ai.json").write_text(json.dumps({"rostro": camara.rostro, "capturas": camara.capturas, "audio": microfono.audios}, indent=1, default=str), encoding="utf-8")
     return medir(n, salida, nombre, camara, microfono, host, codigo_locust, duracion)
