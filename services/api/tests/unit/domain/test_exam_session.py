@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
@@ -192,7 +193,10 @@ class TestEntryWindow:
 
     def test_never_accepts_entry_after_the_exam_ended(self) -> None:
         # Tolerancia mayor que la duracion: la ventana no puede pasarse del final.
-        session = make(duration_minutes=5, entry_tolerance_minutes=60)
+        # Examen guardado antes de la regla que lo impide al crear.
+        session = dataclasses.replace(
+            make(duration_minutes=5, entry_tolerance_minutes=0), entry_tolerance_minutes=60
+        )
 
         assert not session.accepts_entry_at(STARTS_AT + timedelta(minutes=6))
 

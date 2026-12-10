@@ -55,7 +55,7 @@ def cliente() -> Iterator[TestClient]:
 
 class TestLimiteGeneral:
     def test_corta_al_pasarse(self, cliente: TestClient) -> None:
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
 
         codigos = [cliente.post("/api/v1/sessions", json=cuerpo).status_code for _ in range(5)]
 
@@ -63,7 +63,7 @@ class TestLimiteGeneral:
         assert codigos[3:] == [429, 429]
 
     def test_el_429_dice_cuanto_esperar(self, cliente: TestClient) -> None:
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         for _ in range(3):
             cliente.post("/api/v1/sessions", json=cuerpo)
 
@@ -121,7 +121,7 @@ class TestIdentificacionDelCliente:
 
         Limitar por IP castigaría a todos los estudiantes por culpa de uno.
         """
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         with app_limitada(Limite(peticiones=2, ventana_segundos=60)) as cliente:
             ana = {"Authorization": "Bearer " + jwt_de("ana")}
             luis = {"Authorization": "Bearer " + jwt_de("luis")}
@@ -158,7 +158,7 @@ class TestIdentificacionDelCliente:
 
     def test_tokens_basura_distintos_comparten_la_ventana_de_la_ip(self) -> None:
         """Sin `sub` legible no hay persona: cuenta como anónimo, por IP."""
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         with app_limitada(Limite(peticiones=2, ventana_segundos=60)) as cliente:
             codigos = [
                 cliente.post(

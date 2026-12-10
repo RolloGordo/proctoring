@@ -24,6 +24,8 @@ pytestmark = pytest.mark.integration
 #: token. La documentación describe la forma de la API, no sus datos.
 PUBLICAS = {
     "/health",
+    # Registro: quien se registra todavía no tiene cuenta ni token.
+    "/api/v1/accounts",
     "/docs",
     "/docs/oauth2-redirect",
     "/redoc",

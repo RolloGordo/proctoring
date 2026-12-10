@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from datetime import timedelta
 from uuid import UUID, uuid4
 
@@ -492,13 +493,15 @@ class TestLlegarAntesDeTiempo:
 
 class TestEstadoDeLaVentana:
     def sesion(self, empieza_en: timedelta, tolerancia: int = 10) -> ExamSession:
-        return ExamSession.create(
+        sesion = ExamSession.create(
             teacher_id=DOCENTE.id,
             title="Parcial",
             starts_at=NOW + empieza_en,
             duration_minutes=60,
-            entry_tolerance_minutes=tolerancia,
         )
+        # `replace` y no `create`: hoy `create` ya no deja una tolerancia mayor que
+        # la duracion, pero los examenes guardados antes de esa regla la pueden tener.
+        return dataclasses.replace(sesion, entry_tolerance_minutes=tolerancia)
 
     def test_los_tres_estados(self) -> None:
         assert self.sesion(timedelta(minutes=1)).entry_state_at(NOW) is EntryState.NOT_STARTED

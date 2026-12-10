@@ -19,6 +19,7 @@ from proctoring_api.adapters.inbound.http.rate_limit import (
     VentanaRedis,
 )
 from proctoring_api.adapters.inbound.http.routers import (
+    accounts,
     ai,
     answers,
     banks,
@@ -147,6 +148,7 @@ from proctoring_api.application.use_cases.manage_questions import (
     SessionBankQuestionSelection,
 )
 from proctoring_api.application.use_cases.read_evidence import CreateEvidenceReadUrl
+from proctoring_api.application.use_cases.register_account import RegisterAccount
 from proctoring_api.application.use_cases.register_event import RegisterEvent
 from proctoring_api.application.use_cases.review_case import (
     GetMyDecision,
@@ -233,6 +235,26 @@ def _build_profile_repository(settings: Settings, client: object | None) -> Prof
         return SupabaseProfileRepository(client)
 
     return InMemoryProfileRepository()
+
+
+def _build_account_registry(
+    settings: Settings, client: object | None, profiles: ProfileRepository
+) -> object:
+    """Dónde se crean las cuentas: Supabase Auth, o memoria en desarrollo y pruebas."""
+    if settings.event_repository == "supabase":
+        from supabase import Client
+
+        from proctoring_api.adapters.outbound.supabase.account_registry import (
+            SupabaseAccountRegistry,
+        )
+
+        assert isinstance(client, Client)
+        return SupabaseAccountRegistry(client)
+    from proctoring_api.adapters.outbound.memory.account_registry import InMemoryAccountRegistry
+
+    return InMemoryAccountRegistry(
+        profiles if isinstance(profiles, InMemoryProfileRepository) else None
+    )
 
 
 def _build_question_repository(settings: Settings, client: object | None) -> QuestionRepository:
@@ -545,6 +567,8 @@ def create_app(
     app.state.alert_repository = alert_repository
     app.state.session_repository = session_repository
     app.state.profile_repository = profile_repository
+    app.state.account_registry = _build_account_registry(settings, client, profile_repository)
+    app.state.register_account = RegisterAccount(app.state.account_registry)
     app.state.job_queue = job_queue
     app.state.identify_user = identify_user or _build_identify_user(settings, profile_repository)
     app.state.register_event = RegisterEvent(
@@ -566,7 +590,7 @@ def create_app(
     app.state.list_session_events = ListSessionEvents(event_repository, session_repository)
     app.state.list_session_alerts = ListSessionAlerts(alert_repository, session_repository)
     app.state.create_exam_session = CreateExamSession(
-        session_repository, settings.dev_teacher_id, course_repository
+        session_repository, settings.dev_teacher_id, course_repository, clock
     )
     app.state.course_repository = course_repository
     app.state.decision_repository = decision_repository
@@ -679,7 +703,7 @@ def create_app(
     )
     app.state.bank_repository = bank_repository
     app.state.update_session = UpdateExamSession(
-        session_repository, participant_repository, course_repository
+        session_repository, participant_repository, course_repository, clock
     )
     app.state.cancel_session = CancelExamSession(session_repository, clock)
     app.state.delete_session = DeleteExamSession(session_repository, participant_repository)
@@ -760,6 +784,7 @@ def create_app(
 
     register_error_handlers(app)
     app.include_router(health.router)
+    app.include_router(accounts.router)
     app.include_router(events.router)
     app.include_router(evidence.router)
     app.include_router(sessions.router)

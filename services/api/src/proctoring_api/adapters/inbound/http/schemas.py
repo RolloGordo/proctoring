@@ -201,10 +201,10 @@ class ExamSessionRequest(BaseModel):
 
     title: str = Field(min_length=1, max_length=200)
     starts_at: datetime
-    duration_minutes: int = Field(gt=0, le=600)
+    duration_minutes: int = Field(gt=0, le=300)
     course_id: UUID | None = None
     description: str | None = Field(default=None, max_length=2000)
-    entry_tolerance_minutes: int = Field(default=10, ge=0, le=120)
+    entry_tolerance_minutes: int = Field(default=10, ge=0, le=60)
     preset: SupervisionPreset = SupervisionPreset.STANDARD
     max_attempts: int = Field(default=1, gt=0, le=10)
     shuffle_questions: bool = True
@@ -1215,8 +1215,8 @@ class UpdateExamSessionRequest(BaseModel):
 
     title: str | None = Field(default=None, min_length=1, max_length=200)
     starts_at: datetime | None = None
-    duration_minutes: int | None = Field(default=None, gt=0, le=600)
-    entry_tolerance_minutes: int | None = Field(default=None, ge=0, le=120)
+    duration_minutes: int | None = Field(default=None, gt=0, le=300)
+    entry_tolerance_minutes: int | None = Field(default=None, ge=0, le=60)
     description: str | None = Field(default=None, max_length=2000)
     course_id: UUID | None = None
     preset: SupervisionPreset | None = None
@@ -1332,3 +1332,22 @@ class EvidenceReadUrlResponse(BaseModel):
 
     url: str
     expires_in_seconds: int
+
+
+class RegisterAccountRequest(BaseModel):
+    """Cuerpo de `POST /api/v1/accounts`. Las reglas de cada campo están en `domain/account.py`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    email: str = Field(min_length=3, max_length=254, examples=["ana.torres@upao.edu.pe"])
+    password: str = Field(min_length=1, max_length=200)
+    full_name: str = Field(min_length=1, max_length=200, examples=["Ana Torres Ruiz"])
+    role: Literal["teacher", "student"]
+    student_code: str | None = Field(default=None, max_length=20, examples=["000123456"])
+
+
+class RegisteredAccountResponse(BaseModel):
+    id: UUID
+    email: str
+    full_name: str
+    role: Literal["teacher", "student"]

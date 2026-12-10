@@ -21,6 +21,14 @@ from proctoring_api.domain.errors import DomainError, InvalidEventError
 from proctoring_api.domain.event import EventType
 
 MAX_TITLE_LENGTH = 200
+#: Un título necesita al menos tres letras o números: «...» o «-» no dicen qué examen es.
+MIN_TITLE_MEANINGFUL_CHARS = 3
+#: Cinco horas: más que cualquier examen de la UPAO (los finales duran dos o tres).
+MAX_DURATION_MINUTES = 300
+#: La tolerancia de ingreso es para quien llega tarde, no una segunda ventana del examen.
+MAX_ENTRY_TOLERANCE_MINUTES = 60
+#: Margen para «empezar ahora»: lo que tarda el docente en llenar el formulario.
+PAST_START_GRACE = timedelta(minutes=5)
 #: Mas alla de esto el tope deja de significar algo.
 MAX_SUSPICIOUS_ACTIVITY_LIMIT = 100
 MAX_DESCRIPTION_LENGTH = 2000
@@ -341,6 +349,10 @@ class ExamSession:
             raise InvalidExamSessionError("El titulo no puede estar vacio")
         if len(clean_title) > MAX_TITLE_LENGTH:
             raise InvalidExamSessionError(f"El titulo supera los {MAX_TITLE_LENGTH} caracteres")
+        if sum(c.isalnum() for c in clean_title) < MIN_TITLE_MEANINGFUL_CHARS:
+            raise InvalidExamSessionError(
+                f"El titulo debe tener al menos {MIN_TITLE_MEANINGFUL_CHARS} letras o numeros"
+            )
 
         if description is not None:
             description = description.strip() or None
@@ -351,8 +363,20 @@ class ExamSession:
 
         if duration_minutes <= 0:
             raise InvalidExamSessionError("La duracion debe ser mayor que cero")
+        if duration_minutes > MAX_DURATION_MINUTES:
+            raise InvalidExamSessionError(
+                f"La duracion no puede pasar de {MAX_DURATION_MINUTES} minutos (5 horas)"
+            )
         if entry_tolerance_minutes < 0:
             raise InvalidExamSessionError("La tolerancia de ingreso no puede ser negativa")
+        if entry_tolerance_minutes > MAX_ENTRY_TOLERANCE_MINUTES:
+            raise InvalidExamSessionError(
+                f"La tolerancia de ingreso no puede pasar de {MAX_ENTRY_TOLERANCE_MINUTES} minutos"
+            )
+        if entry_tolerance_minutes > duration_minutes:
+            raise InvalidExamSessionError(
+                "La tolerancia de ingreso no puede ser mayor que la duracion del examen"
+            )
         if max_attempts <= 0:
             raise InvalidExamSessionError("El numero de intentos debe ser mayor que cero")
         if suspicious_activity_limit is not None and not (
@@ -653,3 +677,17 @@ def _validate_max_score(value: Decimal) -> None:
         raise InvalidExamSessionError("La nota maxima debe ser mayor que cero")
     if value > HIGHEST_MAX_SCORE:
         raise InvalidExamSessionError(f"La nota maxima no puede pasar de {HIGHEST_MAX_SCORE}")
+
+
+def ensure_starts_in_future(starts_at: datetime, now: datetime) -> None:
+    """Un examen nuevo, o uno al que se le cambia la hora, no puede empezar en el pasado.
+
+    Se deja un margen de `PAST_START_GRACE` para el examen que se programa «para ya».
+
+    Raises:
+        InvalidExamSessionError: si `starts_at` ya pasó.
+    """
+    if starts_at < now - PAST_START_GRACE:
+        raise InvalidExamSessionError(
+            "La fecha y hora de inicio ya pasaron: elige una fecha futura"
+        )

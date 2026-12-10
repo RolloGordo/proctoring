@@ -67,7 +67,12 @@ LIMITE_GENERAL = Limite(peticiones=120, ventana_segundos=60)
 LIMITE_CODIGO = Limite(peticiones=10, ventana_segundos=60)
 
 #: Rutas con límite propio, por prefijo.
-RUTAS_ESTRICTAS = {"/api/v1/sessions/join": LIMITE_CODIGO}
+#: Registro de cuentas: por IP (quien se registra aún no tiene token). Holgado
+#: porque en el campus una sección entera comparte la IP de salida y puede
+#: registrarse en el mismo minuto; corta a un script que crea cuentas sin parar.
+LIMITE_REGISTRO = Limite(peticiones=20, ventana_segundos=60)
+
+RUTAS_ESTRICTAS = {"/api/v1/sessions/join": LIMITE_CODIGO, "/api/v1/accounts": LIMITE_REGISTRO}
 
 #: Métodos que no cuentan para el límite general.
 #:
