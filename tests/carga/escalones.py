@@ -390,7 +390,17 @@ def capacidad(pasos: list[dict[str, Any]]) -> dict[str, Any]:
         p["incumple"] = cumple(p)
     ultimo_ok = max((p["estudiantes"] for p in pasos if not p["incumple"]), default=0)
     primero_mal = min((p["estudiantes"] for p in pasos if p["incumple"]), default=None)
+
+    # Por dimensión: si el rostro o la voz ya incumplen con 1 estudiante, el
+    # «último escalón que cumple todo» es 0 y no dice cuándo escalar la API.
+    def umbral(palabra: str) -> dict[str, Any]:
+        mal = [p["estudiantes"] for p in pasos if any(f.startswith(palabra) for f in p["incumple"])]
+        bien = [p["estudiantes"] for p in pasos if p["estudiantes"] < min(mal, default=10**9)]
+        return {"ultimo_que_cumple": max(bien, default=0), "primero_que_incumple": min(mal, default=None)}
+
+    por_dimension = {"api": {"p95": umbral("p95 HTTP"), "errores": umbral("errores")}, "rostro": umbral("rostro"), "audio": umbral("audio")}
     return {
+        "por_dimension": por_dimension,
         "mem_por_estudiante_mib": round(b_mem, 2), "mem_base_mib": round(a_mem), "cpu_por_estudiante_pct": round(b_cpu, 3), "cpu_base_pct": round(a_cpu, 1),
         "estudiantes_hasta_mem_85": round(por_mem) if por_mem else None, "estudiantes_hasta_cpu_80": round(por_cpu) if por_cpu else None,
         "ultimo_escalon_que_cumple": ultimo_ok, "primer_escalon_que_incumple": primero_mal,
@@ -425,6 +435,18 @@ def informe(datos: dict[str, Any]) -> str:
         f"Al 85 % de la RAM del VPS: **≈ {cap['estudiantes_hasta_mem_85'] or '—'} estudiantes**.",
         f"- CPU: {cap['cpu_base_pct']} % de base + **{cap['cpu_por_estudiante_pct']} % por estudiante**. Al 80 % de la CPU: **≈ {cap['estudiantes_hasta_cpu_80'] or '—'} estudiantes**.",
         f"- Último escalón que cumple todos los presupuestos: **{cap['ultimo_escalon_que_cumple']}**; primero que incumple: **{cap['primer_escalon_que_incumple'] or 'ninguno'}**.",
+        "",
+        "Por dimensión (último escalón que cumple → primero que incumple):",
+        "",
+        *[
+            f"- {nombre}: {d['ultimo_que_cumple']} → {d['primero_que_incumple'] or 'ninguno'}"
+            for nombre, d in (
+                ("API, p95 HTTP", cap["por_dimension"]["api"]["p95"]),
+                ("API, tasa de errores", cap["por_dimension"]["api"]["errores"]),
+                ("Verificación facial, P90 del modelo", cap["por_dimension"]["rostro"]),
+                ("Análisis de voz, p95 evento→análisis", cap["por_dimension"]["audio"]),
+            )
+        ],
         "",
         f"Presupuestos: p95 HTTP ≤ {P95_HTTP_MS} ms, errores ≤ {100 * ERRORES_MAX:.0f} %, audio p95 ≤ {AUDIO_P95_MS // 1000} s con todos analizados, "
         f"rostro P90 ≤ {ROSTRO_P90_MS} ms (tiempo del modelo). El umbral para escalar en horizontal es el menor de: el primer escalón que incumple, "
