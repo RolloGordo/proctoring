@@ -347,7 +347,7 @@ def medir(n: int, salida: Path, nombre: str, camara: Camara, micro: Microfono, h
         },
         "rostro": {"pedidos": len(camara.rostro), "verificados": len(rostro_ok), "modelo_ms": cuantiles([float(r["modelo_ms"]) for r in camara.rostro if r.get("modelo_ms") is not None]), "total_ms": cuantiles([float(r["total_ms"]) for r in camara.rostro if "total_ms" in r]), "resultados": sorted({str(r.get("resultado", r.get("error", "?")))[:60] for r in camara.rostro})},
         "capturas": {"subidas": len(capturas_ok), "fallidas": len(camara.capturas) - len(capturas_ok), "ms": cuantiles([c["ms"] for c in capturas_ok])},
-        "audio": {"enviados": len([x for x in micro.audios if "id" in x]), "analizados": len(audios), "e2e_ms": cuantiles([x["e2e_ms"] for x in audios]), "proceso_ms": cuantiles([float(x["proceso_ms"]) for x in audios if x.get("proceso_ms") is not None]), "bajo_10s": sum(1 for x in audios if x["e2e_ms"] < 10_000)},
+        "audio": {"enviados": len([x for x in micro.audios if "id" in x]), "analizados": len(audios), "e2e_ms": cuantiles([x["e2e_ms"] for x in audios]), "proceso_ms": cuantiles([float(x["proceso_ms"]) for x in audios if x.get("proceso_ms") is not None]), "bajo_10s": sum(1 for x in audios if x["e2e_ms"] < 10_000), "con_similitud": sum(1 for x in audios if x.get("similitud") is not None)},
         "ancho_de_banda": {"bajada_http_mb": round(bytes_http / 1e6, 2), "subida_storage_mb": round(bytes_subidos / 1e6, 2), "mbps_medio": round(8 * (bytes_http + bytes_subidos) / 1e6 / max(1, duracion), 3), "kbps_por_estudiante": round(8 * (bytes_http + bytes_subidos) / 1e3 / max(1, duracion) / n, 1)},
         "host": {"nucleos": host.nucleos, "cpu_media_pct": round(statistics.fmean(cpu), 1) if cpu else None, "cpu_max_pct": max(cpu, default=None), "mem_max_mib": max(mem, default=None), "mem_total_mib": host.filas[0]["mem_total_mib"] if host.filas else None},
         "contenedores": por_grupo,
@@ -382,6 +382,10 @@ def capacidad(pasos: list[dict[str, Any]]) -> dict[str, Any]:
             fallas.append(f"errores {100 * p['http']['tasa_error']:.1f} % > {100 * ERRORES_MAX:.0f} %")
         if p["audio"]["e2e_ms"].get("p95", 0) > AUDIO_P95_MS or p["audio"]["analizados"] < p["audio"]["enviados"]:
             fallas.append(f"audio p95 {p['audio']['e2e_ms'].get('p95', '—')} ms, {p['audio']['analizados']}/{p['audio']['enviados']} analizados")
+        if p["audio"].get("con_similitud", p["audio"]["analizados"]) < p["audio"]["analizados"]:
+            # Un análisis sin similitud no sirve para detectar la consulta a IA:
+            # pasa si la imagen del worker no trae el modelo (perfil equivocado).
+            fallas.append(f"audio sin similitud en {p['audio']['analizados'] - p['audio']['con_similitud']} análisis")
         if p["rostro"]["modelo_ms"].get("p90", 0) > ROSTRO_P90_MS:
             fallas.append(f"rostro P90 {p['rostro']['modelo_ms'].get('p90')} ms > {ROSTRO_P90_MS}")
         return fallas
