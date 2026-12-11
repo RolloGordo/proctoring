@@ -1,0 +1,11 @@
+{
+  "id": "K6-STRESS",
+  "tipo": "Estrés y concurrencia",
+  "titulo": "Pico de 600 ingresos en el mismo segundo, reglas de los 5 presets y rampa de 100 a 900 señales/s (k6)",
+  "fecha": "2026-11-18T00:00:00",
+  "commit": "c5861ba",
+  "comando": "docker run grafana/k6:0.57.0 run /k6/estres.js (paso k6-estres de ~/bateria.sh)",
+  "estado": "medición completa",
+  "cobertura": "La API por HTTP: ingreso, señales de supervisión y lectura del docente. Sin cámara, audio ni web.",
+  "codigo": "tests/carga/k6/estres.js, tests/carga/completa/sembrar.py"
+}

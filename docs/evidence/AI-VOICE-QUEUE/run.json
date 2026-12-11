@@ -1,0 +1,11 @@
+{
+  "id": "AI-VOICE-QUEUE",
+  "tipo": "Rendimiento del servicio de IA",
+  "titulo": "Cola de IA por voz con worker real (faster-whisper small): ráfagas de 1, 5, 10 y 30 audios",
+  "fecha": "2026-11-18T00:00:00",
+  "commit": "c5861ba",
+  "comando": "uv run python completa/ia_audio.py (paso ia de ~/bateria.sh)",
+  "estado": "medición completa (meta: alerta de IA por voz < 10 s; no se cumple)",
+  "cobertura": "El camino completo de la voz: subida del audio a Storage, evento `speech_detected` por la API, cola en Redis, worker de IA real (transcripción faster-whisper small + similitud con el enunciado) y el análisis guardado en la base. Sin cámara.",
+  "codigo": "tests/carga/completa/ia_audio.py, services/ai/tasks.py, services/ai/audio_runtime.py"
+}

@@ -2,6 +2,11 @@
 
 **Tipo:** Integración · **Resultado:** PASA · **Fecha:** 2026-12-11T01:03:14Z · **Commit:** `543fad1` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

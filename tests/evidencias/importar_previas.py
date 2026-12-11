@@ -97,6 +97,16 @@ def tabla_metricas(metricas: list[dict[str, str]]) -> list[str]:
     return filas
 
 
+COBERTURA = {
+    "LOAD": ("Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, "
+             "respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye "
+             "cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo "
+             "miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz)."),
+    "EXPLORATORY-AGENTS": ("La web, la API y PostgREST del entorno aislado, usados por tres agentes como los usaría "
+                           "una persona (Chrome real y peticiones directas); sin la app de escritorio."),
+}
+
+
 def escribir(ident: str, tipo: str, titulo: str, estado: str, d: dict[str, Any], cuerpo: list[str], archivos: list[str], commit: str) -> None:
     carpeta = DESTINO / ident
     run = {
@@ -107,6 +117,7 @@ def escribir(ident: str, tipo: str, titulo: str, estado: str, d: dict[str, Any],
         "commit": commit,
         "comando": f"python tests/evidencias/importar_previas.py pruebas-out/ev  (corrida original: {rutas_actuales(d['listado_tecnico']['archivos'])})",
         "estado": estado,
+        "cobertura": COBERTURA[ident],
     }
     (carpeta / "run.json").write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     texto = [
@@ -114,6 +125,7 @@ def escribir(ident: str, tipo: str, titulo: str, estado: str, d: dict[str, Any],
         "",
         f"- **Tipo:** {tipo}",
         f"- **Fecha de la corrida:** {d['fecha']} · commit `{commit}`",
+        f"- **Qué cubre:** {COBERTURA[ident]}",
         f"- **Entorno:** {d['hw_sw']}",
         f"- **Código:** {rutas_actuales(d['listado_tecnico']['archivos'])}",
         "",

@@ -2,6 +2,11 @@
 
 **Tipo:** Funcionales · **Resultado:** PASA · **Fecha:** 2026-12-10T18:15:28Z · **Commit:** `5147e95` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash
