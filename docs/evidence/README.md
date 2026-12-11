@@ -20,3 +20,5 @@ unitarias) y cada `summary.md` dice qué comando la produjo, en qué commit y co
 | [SMOKE-PROD](SMOKE-PROD/summary.md) | Humo | Producción, solo lectura: dominios, salud, cabeceras | pasa | 33/33 | 2026-12-10 · `bd1aedb` |
 | [STRESS-STEPS](STRESS-STEPS/summary.md) | Estrés | Carga escalonada 1→5→10→30→50→100→300 estudiantes con todos los servicios (cámara, audio, transcripción) | medición completa (metas en report.md) | — | 2026-12-11 · `543fad1` |
 | [AVAILABILITY](AVAILABILITY/summary.md) | Disponibilidad | MTTR con caídas provocadas (una réplica, todas, Redis) y MTBF observado en producción | medición completa (metas en report.md) | — | 2026-12-10 · `8d19000` |
+| [EXPLORATORY-AGENTS](EXPLORATORY-AGENTS/summary.md) | Exploratorias con agentes de IA | Tres agentes autónomos (docente, tramposo, atacante) | 10 de 24 hallazgos sin corregir | — | 2026-12-02 · `2d424f5` |
+| [LOAD](LOAD/summary.md) | Carga | Exámenes completos con 60, 300 y 1.020 estudiantes a la vez (Locust) | medición completa (metas en summary.md) | — | 2026-12-02 · `2d424f5` |

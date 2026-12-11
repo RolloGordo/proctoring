@@ -1,0 +1,43 @@
+warning: `VIRTUAL_ENV=/home/ubuntu/.cache/uv/builds-v0/.tmpODdqfw` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[2026-12-02 08:41:33,782] vmi3744408/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-02 08:41:33,783] vmi3744408/INFO/locust.main: Starting web interface at http://127.0.0.1:8089, press enter to open your default browser.
+[2026-12-02 08:41:33,814] vmi3744408/INFO/locust.main: Run time limit set to 400 seconds
+[2026-12-02 08:41:33,825] vmi3744408/INFO/locust.runners: Ramping to 305 users at a rate of 10.00 per second
+[2026-12-02 08:42:03,999] vmi3744408/INFO/locust.runners: All users spawned: {"Docente": 5, "Estudiante": 300} (305 total users)
+[2026-12-02 08:48:13,348] vmi3744408/INFO/locust.main: --run-time limit reached, stopping test
+[2026-12-02 08:49:43,452] vmi3744408/INFO/locust.main: --autoquit time reached, shutting down
+[2026-12-02 08:49:43,572] vmi3744408/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     docente: admitir                                                                 300     0(0.00%) |    108      37     639     76 |    0.75        0.00
+GET      docente: alertas                                                                 382     0(0.00%) |     66      19     564     44 |    0.96        0.00
+GET      docente: sala de espera                                                          382     0(0.00%) |    112      27     835     75 |    0.96        0.00
+POST     entrega                                                                          300     0(0.00%) |    225      96    2067    150 |    0.75        0.00
+PUT      examen: guardar respuestas                                                      4089     0(0.00%) |    247      82    2355    170 |   10.24        0.00
+GET      examen: mi estado                                                                301     0(0.00%) |     75      18    1071     49 |    0.75        0.00
+GET      examen: preguntas                                                                300     0(0.00%) |    188      74     890    140 |    0.75        0.00
+POST     examen: señal de supervisión                                                    1431     0(0.00%) |    107      22    1116     71 |    3.58        0.00
+POST     ingreso: código                                                                  300     0(0.00%) |    175      53     613    140 |    0.75        0.00
+POST     ingreso: matrícula                                                               300     0(0.00%) |    196      76     913    170 |    0.75        0.00
+GET      sala de espera: mi estado                                                       1413     0(0.00%) |     76      16     664     53 |    3.54        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      9498     0(0.00%) |    171      16    2355    130 |   23.78        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     docente: admitir                                                                       76     97    120    140    200    320    410    470    640    640    640    300
+GET      docente: alertas                                                                       44     56     70     79    120    170    330    400    560    560    560    382
+GET      docente: sala de espera                                                                75     97    120    140    210    350    490    620    840    840    840    382
+POST     entrega                                                                               150    180    210    230    370    810   1300   1700   2100   2100   2100    300
+PUT      examen: guardar respuestas                                                            170    200    250    290    460    680   1100   1500   2000   2400   2400   4089
+GET      examen: mi estado                                                                      49     65     80     96    130    180    310    490   1100   1100   1100    301
+GET      examen: preguntas                                                                     140    170    200    240    390    520    700    810    890    890    890    300
+POST     examen: señal de supervisión                                                           71     92    110    130    190    310    500    720   1100   1100   1100   1431
+POST     ingreso: código                                                                       140    160    190    220    310    390    570    590    610    610    610    300
+POST     ingreso: matrícula                                                                    170    200    220    230    320    400    680    800    910    910    910    300
+GET      sala de espera: mi estado                                                              53     73     91    100    150    220    280    330    620    660    660   1413
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            130    160    190    210    320    490    780   1100   1900   2400   2400   9498
+
+PRESUPUESTO ROTO: p95 de «examen: preguntas» 520 ms > 500 ms; p95 de «examen: guardar respuestas» 680 ms > 500 ms

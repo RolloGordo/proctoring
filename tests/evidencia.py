@@ -276,6 +276,13 @@ def indice() -> None:
         cifras = f"{t.get('pasan', '?')}/{t.get('total', '?')}" if t else "—"
         estado = _estado(run)
         filas.append(f"| [{b.ident}]({b.ident}/summary.md) | {b.tipo} | {b.titulo} | {estado} | {cifras} | {run['fecha'][:10]} · `{run['commit']}` |")
+    # Corridas que este script no rehace (tests/evidencias/importar_previas.py): traen su propio estado.
+    for run_json in sorted(DESTINO.glob("*/run.json")):
+        if run_json.parent.name in POR_ID:
+            continue
+        run = json.loads(run_json.read_text(encoding="utf-8"))
+        ident = run_json.parent.name
+        filas.append(f"| [{ident}]({ident}/summary.md) | {run['tipo']} | {run['titulo']} | {run['estado']} | — | {run['fecha'][:10]} · `{run['commit']}` |")
     texto = "\n".join([
         "# Evidencias de las pruebas",
         "",

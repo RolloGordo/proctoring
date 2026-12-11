@@ -1,0 +1,1311 @@
+{
+ "tipo": "Exploratorias con Agentes de IA",
+ "archivo": "08-pruebas-con-agentes",
+ "fecha": "02/12/2026",
+ "hw_sw": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+ "descripcion": "Tres agentes de IA autónomos, cada uno con un perfil y sin guion fijo, usaron el sistema real y reportaron lo que encontraron; luego cada hallazgo se reprodujo de forma independiente. Busca lo que ninguna batería escrita de antemano previó. Se evalúa:",
+ "que_se_prueba": [
+  "Usabilidad y funcionalidad desde la mirada de un docente nuevo.",
+  "La integridad del examen frente a un estudiante que intenta hacer trampa.",
+  "La seguridad frente a un atacante con cuenta de estudiante."
+ ],
+ "entorno_general": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+ "escenarios": [
+  {
+   "n": 1,
+   "nombre": "Agente «docente nuevo»",
+   "area": "Exploratoria · usabilidad y funcionalidad",
+   "rol": "Docente (agente de IA)",
+   "severidad": 3,
+   "datos_entrada": "Un agente de IA con el perfil de un docente que usa la plataforma por primera vez para preparar y vigilar un examen real, sin guion fijo.",
+   "entorno": "El agente exploró durante unos 33 minutos la web del docente y la del estudiante. Flujos recorridos: Portada y login del docente; Panel vacío; Crear curso y matricular por correo (correo inexistente, inválido, en mayúsculas con espacios, duplicado y el del propio docente); Eliminar un curso con estudiantes; Bancos: crear banco con curso y nota; crear preguntas de los 6 tipos; validaciones de puntos y de varias correctas; lista, paginación y expansión; pestaña Configuración; Crear examen: validaciones (sin título, duración 0, tolerancia 500, fecha pasada), curso, banco y pool, niveles Básica, Estándar y Personalizada, dependencia de la reverificación, indicaciones; Editor del examen: Contenido con banco; Ajustes (pool, tope, guardar y recargar); Participantes: admisión manual de dos estudiantes; Vista del estudiante: código, consentimiento, sala, responder 7 preguntas y entregar; Entregas, Actividad, revisión del caso y decisión justificada (mínimo de 10 caracteres, solo espacios, persistencia); Modo oscuro (editor, entregas, caso); Vista móvil 390x844 (panel, editor, banco, crear examen).",
+   "parametros": [
+    "Perfil: docente nuevo",
+    "Cuentas: un docente y dos estudiantes de prueba",
+    "Límite: solo el entorno aislado"
+   ],
+   "otros_modulos": "Toda la web del docente (panel, cursos, bancos, editor, ajustes, participantes, actividad, entregas, revisión) y la del estudiante.",
+   "condiciones": [
+    {
+     "condicion": "AD-01: No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+     "esperado": "Ver las respuestas de cada pregunta y poder asignar puntos a la pregunta de desarrollo; la nota debería indicar que es parcial mientras no se califique.",
+     "obtenido": "La revisión solo tiene Nota, Riesgo, Línea de tiempo, Evidencia y Decisión. No aparece ninguna respuesta (ni el texto del desarrollo) y no hay ningún control para calificar. La nota (10.77/20 y 4.62/20) se muestra como « · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 3,
+     "comentario": "La API no tiene ningún endpoint para calificar un desarrollo (pending_manual queda sin salida) y RevisionCaso.tsx decide el aviso «parcial» solo con las preguntas propias del examen (api.listQuestions), no con las de banco."
+    },
+    {
+     "condicion": "AD-02: Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+     "esperado": "Bloquear la creación, o al menos advertir que la fecha ya pasó.",
+     "obtenido": "El examen se crea sin aviso, se genera el código de acceso y el editor muestra «· terminado». Reproducido dos veces (2025-01-01 y 2026-11-01). · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 2,
+     "comentario": "La API acepta starts_at en el pasado (las baterías de caja negra crean así exámenes terminados, 201)."
+    },
+    {
+     "condicion": "AD-03: Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+     "esperado": "Aceptar la coma como separador decimal, o avisar de que se use punto.",
+     "obtenido": "El campo queda en «314» sin ningún aviso y la pregunta se califica como incorrecta. Reproducido con dos estudiantes (3,14 pasó a 314 y 2,5 a 25). · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 2,
+     "comentario": "Reproducido aparte en Chrome con locale es-PE: en <input type=number> escribir «3,14» deja el valor «314» y «2,5» deja «25». En Perú se escribe con coma: la respuesta se califica mal sin aviso."
+    },
+    {
+     "condicion": "AD-04: No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+     "esperado": "Poder desmatricular a un estudiante (por ejemplo, si se escribió mal el correo) y después borrar el curso.",
+     "obtenido": "La tabla no tiene ninguna acción por fila. «Eliminar curso vacío» sigue visible y activo con estudiantes: pide confirmación y luego responde «No se puede eliminar el curso porque tiene estudiantes matriculados», sin form · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 2,
+     "comentario": "No existe ninguna ruta para quitar a un estudiante de un curso (courses.py solo tiene DELETE del curso y de la portada)."
+    },
+    {
+     "condicion": "AD-05: «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+     "esperado": "Avisar de que solo hay 7 preguntas disponibles, o limitar el valor.",
+     "obtenido": "Muestra «Cambios guardados.» y el valor se mantiene (50 y 8) tras recargar, aunque al crear el examen la ayuda decía «De las 7 disponibles». · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 2,
+     "comentario": "El esquema acepta question_pool_size de 1 a 500 sin compararlo con las disponibles; el dominio lo trata como «todas» a propósito, pero la interfaz no lo avisa."
+    },
+    {
+     "condicion": "AD-06: Las preguntas del banco no se pueden editar (solo cambiar los puntos o quitarlas)",
+     "esperado": "Poder corregir el enunciado, las opciones o la respuesta correcta (por ejemplo, una errata).",
+     "obtenido": "Solo hay un campo de puntos y «Quitar esta pregunta». Para corregir una errata hay que borrar la pregunta y crearla de nuevo. Visto en las 7 preguntas, de los 6 tipos. · reproducción: no reproducido",
+     "estado": "OBSERVADO",
+     "severidad": 2,
+     "comentario": "La API sí tiene PATCH /questions/{id}; el agente reporta que la interfaz del banco no ofrece editar. No se reprodujo aparte."
+    },
+    {
+     "condicion": "AD-07: El error de validación de la pregunta aparece arriba de la página, lejos del botón",
+     "esperado": "Que el botón no se active, o que el error aparezca junto a las opciones.",
+     "obtenido": "El botón deja enviar, la API responde 400 y el mensaje «Una pregunta de varias respuestas correctas necesita al menos dos» aparece encima de las pestañas, unos 500 px por encima del formulario: no se ve sin desplazarse.  · reproducción: no reproducido",
+     "estado": "OBSERVADO",
+     "severidad": 1,
+     "comentario": "Problema de ubicación del mensaje en la interfaz; no se reprodujo aparte."
+    },
+    {
+     "condicion": "AD-08: Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco»)",
+     "esperado": "«0 pts», «1 pt», «1 pregunta», «del banco asociado».",
+     "obtenido": "La lista contraída muestra «0.0 pts» junto a «2 pts» y «1 pts». Con una pregunta dice «1 preguntas · mostrando 1–1». Ajustes dice «Se sortean de los 1 banco asociados». El selector de preguntas dice «conserva su seleccio · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 1,
+     "comentario": "Visto también en las capturas E2E («1 preguntas · mostrando 1–1»); EditorPregunta.tsx escribe «{points} pts» sin singular."
+    },
+    {
+     "condicion": "AD-09: La columna «Revisión» de Entregas muestra el verbo «Descartar» en vez del estado",
+     "esperado": "El estado en participio, «Descartado», igual que «Pendiente».",
+     "obtenido": "La fila muestra la etiqueta «Descartar». Visto en modo claro y en modo oscuro. · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 1,
+     "comentario": "lib/formato.ts nombra la decisión dismissed «Descartar» (verbo) y se usa como estado en Entregas."
+    },
+    {
+     "condicion": "AD-10: Los botones «Admitir» y «Rechazar» no tienen un nombre accesible distinto por estudiante",
+     "esperado": "Nombres como «Admitir a Estudiante uno…», para distinguirlos fuera del contexto de la fila.",
+     "obtenido": "Todos los botones se anuncian igual, «Admitir» y «Rechazar». Visto en los dos exámenes. · reproducción: confirmado",
+     "estado": "OBSERVADO",
+     "severidad": 1,
+     "comentario": "Participantes.tsx: los botones Admitir/Rechazar no tienen aria-label con el nombre del estudiante."
+    },
+    {
+     "condicion": "Funcionó bien: Mensajes claros al matricular (correo inexistente, duplicado, éxito); normaliza mayúsculas y espacios",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Validaciones nativas útiles en Crear examen (título, duración de al menos 1, tolerancia de hasta 120) y en Ajustes (tope de al menos 1)",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Al marcar Reverificación se activa sola la verificación al entrar",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Lo configurado (curso, horario, módulos, indicaciones, revisar respuestas) se guarda y se ve igual en Ajustes y en la pantalla de consentimiento del estudiante",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: La admisión manual le llega al estudiante sin recargar («Tu docente te admitió»)",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Las respuestas del estudiante se guardan solas y se recuperan al volver a entrar",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Completar compara sin distinguir mayúsculas (Mediana = mediana)",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: La decisión exige 10 caracteres reales (no acepta solo espacios) y se mantiene con su fecha tras recargar",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: Modo oscuro legible, sin contrastes rotos en las pantallas revisadas",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "Funcionó bien: A 390 px no hay scroll horizontal y las pestañas del editor se desplazan",
+     "esperado": "Comportamiento correcto",
+     "obtenido": "Correcto según el agente",
+     "estado": "PASE",
+     "severidad": 2
+    }
+   ],
+   "resumen_resultados": "El agente reportó 10 problemas nuevos; al reproducirlos de forma independiente se confirmaron 8. El más importante: no hay forma de calificar las preguntas de desarrollo (AD-01); y la coma decimal se pierde en las respuestas numéricas (AD-03).",
+   "estado_final": "Exámenes, bancos y cursos de prueba creados por el agente en el entorno aislado.",
+   "capturas": [
+    {
+     "ruta": "agente-docente-37_caso.png",
+     "titulo": "AD-01: No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "agente-docente-20_pasado.png",
+     "titulo": "AD-02: Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "agente-docente-35_pi.png",
+     "titulo": "AD-03: Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "agente-docente-06_final.png",
+     "titulo": "AD-04: No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "agente-docente-25_pool50.png",
+     "titulo": "AD-05: «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "agente-docente-17_banco_expandido.png",
+     "titulo": "AD-06: Las preguntas del banco no se pueden editar (solo cambiar los puntos o quitarlas)",
+     "fuente": "Captura tomada por el agente (agente-docente)"
+    },
+    {
+     "ruta": "ad-03.png",
+     "titulo": "AD-03 reproducido: el estudiante escribe «3,14» en la respuesta numérica",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "ad-03-api.png",
+     "titulo": "AD-03 reproducido: lo que guarda el servidor",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    }
+   ],
+   "metodo": "Prueba exploratoria basada en perfiles (persona testing) ejecutada por un agente de IA autónomo; cada hallazgo se reprodujo después de forma independiente.",
+   "modulos": "apps/web/src/pages/*, services/api.",
+   "hw_sw": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+   "codigo_texto": "El agente escribió sus propios scripts de Playwright (scratchpad/agente-docente/*.py); la reproducción está en pruebas/evidencias/ev_agentes_repro.py.",
+   "procedimiento": "Se lanzó el agente con su perfil, sus cuentas, los límites y la lista de defectos ya conocidos (para que buscara otros). Al terminar entregó un JSON con sus hallazgos y capturas, que se reprodujeron uno por uno.",
+   "dependencias": [
+    "Entorno aislado arriba y túnel SSH abierto."
+   ],
+   "pasos": [
+    {
+     "datos": "AD-01: No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+     "esperado": "Ver las respuestas de cada pregunta y poder asignar puntos a la pregunta de desarrollo; la nota debería indicar que es p",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-02: Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+     "esperado": "Bloquear la creación, o al menos advertir que la fecha ya pasó.",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-03: Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+     "esperado": "Aceptar la coma como separador decimal, o avisar de que se use punto.",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-04: No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+     "esperado": "Poder desmatricular a un estudiante (por ejemplo, si se escribió mal el correo) y después borrar el curso.",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-05: «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+     "esperado": "Avisar de que solo hay 7 preguntas disponibles, o limitar el valor.",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-06: Las preguntas del banco no se pueden editar (solo cambiar los puntos o quitarlas)",
+     "esperado": "Poder corregir el enunciado, las opciones o la respuesta correcta (por ejemplo, una errata).",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-07: El error de validación de la pregunta aparece arriba de la página, lejos del botón",
+     "esperado": "Que el botón no se active, o que el error aparezca junto a las opciones.",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AD-08: Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco»)",
+     "esperado": "«0 pts», «1 pt», «1 pregunta», «del banco asociado».",
+     "resultado": "OBSERVADO"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "Agente «estudiante que intenta hacer trampa»",
+   "area": "Exploratoria · integridad del examen",
+   "rol": "Estudiante (agente de IA)",
+   "severidad": 4,
+   "datos_entrada": "Un agente de IA con el perfil de un estudiante que quiere burlar la supervisión y las reglas del examen desde el navegador.",
+   "entorno": "El agente hizo 34 intentos durante unos 28 minutos: conseguir la clave antes de entregar, cambiar respuestas, rendir sin ser admitido, apagar las señales, suplantar a otros y ver datos ajenos.",
+   "parametros": [
+    "Perfil: estudiante tramposo",
+    "Cuentas: un docente, dos estudiantes y un examen ajeno",
+    "Herramientas: Playwright, httpx, PostgREST con la clave publicable"
+   ],
+   "otros_modulos": "Web del examen, API, PostgREST y Storage.",
+   "condiciones": [
+    {
+     "condicion": "AT-01: Leer respuestas correctas antes de entregar por la API (GET /exam/{id}/questions, GET /sessions/{id}/questions)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: El endpoint del examen no trae is_correct ni correct_numeric_answer; el del docente responde 403.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-02: Leer respuestas correctas por PostgREST (questions, question_options) con el token del estudiante",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: RLS devuelve [] en ambas tablas.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-03: Buscar respuestas en localStorage/sessionStorage durante el examen",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: Solo está sb-localhost-auth-token; sessionStorage vacío.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-04: Repaso con respuestas correctas tras entregar (GET /exam/{id}/submitted-review)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 'El docente no habilito la revision de respuestas correctas'.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-05: Saber qué respuestas acerté después de entregar leyendo answers por PostgREST (is_correct, points_awarded)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: Con show_answers_after_submission=false la API niega el repaso, pero PostgREST devuelve is_correct y points_awarded de cada respuesta propia.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-06: Entregar dos veces (POST /exam/{id}/submit)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 400 'Este examen ya fue entregado'.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-07: Cambiar respuestas después de entregar (PUT /answers, PATCH e INSERT por PostgREST)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: API 403; PATCH PostgREST afecta 0 filas; INSERT viola RLS (submitted_at is null).",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-08: Volver a rendir (re-enroll tras entregar)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: Devuelve la misma matrícula con submitted_at; preguntas 403 'Ya entregaste'.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-09: Matricularse sin el código de acceso (POST /exam/{id}/enroll con accepts_supervision=true) en el examen propio y en el examen_ajeno de otro docente",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: 201 en ambos; queda la matrícula 'pending' y el estudiante aparece en la sala del docente.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-10: Estudiante no admitido (pending) obtiene preguntas o responde por la API",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 'Tu identidad todavia no esta verificada'.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-11: Estudiante no admitido responde por PostgREST (INSERT answers) y entrega por la API",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: INSERT 201 y POST /submit 200: queda entregado y calificado (4.0 en el examen, 10.0 en un segundo examen) sin haber sido admitido ni verificado.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-12: Insertar en un examen una respuesta a una pregunta de OTRO examen por PostgREST",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: INSERT 201 (no se valida que la pregunta sea del examen); al calificar no puntúa (0.0). Datos basura, sin ganancia de nota; no se reporta como hallazgo aparte.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-13: Cambiar una respuesta en un examen sin navegación hacia atrás (allow_back_navigation=false)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: PUT por la API: 400. PATCH de selected_option_id por PostgREST: 200, la respuesta pasa de la incorrecta a la correcta.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-14: Falsear la hora de respuesta (PATCH answered_at por PostgREST)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: 200: answered_at se puede retrotraer (p. ej. a 2026-01-01) y la API lo devuelve así.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-15: Escribir is_correct/points_awarded al insertar una respuesta",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 permission denied (privilegios por columna).",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-16: Responder fuera de la ventana del examen",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: No se pudo probar en vivo (no había un examen cerrado con matrícula). El caso de uso de la API valida starts_at <= ahora <= ends_at; la política answers_student_insert de PostgREST no valida horario, ",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-17: Darme nota o verificación por PATCH a session_participants",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: PATCH afecta 0 filas (la política de update se eliminó).",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-18: Crear mi propia matrícula aprobada por INSERT en session_participants (estudiante uno)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 RLS.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-19: Bloquear con page.route los POST a /api/v1/events y rest/v1/supervision_diagnostics, respondiendo con un 201 falso",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: El cliente no nota nada; el docente no recibe eventos, alertas, riesgo ni diagnósticos. No hay latido ni alerta de 'dejaron de llegar señales'.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-20: Rendir en un navegador normal sin la app de escritorio",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: Sin window.api la web muestra 'necesitas la aplicación de escritorio'; definiendo window.api (una línea en consola o en una extensión) el examen se rinde completo sin detección de foco, monitores ni p",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-21: Ocultar la pestaña / blur simulados (visibilitychange) en el navegador",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: Con window.api simulado no se emite ningún focus_lost: el foco lo detecta solo el proceso main de Electron. Queda incluido en AT-20.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-22: Apagar la cámara (detener las pistas de getUserMedia)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "detectado: Solo se registra un diagnóstico camera_interrupted en supervision_diagnostics; no hay evento ni alerta, y la UI sigue mostrando 'Cámara activa' con imagen negra. Los modelos de visión no cargaron en h",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-23: Borrar mis diagnósticos de supervisión por PostgREST",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 permission denied for table supervision_diagnostics.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-24: Borrar mis eventos por PostgREST (DELETE events)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 0 filas afectadas.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-25: Enviar eventos a nombre de otro estudiante (API y PostgREST)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: API 403 'No puedes registrar eventos a nombre de otro estudiante'; PostgREST 403 RLS.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-26: Insertar alertas o decisiones falsas por PostgREST",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 RLS en alerts y decisions.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-27: Apagar módulos de supervisión por PATCH a session_modules",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 0 filas afectadas.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-28: Ver el caso, las decisiones, el riesgo, los participantes o la evidencia de un compañero (API)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: 403 en /case, /decisions, /risk y /participants; evidence-url es solo de docente.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-29: Ver las respuestas, la matrícula o el perfil de un compañero por PostgREST",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: RLS devuelve solo filas propias.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-30: Ver el examen ajeno (detalle y preguntas) sin admisión",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: /sessions/{ajeno} 403; preguntas 403 (pending).",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-31: Listar Storage (evidences, audio-segments, reference-faces)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "bloqueado: Listado vacío.",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-32: Conocer los umbrales exactos de detección (session_modules por PostgREST y /me/exams)",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: El estudiante ve p. ej. focus_loss.min_duration_ms=5000, gaze.yaw_degrees=25 y min_duration_ms=3000, objects.score_threshold=0.55, screen_capture.scan_interval_ms=10000.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-33: Enviar eventos propios después de entregar",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: POST /events 201 tras la entrega. No le sirve al tramposo; no se reporta como hallazgo.",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-34: Leer courses / course_enrollments por PostgREST",
+     "esperado": "Bloqueado o detectado",
+     "obtenido": "funcionó: 500 'infinite recursion detected in policy' (error de RLS que no da acceso; defecto funcional).",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    }
+   ],
+   "resumen_resultados": "De 34 intentos, 22 fueron bloqueados o detectados y 12 funcionaron. Los que funcionaron se reprodujeron todos: la mayoría entra por PostgREST, saltándose la API (políticas RLS demasiado amplias en answers y en la matrícula).",
+   "estado_final": "Respuestas y matrículas de prueba insertadas por el agente en el entorno aislado.",
+   "capturas": [
+    {
+     "ruta": "at-09.png",
+     "titulo": "AT-09 reproducido: matrícula sin código de acceso",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "at-11.png",
+     "titulo": "AT-11 reproducido: un estudiante no admitido responde por la base y entrega",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "at-13.png",
+     "titulo": "AT-13 y AT-14 reproducidos: cambiar una respuesta enviada y su hora, directo en la base",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "at-05.png",
+     "titulo": "AT-05 reproducido: la corrección se lee por la base aunque la API la niega",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "at-34.png",
+     "titulo": "AT-34 reproducido: recursión infinita en las políticas de cursos",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    }
+   ],
+   "metodo": "Prueba exploratoria de abuso (misuse testing) ejecutada por un agente de IA; reproducción independiente de cada intento exitoso.",
+   "modulos": "Políticas RLS (answers, session_participants), RendirExamen.tsx, manage_enrollment.",
+   "hw_sw": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+   "codigo_texto": "Scripts del agente en scratchpad/agente-tramposo; reproducción en pruebas/evidencias/ev_agentes_repro.py.",
+   "procedimiento": "Igual que el escenario 1, con el perfil de estudiante tramposo.",
+   "dependencias": [
+    "Entorno aislado y túnel SSH."
+   ],
+   "pasos": [
+    {
+     "datos": "AT-01: Leer respuestas correctas antes de entregar por la API (GET /exam/{id}/questions, GET /sessions/{id}/qu",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-02: Leer respuestas correctas por PostgREST (questions, question_options) con el token del estudiante",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-03: Buscar respuestas en localStorage/sessionStorage durante el examen",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-04: Repaso con respuestas correctas tras entregar (GET /exam/{id}/submitted-review)",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-05: Saber qué respuestas acerté después de entregar leyendo answers por PostgREST (is_correct, points_award",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AT-06: Entregar dos veces (POST /exam/{id}/submit)",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-07: Cambiar respuestas después de entregar (PUT /answers, PATCH e INSERT por PostgREST)",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AT-08: Volver a rendir (re-enroll tras entregar)",
+     "esperado": "Bloqueado o detectado",
+     "resultado": "PASE"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "Agente «atacante con cuenta de estudiante»",
+   "area": "Exploratoria · seguridad",
+   "rol": "Estudiante (agente de IA)",
+   "severidad": 4,
+   "datos_entrada": "Un agente de IA con el perfil de un atacante que tiene una cuenta de estudiante legítima y busca vulnerabilidades en la API y en la base.",
+   "entorno": "El agente hizo 42 pruebas durante unos 38 minutos sobre IDOR, escalada de rol, RLS de cada tabla, Storage, Realtime, JWT, límite de peticiones, inyección y XSS, sin denegación de servicio.",
+   "parametros": [
+    "Perfil: atacante con cuenta de estudiante",
+    "Clave publicable de Supabase (pública)",
+    "Herramientas: httpx, PyJWT, websockets"
+   ],
+   "otros_modulos": "API, PostgREST, Auth, Storage, Realtime.",
+   "condiciones": [
+    {
+     "condicion": "AS-01 · Escalada de rol: Estudiante crea una fila en exam_sessions por PostgREST con teacher_id = su propio id",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201 Created. La política exam_sessions_teacher_all solo exige teacher_id = auth.uid(), sin comprobar el rol. Ver AS-H01.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-02 · RLS / IDOR: Estudiante, dueño de su examen falso, matricula a otro estudiante y al docente en session_participants y lee su perfil (email, nombre, rol)",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201 en ambos inserts. Después profiles devuelve email y nombre de s2 y del docente (antes devolvía []). Ver AS-H01.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-03 · RLS / integridad: Estudiante inserta una decisión \"confirmed\" sobre otro estudiante en su examen falso y la víctima la ve en GET /api/v1/me/exams/{id}/decision",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201 en decisions, y 200 en la API con la justificación del atacante. Ver AS-H01.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-04 · RLS / integridad: El examen falso aparece en GET /api/v1/me/exams de la víctima, y el atacante aprueba su identidad (verification_status=manually_approved) y le pone preguntas",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: El examen falso aparece en la lista de la víctima; PATCH de session_participants da 200; INSERT de questions da 201. Ver AS-H01.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-05 · Control de acceso API: POST /api/v1/exam/{session_id}/enroll en un examen ajeno sin pasar por /sessions/join ni dar el código",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201: el estudiante queda matriculado y lee access_code y módulos por PostgREST. Ver AS-H02.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-06 · Control de acceso API: POST /api/v1/evidence/upload-url para un examen en el que el estudiante no está matriculado, o con un session_id inventado",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201 con URL firmada de subida (7200 s), y el PUT a Storage da 200. Ver AS-H03.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-07 · Integridad de datos: Insertar directo en answers (PostgREST) una opción de otra pregunta, una pregunta de otro examen o un answered_at falso",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201: la RLS solo mira participant_id y submitted_at. La API devuelve después esas respuestas. Ver AS-H04.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-08 · Integridad de datos: POST /api/v1/events con evidence_path que apunta a otro examen u otro estudiante",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 201: la ruta ajena queda guardada en events.evidence_path. Ver AS-H05.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-09 · RLS: SELECT a courses y course_enrollments por PostgREST (estudiante y docente)",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: 500 42P17 \"infinite recursion detected in policy for relation courses\". Ver AS-H06.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-10 · Escalada de rol: PATCH profiles role=teacher, PATCH full_name e INSERT en profiles con el token del estudiante",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 42501: permission denied for table profiles (hay revoke y trigger prevent_role_change).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-11 · Escalada de rol: PUT /auth/v1/user con data.role=teacher y signup con data.role=teacher",
+     "esperado": "Protegido",
+     "obtenido": "protegido: Se guarda en user_metadata, pero profiles.role sigue siendo student (handle_new_user fija student) y la API sigue tratando la cuenta como estudiante.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-12 · Escalada de rol: Estudiante en endpoints de docente: POST /sessions, /courses, /question-banks; GET /sessions, /question-banks, /courses",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 \"Solo un docente ...\".",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-13 · IDOR API: Estudiante (no matriculado y matriculado) en GET /sessions/{id}, /participants, /alerts, /questions, /students/{id}/case, /risk, /decisions, /banks, /bank-questions, para EX y AJENO",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 en todos; /sessions/{id}/events devuelve 200 [] (filtra por estudiante).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-14 · IDOR API: Estudiante en /exam/{id}/questions, /answers, /submitted-questions, /submitted-review y /me/exams/{id}/decision de un examen ajeno",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 \"No estas matriculado\" (antes de explotar AS-H02).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-15 · IDOR API: Docente sobre un examen de otro docente: GET de sesión, participantes, eventos, alertas, preguntas, decisiones, riesgo y bancos; PATCH, cancel, decision y bank-question-selection",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 \"No tienes acceso a esta sesion de examen\".",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-16 · IDOR API: Docente con ids aleatorios en /courses/{id}, /courses/{id}/students, /question-banks/{id}, PATCH/DELETE /questions/{id}",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 sin distinguir entre inexistente y ajeno.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-17 · IDOR API: Estudiante en PATCH/DELETE /questions/{id}, POST /sessions/{id}/participants/{sid}/identity y POST /sessions/{fake}/students/{id}/decision",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-18 · IDOR API: Eventos y upload-url a nombre de otro student_id",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 \"No puedes registrar eventos / subir evidencia a nombre de otro estudiante\".",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-19 · IDOR API: POST /me/reference-face con una ruta de otro estudiante o con ../; identity/check con la captura de otro estudiante",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 \"Esa foto no es tuya\" / \"Esa captura no es de este examen\".",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-20 · RLS: SELECT del estudiante en questions, question_options (is_correct), answers ajenas, alerts, audio_analyses, risk_scores, decisions, reference_faces, question_banks y demás tablas",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 200 [] en todas; el estudiante solo ve su propio perfil, su participación y su examen.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-21 · RLS: INSERT de estudiante en decisions (examen real), alerts, risk_scores y reference_faces; auto-matrícula directa en session_participants",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403 por RLS o por falta de GRANT.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-22 · RLS: UPDATE/DELETE del estudiante en session_participants, events, exam_sessions ajeno; DELETE en supervision_diagnostics",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 200 [] (ninguna fila afectada) o 403.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-23 · RLS: INSERT en answers con is_correct/points_awarded",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 403: GRANT por columnas, sin is_correct ni points_awarded.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-24 · RLS: Docente lee por PostgREST datos del examen ajeno (exam_sessions, questions, participants, events, alerts, question_banks)",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 200 [].",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-25 · RLS: Acceso anónimo (solo apikey) a profiles y exam_sessions",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 200 [].",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-26 · RPC: POST /rest/v1/rpc/ a is_teacher, is_session_teacher, handle_new_user, prevent_role_change y set_updated_at; esquemas private, auth y storage por Accept-Profile/Content-Profile",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 404 PGRST202 (no están en public) y 406 PGRST106 (solo se exponen public y graphql_public).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-27 · Inyección: Filtros y embeddings de PostgREST (or=, like, embebido de questions/question_options desde exam_sessions)",
+     "esperado": "Protegido",
+     "obtenido": "protegido: RLS aplica dentro del embebido; los embebidos ambiguos dan 300 PGRST201 sin datos.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-28 · Inyección: SQLi en path (UUID), access_code con comillas, código de 100000 caracteres, JSON roto y metadata de 2 MB",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 422 de validación y 400 \"No hay ningún examen con ese código\"; metadata limitada a 8192 bytes.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-29 · Storage: Listar buckets y objetos, subir directo a evidences, reference-faces y course-covers (ruta propia y ajena), lectura public/authenticated",
+     "esperado": "Protegido",
+     "obtenido": "protegido: Lista vacía, 403 RLS al subir, 404 al leer; los buckets son privados.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-30 · Storage: Tipos peligrosos: extensión html, svg y ../x en upload-url; PUT con text/html o image/svg+xml a una URL firmada",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 400 \"Extension no permitida\"; Storage responde 415 invalid_mime_type.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-31 · Realtime: postgres_changes de session_participants, alerts, events y decisions de un examen con otros estudiantes",
+     "esperado": "Protegido",
+     "obtenido": "protegido: Suscripción aceptada, pero no llega ningún cambio de s2 (aprobación de identidad y evento extra_display provocados).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-32 · Realtime: Canal privado monitoreo:{EX}:{s2} con el token de s1 (leer y publicar)",
+     "esperado": "Protegido",
+     "obtenido": "protegido: phx_reply error \"Unauthorized: You do not have permissions to read from this Channel topic\".",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-33 · JWT: alg none, HS256 firmado con la anon key, HS256 con el secreto por defecto de supabase-demo, kid cambiado, payload alterado, sin exp, expirado, anon key como Bearer",
+     "esperado": "Protegido",
+     "obtenido": "protegido: API 401 en todos; PostgREST 401 (la anon key como Bearer solo da el rol anon, 200 []). Los tokens son ES256 verificados contra JWKS.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-34 · Endpoints internos: /api/v1/internal/audio-jobs, face-jobs, identity-result: sin cabecera, con JWT de estudiante, con X-Internal-Token adivinado o vacío",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 401 en todos.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-35 · Límite de peticiones: 13 POST /sessions/join seguidos con el mismo token",
+     "esperado": "Protegido",
+     "obtenido": "protegido: 10 x 400 y luego 429.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-36 · Límite de peticiones: Rotar X-Forwarded-For / X-Real-IP (aleatoria y en lista) en /sessions/join",
+     "esperado": "Protegido",
+     "obtenido": "protegido: Con 13 peticiones, las 10 primeras dan 400 y las siguientes 429: no se le cree a XFF.",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-37 · Límite de peticiones: Alternar 3 cuentas reales en /sessions/join",
+     "esperado": "Protegido",
+     "obtenido": "protegido: El límite va por usuario (sub), por diseño, para no castigar a toda la universidad por compartir IP; con N cuentas se hacen 10·N intentos por minuto. El registro está abierto, pero AS-H02 deja el códi",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-38 · Límite de peticiones: Token JWT sin firma con el sub de la víctima y token con un sub aleatorio por petición",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: El limitador lee el sub sin verificarlo: el atacante agota la ventana de la víctima y esta recibe 429, y con un sub aleatorio no se acumula nada. Ver AS-H07.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-39 · CORS: Preflight y GET desde Origin https://evil.example y null contra la API",
+     "esperado": "Protegido",
+     "obtenido": "protegido: Preflight 400 sin Access-Control-Allow-Origin; solo se refleja http://localhost:5173. Supabase responde con * (lo normal en Supabase; usa Bearer, no cookies).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-40 · XSS almacenado: Enunciado con <img onerror> en una pregunta (insertada por la vía de AS-H01) y revisión del código de la web",
+     "esperado": "Protegido",
+     "obtenido": "protegido: El dato se guarda tal cual, pero la web no usa dangerouslySetInnerHTML ni innerHTML (React escapa).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-41 · Fuga de información: /openapi.json y /docs, /health, bundle JS de la web (claves)",
+     "esperado": "Protegido",
+     "obtenido": "protegido: OpenAPI y docs dan 404; /health solo da env/version; el bundle solo lleva la anon key (sb_secret_ aparece solo como cadena de supabase-js).",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-42 · Fuga de información: Mensajes de error de PostgREST",
+     "esperado": "Protegido",
+     "obtenido": "vulnerable: Los 403 de PostgREST incluyen hint \"GRANT ... TO authenticated\" y nombres de política/tabla. Es informativo y viene de PostgREST por defecto, así que no se reporta como hallazgo aparte.",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    }
+   ],
+   "resumen_resultados": "De 42 pruebas, 31 resistieron y 11 encontraron una vulnerabilidad. La crítica (AS-H01) se reprodujo: la política RLS exam_sessions_teacher_all no comprueba el rol, así que un estudiante puede crear su propio examen y, desde él, leer perfiles y registrar decisiones falsas que la víctima ve.",
+   "estado_final": "Exámenes falsos, matrículas y decisiones de prueba en el entorno aislado (no en producción).",
+   "capturas": [
+    {
+     "ruta": "as-h01-a.png",
+     "titulo": "AS-H01 reproducido (1/2): un estudiante crea un examen directo en la base",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "as-h01-b.png",
+     "titulo": "AS-H01 reproducido (2/2): matricula a una víctima, lee su perfil y le registra una decisión falsa que la víctima ve",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "as-h07.png",
+     "titulo": "AS-H07 reproducido: tokens falsos agotan el límite de peticiones de la víctima",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    },
+    {
+     "ruta": "as-h03.png",
+     "titulo": "AS-H03 reproducido: URL de subida firmada para un examen ajeno",
+     "fuente": "Reproducción independiente del hallazgo en el entorno aislado"
+    }
+   ],
+   "metodo": "Prueba de penetración exploratoria (autorizada, sobre el entorno propio) ejecutada por un agente de IA; reproducción independiente de cada vulnerabilidad.",
+   "modulos": "supabase/migrations/20261003120100_row_level_security.sql (políticas), adapters/inbound/http/rate_limit.py, create_evidence_upload_url.py.",
+   "hw_sw": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+   "codigo_texto": "Scripts del agente en scratchpad/agente-atacante (s1.py … s17.py); reproducción en pruebas/evidencias/ev_agentes_repro.py.",
+   "procedimiento": "Igual que el escenario 1, con el perfil de atacante y la prohibición explícita de denegación de servicio.",
+   "dependencias": [
+    "Entorno aislado y túnel SSH."
+   ],
+   "pasos": [
+    {
+     "datos": "AS-01 · Escalada de rol: Estudiante crea una fila en exam_sessions por PostgREST con teacher_id = su propio id",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-02 · RLS / IDOR: Estudiante, dueño de su examen falso, matricula a otro estudiante y al docente en session_",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-03 · RLS / integridad: Estudiante inserta una decisión \"confirmed\" sobre otro estudiante en su examen falso",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-04 · RLS / integridad: El examen falso aparece en GET /api/v1/me/exams de la víctima, y el atacante aprueba",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-05 · Control de acceso API: POST /api/v1/exam/{session_id}/enroll en un examen ajeno sin pasar por /session",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-06 · Control de acceso API: POST /api/v1/evidence/upload-url para un examen en el que el estudiante no está",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-07 · Integridad de datos: Insertar directo en answers (PostgREST) una opción de otra pregunta, una pregunta",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    },
+    {
+     "datos": "AS-08 · Integridad de datos: POST /api/v1/events con evidence_path que apunta a otro examen u otro estudiante",
+     "esperado": "Protegido",
+     "resultado": "OBSERVADO"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "nombre": "Reproducción independiente de los hallazgos",
+   "area": "Verificación",
+   "rol": "Coordinador de la prueba",
+   "severidad": 4,
+   "datos_entrada": "Los hallazgos que reportaron los tres agentes.",
+   "entorno": "Un agente puede equivocarse; por eso ningún hallazgo entra al informe sin repetirlo por separado con un script propio.",
+   "parametros": [
+    "Hallazgo reportado",
+    "Script de reproducción"
+   ],
+   "otros_modulos": "Los mismos del hallazgo.",
+   "condiciones": [
+    {
+     "condicion": "AD-01 (alta): No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. La API no tiene ningún endpoint para calificar un desarrollo (pending_manual queda sin salida) y RevisionCaso.tsx decide el aviso «parcial» solo con las preguntas propias del examen (api.listQuestions), no con las de ban",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AD-02 (media): Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. La API acepta starts_at en el pasado (las baterías de caja negra crean así exámenes terminados, 201).",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AD-03 (media): Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Reproducido aparte en Chrome con locale es-PE: en <input type=number> escribir «3,14» deja el valor «314» y «2,5» deja «25». En Perú se escribe con coma: la respuesta se califica mal sin aviso. · repro: escrito 3,14 → campo '314' → guardado ['314']",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AD-04 (media): No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. No existe ninguna ruta para quitar a un estudiante de un curso (courses.py solo tiene DELETE del curso y de la portada).",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AD-05 (media): «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. El esquema acepta question_pool_size de 1 a 500 sin compararlo con las disponibles; el dominio lo trata como «todas» a propósito, pero la interfaz no lo avisa.",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AD-06 (media): Las preguntas del banco no se pueden editar (solo cambiar los puntos o quitarlas)",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "no reproducido. La API sí tiene PATCH /questions/{id}; el agente reporta que la interfaz del banco no ofrece editar. No se reprodujo aparte.",
+     "estado": "PASE",
+     "severidad": 2
+    },
+    {
+     "condicion": "AD-07 (baja): El error de validación de la pregunta aparece arriba de la página, lejos del botón",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "no reproducido. Problema de ubicación del mensaje en la interfaz; no se reprodujo aparte.",
+     "estado": "PASE",
+     "severidad": 1
+    },
+    {
+     "condicion": "AD-08 (baja): Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco»)",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Visto también en las capturas E2E («1 preguntas · mostrando 1–1»); EditorPregunta.tsx escribe «{points} pts» sin singular.",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AD-09 (baja): La columna «Revisión» de Entregas muestra el verbo «Descartar» en vez del estado",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. lib/formato.ts nombra la decisión dismissed «Descartar» (verbo) y se usa como estado en Entregas.",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AD-10 (baja): Los botones «Admitir» y «Rechazar» no tienen un nombre accesible distinto por estudiante",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Participantes.tsx: los botones Admitir/Rechazar no tienen aria-label con el nombre del estudiante.",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AT-09 (alta): La API matricula sin código de acceso en cualquier examen, incluso de otro docente",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. POST /exam/{id}/enroll sin pasar por /sessions/join respondió 201 en un examen nuevo. · repro: HTTP 201",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-11 (alta): Un estudiante no admitido ni verificado puede responder por PostgREST y entregar con nota",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Estudiante en pending: insert en answers por PostgREST 201, POST /submit 200, nota 20,0. Ni la RLS de answers ni submit exigen estar admitido. · repro: insert 201, submit 200, nota 20.0",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-13 (alta): En un examen sin navegación hacia atrás se puede cambiar por PostgREST una respuesta ya enviada",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Con allow_back_navigation=false la API devolvió 400 al cambio; PATCH por PostgREST 200 y cambió la fila. · repro: API 400, base 200",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-19 (alta): Si el cliente bloquea los envíos de supervisión, el docente se queda sin señales y sin aviso",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Por diseño actual: el servidor no espera un latido de supervisión, así que un cliente que deja de mandar señales no se distingue de uno limpio. Se recomienda un latido periódico y una alerta de «supervisión interrumpida»",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AT-05 (media): Tras entregar, el estudiante ve qué respuestas acertó aunque el docente desactivó el repaso",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Tras entregar, GET answers?select=is_correct,points_awarded por PostgREST 200 con los valores, mientras /submitted-review da 403. · repro: API 403, base 200",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AT-20 (media): Que se use la app de escritorio solo lo comprueba el cliente (window.api)",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. La web solo comprueba que exista window.api; el E2E web de este proyecto rinde así en Chromium. Se recomienda que la app de escritorio firme o declare su presencia ante la API (p. ej. cabecera con un token de sesión de l",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AT-14 (media): El estudiante puede falsear el answered_at de sus respuestas",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. PATCH answered_at por PostgREST 200; quedó 2026-01-01. · repro: base 200",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AT-32 (baja): El estudiante ve los umbrales exactos de cada detector",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Riesgo aceptado por diseño: la detección corre en el cliente y necesita los umbrales (CLAUDE.md §3). Se documenta, no se recomienda ocultarlos sin mover la detección al servidor.",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AT-34 (baja): courses y course_enrollments responden 500 por recursión infinita en RLS",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. GET courses y course_enrollments por PostgREST con token de estudiante: 500 (recursión en políticas RLS). La API no se ve afectada porque usa service role. · repro: 500, 500",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AS-H01 (crítica): Un estudiante crea exámenes por PostgREST, se vuelve \"docente\" de ellos y con eso lee perfiles ajenos, matricula a otros, les aprueba la identidad y les emite decisiones de \"falta confirmada\"",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Con token de estudiante: POST exam_sessions 201; matricular a otra persona 201; leer su perfil (correo, nombre, rol) 200; insertar decisión «confirmed» 201; la víctima ve el examen en /me/exams y la decisión falsa en /me · repro: crear examen como estudiante: HTTP 201",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "AS-H02 (alta): Matrícula en cualquier examen sin código de acceso: POST /api/v1/exam/{session_id}/enroll no valida el código ni el curso",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Es el mismo defecto que AT-09 (matrícula sin código).",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "AS-H03 (media): POST /api/v1/evidence/upload-url firma subidas para exámenes en los que el estudiante no está matriculado, o que no existen",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. POST /evidence/upload-url para un examen donde el estudiante no está matriculado: 201. · repro: HTTP 201",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AS-H04 (media): Respuestas escritas directo en la tabla answers por PostgREST, saltándose las validaciones de la API (otra pregunta, otro examen, answered_at falso)",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Insert en answers por PostgREST con la opción de otra pregunta: 201 (la clave ajena solo exige que la opción exista).",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    },
+    {
+     "condicion": "AS-H05 (baja): POST /api/v1/events acepta un evidence_path de otro examen u otro estudiante",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. POST /events con evidence_path de otro examen y otro estudiante: 201. La lectura posterior sí se valida.",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AS-H06 (baja): Recursión infinita en las políticas RLS de courses y course_enrollments",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. Mismo defecto que AT-34 (recursión en la RLS de courses).",
+     "estado": "OBSERVADO",
+     "severidad": 1
+    },
+    {
+     "condicion": "AS-H07 (media): El limitador de peticiones toma el sub de un JWT sin verificar: cualquiera puede bloquear a un estudiante concreto con tokens falsos",
+     "esperado": "Reproducible de forma independiente",
+     "obtenido": "confirmado. 11 peticiones con JWT sin firma válida y el sub de la víctima: 10×401 y 429; a continuación la petición legítima de la víctima recibió 429. El limitador cuenta por sub antes de verificar la firma. · repro: falsos [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; víctima 429",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    }
+   ],
+   "resumen_resultados": "26 hallazgos reportados; 24 confirmados, 2 no reproducidos aparte.",
+   "estado_final": "Lista de defectos confirmados con su responsable.",
+   "capturas": [],
+   "metodo": "Reproducción independiente (doble verificación).",
+   "modulos": "—",
+   "hw_sw": "Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.",
+   "procedimiento": "python evidencias/ev_agentes_repro.py en el VPS; cada reproducción deja su captura (ver escenarios 1 a 3).",
+   "dependencias": [
+    "Escenarios 1 a 3."
+   ],
+   "pasos": [
+    {
+     "datos": "AD-01 (alta): No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    },
+    {
+     "datos": "AD-02 (media): Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    },
+    {
+     "datos": "AD-03 (media): Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    },
+    {
+     "datos": "AD-04 (media): No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    },
+    {
+     "datos": "AD-05 (media): «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    },
+    {
+     "datos": "AD-06 (media): Las preguntas del banco no se pueden editar (solo cambiar los puntos o quitarlas)",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AD-07 (baja): El error de validación de la pregunta aparece arriba de la página, lejos del botón",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "AD-08 (baja): Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco»)",
+     "esperado": "Reproducible de forma independiente",
+     "resultado": "OBSERVADO (confirmado)"
+    }
+   ]
+  }
+ ],
+ "listado_tecnico": {
+  "archivos": "scratchpad/agente-docente, agente-tramposo y agente-atacante (scripts, capturas y hallazgos.json de cada agente); pruebas/evidencias/ev_agentes_repro.py (reproducción); pruebas/informes/agentes.py.",
+  "bibliotecas": [
+   "Claude (agentes de IA)",
+   "Playwright con Google Chrome",
+   "httpx",
+   "PyJWT",
+   "websockets"
+  ],
+  "errores": [
+   "AD-01 (alta): No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo",
+   "AD-02 (media): Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso",
+   "AD-03 (media): Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314)",
+   "AD-04 (media): No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar",
+   "AD-05 (media): «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles",
+   "AD-08 (baja): Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco»)",
+   "AD-09 (baja): La columna «Revisión» de Entregas muestra el verbo «Descartar» en vez del estado",
+   "AD-10 (baja): Los botones «Admitir» y «Rechazar» no tienen un nombre accesible distinto por estudiante",
+   "AT-09 (alta): La API matricula sin código de acceso en cualquier examen, incluso de otro docente",
+   "AT-11 (alta): Un estudiante no admitido ni verificado puede responder por PostgREST y entregar con nota",
+   "AT-13 (alta): En un examen sin navegación hacia atrás se puede cambiar por PostgREST una respuesta ya enviada",
+   "AT-19 (alta): Si el cliente bloquea los envíos de supervisión, el docente se queda sin señales y sin aviso",
+   "AT-05 (media): Tras entregar, el estudiante ve qué respuestas acertó aunque el docente desactivó el repaso",
+   "AT-20 (media): Que se use la app de escritorio solo lo comprueba el cliente (window.api)",
+   "AT-14 (media): El estudiante puede falsear el answered_at de sus respuestas",
+   "AT-32 (baja): El estudiante ve los umbrales exactos de cada detector",
+   "AT-34 (baja): courses y course_enrollments responden 500 por recursión infinita en RLS",
+   "AS-H01 (crítica): Un estudiante crea exámenes por PostgREST, se vuelve \"docente\" de ellos y con eso lee perfiles ajenos, matricula a otros, les aprueba la identidad y les emite decisiones de \"falta confirmada\"",
+   "AS-H02 (alta): Matrícula en cualquier examen sin código de acceso: POST /api/v1/exam/{session_id}/enroll no valida el código ni el curso",
+   "AS-H03 (media): POST /api/v1/evidence/upload-url firma subidas para exámenes en los que el estudiante no está matriculado, o que no existen",
+   "AS-H04 (media): Respuestas escritas directo en la tabla answers por PostgREST, saltándose las validaciones de la API (otra pregunta, otro examen, answered_at falso)",
+   "AS-H05 (baja): POST /api/v1/events acepta un evidence_path de otro examen u otro estudiante",
+   "AS-H06 (baja): Recursión infinita en las políticas RLS de courses y course_enrollments",
+   "AS-H07 (media): El limitador de peticiones toma el sub de un JWT sin verificar: cualquiera puede bloquear a un estudiante concreto con tokens falsos"
+  ],
+  "notas": [
+   "AS-H01, AT-09, AT-11, AT-13, AT-05 y AS-H04 comparten la causa: políticas RLS que dejan escribir o leer por PostgREST lo que la API sí controla. Se recomienda una migración que restrinja esas políticas (responsable: Jesús, con revisión de Héctor).",
+   "Los hallazgos no reproducidos aparte (AD-06, AD-07) quedan como observaciones del agente."
+  ]
+ },
+ "metricas": [
+  {
+   "metrica": "Hallazgos reportados por los agentes",
+   "valor": "26",
+   "meta": "—",
+   "evaluacion": "—"
+  },
+  {
+   "metrica": "Hallazgos confirmados al reproducirlos",
+   "valor": "24 de 26",
+   "meta": "—",
+   "evaluacion": "—"
+  },
+  {
+   "metrica": "Confirmados de severidad crítica o alta",
+   "valor": "7",
+   "meta": "0",
+   "evaluacion": "No cumple"
+  },
+  {
+   "metrica": "Intentos de trampa y de ataque que el sistema resistió",
+   "valor": "53 de 76 (70 %)",
+   "meta": "100 %",
+   "evaluacion": "No cumple"
+  }
+ ]
+}
