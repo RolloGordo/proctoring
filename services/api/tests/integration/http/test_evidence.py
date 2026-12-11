@@ -7,7 +7,13 @@ from uuid import UUID, uuid4
 import pytest
 from fastapi.testclient import TestClient
 
-from tests.conftest import CONTRACT_STUDENT_ID, OTHER_STUDENT_TOKEN, STUDENT_TOKEN, TEACHER_TOKEN
+from tests.conftest import (
+    CONTRACT_STUDENT_ID,
+    OTHER_STUDENT_TOKEN,
+    STUDENT_TOKEN,
+    TEACHER_TOKEN,
+    matricular,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -60,11 +66,20 @@ class TestWithoutAuth:
 
 class TestWithAuth:
     def test_a_student_gets_a_url_for_themselves(self, authed_client: TestClient) -> None:
+        matricular(authed_client.app, SESSION)
         response = authed_client.post(
             "/api/v1/evidence/upload-url", json=a_body(), headers=bearer(STUDENT_TOKEN)
         )
 
         assert response.status_code == 201
+
+    def test_403_when_not_enrolled_in_that_exam(self, authed_client: TestClient) -> None:
+        """AS-H03: conocer el id de un examen ajeno no da permiso de subida."""
+        response = authed_client.post(
+            "/api/v1/evidence/upload-url", json=a_body(), headers=bearer(STUDENT_TOKEN)
+        )
+
+        assert response.status_code == 403
 
     def test_403_for_another_students_evidence(self, authed_client: TestClient) -> None:
         response = authed_client.post(

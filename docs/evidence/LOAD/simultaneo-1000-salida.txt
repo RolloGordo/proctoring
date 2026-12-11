@@ -1,0 +1,52 @@
+warning: `VIRTUAL_ENV=/home/ubuntu/.cache/uv/builds-v0/.tmpzLBejZ` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+[2026-12-02 09:02:03,452] vmi3744408/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-02 09:02:03,454] vmi3744408/INFO/locust.main: Starting web interface at http://127.0.0.1:8089, press enter to open your default browser.
+[2026-12-02 09:02:03,485] vmi3744408/INFO/locust.main: Run time limit set to 421 seconds
+[2026-12-02 09:02:03,496] vmi3744408/INFO/locust.runners: Ramping to 1037 users at a rate of 20.00 per second
+[2026-12-02 09:02:54,663] vmi3744408/INFO/locust.runners: All users spawned: {"Docente": 17, "Estudiante": 1020} (1037 total users)
+[2026-12-02 09:09:03,756] vmi3744408/INFO/locust.main: --run-time limit reached, stopping test
+[2026-12-02 09:10:33,835] vmi3744408/INFO/locust.main: --autoquit time reached, shutting down
+[2026-12-02 09:10:33,949] vmi3744408/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     docente: admitir                                                                1022     2(0.20%) |   2395      37    9903   1700 |    2.43        0.00
+GET      docente: alertas                                                                 682     0(0.00%) |    897      17    8031     46 |    1.62        0.00
+GET      docente: sala de espera                                                          682     0(0.00%) |   1059      19    8118     78 |    1.62        0.00
+POST     entrega                                                                         1020     0(0.00%) |   4489      70   24019   5600 |    2.43        0.00
+PUT      examen: guardar respuestas                                                      6222     1(0.02%) |   6831      79   25383   7000 |   14.81        0.00
+GET      examen: mi estado                                                                494     0(0.00%) |   3845      26    8877   3900 |    1.18        0.00
+GET      examen: preguntas                                                               1021     1(0.10%) |   3814      67   23986   4400 |    2.43        0.00
+POST     examen: señal de supervisión                                                    2239     0(0.00%) |   4628      37   10533   4700 |    5.33        0.00
+POST     ingreso: código                                                                 1020     0(0.00%) |    726      79    5017    220 |    2.43        0.00
+POST     ingreso: matrícula                                                              1020     0(0.00%) |   1022      59    6030    280 |    2.43        0.00
+GET      sala de espera: mi estado                                                       9835     0(0.00%) |   2307      16    9367   2300 |   23.41        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     25257     4(0.02%) |   3623      16   25383   3400 |   60.12        0.01
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     docente: admitir                                                                     1700   3500   4200   4600   5400   6300   7200   8000   9400   9900   9900   1022
+GET      docente: alertas                                                                       46    120    480   1900   3900   4800   5500   5800   8000   8000   8000    682
+GET      docente: sala de espera                                                                78    240    990   2200   4400   5500   6300   6900   8100   8100   8100    682
+POST     entrega                                                                              5600   7600   8200   8500   9000   9400   9800  10000  12000  24000  24000   1020
+PUT      examen: guardar respuestas                                                           7000   7700   8100   8400   9300  10000  11000  11000  13000  25000  25000   6222
+GET      examen: mi estado                                                                    3900   4700   5100   5400   6000   6800   7900   8100   8900   8900   8900    494
+GET      examen: preguntas                                                                    4400   5500   6100   6400   7200   8100   9200   9400  11000  24000  24000   1021
+POST     examen: señal de supervisión                                                         4700   5400   5800   6100   6800   7600   8300   8800   9700  11000  11000   2239
+POST     ingreso: código                                                                       220    350    760   1300   2500   2900   3500   3700   4500   5000   5000   1020
+POST     ingreso: matrícula                                                                    280    460   1300   2300   3500   4100   4600   5000   5700   6000   6000   1020
+GET      sala de espera: mi estado                                                            2300   3200   3700   4000   4800   5500   6300   7000   8300   9400   9400   9835
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           3400   4900   6000   6500   7800   8700   9600  10000  12000  24000  25000  25257
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1                  POST docente: admitir: HTTPError('500 Server Error: Internal Server Error for url: docente: admitir')
+1                  POST docente: admitir: HTTPError('502 Server Error: Bad Gateway for url: docente: admitir')         
+1                  GET examen: preguntas: HTTPError('500 Server Error: Internal Server Error for url: examen: preguntas')
+1                  PUT examen: guardar respuestas: HTTPError('500 Server Error: Internal Server Error for url: examen: guardar respuestas')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+PRESUPUESTO ROTO: p95 de «docente: sala de espera» 5500 ms > 500 ms; p95 de «ingreso: código» 2900 ms > 500 ms; p95 de «docente: alertas» 4800 ms > 500 ms; p95 de «ingreso: matrícula» 4100 ms > 500 ms; p95 de «sala de espera: mi estado» 5500 ms > 500 ms; p95 de «docente: admitir» 6300 ms > 500 ms; p95 de «examen: preguntas» 8100 ms > 500 ms; p95 de «examen: mi estado» 6800 ms > 500 ms; p95 de «examen: guardar respuestas» 10000 ms > 500 ms; p95 de «examen: señal de supervisión» 7600 ms > 500 ms; p95 de «entrega» 9400 ms > 1500 ms

@@ -16,6 +16,11 @@ from proctoring_api.domain.errors import (
 )
 
 
+async def conflict_error_handler(_request: Request, exc: Exception) -> JSONResponse:
+    """`EmailAlreadyRegisteredError` -> 409: el recurso ya existe."""
+    return JSONResponse(status_code=status.HTTP_409_CONFLICT, content={"detail": str(exc)})
+
+
 async def domain_error_handler(_request: Request, exc: Exception) -> JSONResponse:
     """`DomainError` -> 400 con el mensaje tal cual.
 
@@ -47,6 +52,9 @@ async def authorization_error_handler(_request: Request, exc: Exception) -> JSON
 
 
 def register_error_handlers(app: FastAPI) -> None:
+    from proctoring_api.domain.account import EmailAlreadyRegisteredError
+
+    app.add_exception_handler(EmailAlreadyRegisteredError, conflict_error_handler)
     app.add_exception_handler(AuthenticationError, authentication_error_handler)
     app.add_exception_handler(AuthorizationError, authorization_error_handler)
     app.add_exception_handler(DomainError, domain_error_handler)

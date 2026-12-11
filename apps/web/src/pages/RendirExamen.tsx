@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { normalizarNumero } from '../lib/numero'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ApiError,
@@ -739,21 +740,11 @@ function CampoRespuesta({
 
   if (pregunta.question_type === 'numeric') {
     return (
-      <label className="campo" style={{ maxWidth: '220px', marginBottom: 0 }}>
-        <span>Tu respuesta</span>
-        <input
-          type="number"
-          step="any"
-          disabled={bloqueada}
-          defaultValue={respuesta?.numeric_answer ?? ''}
-          // onBlur y no onChange: guardar en cada tecla mandaría "4" cuando el
-          // estudiante va escribiendo "42".
-          onBlur={(e) => {
-            const valor = e.target.value.trim()
-            if (valor) onResponder({ question_id: pregunta.id, numeric_answer: valor })
-          }}
-        />
-      </label>
+      <RespuestaNumerica
+        bloqueada={bloqueada}
+        inicial={respuesta?.numeric_answer ?? ''}
+        onGuardar={(valor) => onResponder({ question_id: pregunta.id, numeric_answer: valor })}
+      />
     )
   }
 
@@ -978,5 +969,51 @@ function indexar(respuestas: Answer[]): Record<string, NewAnswer> {
         numeric_answer: r.numeric_answer
       }
     ])
+  )
+}
+
+/**
+ * Campo de texto y no `type="number"`: así «3,14» se guarda como 3.14 y no
+ * como 314 (AD-03). Si lo escrito no es un número se avisa y no se guarda.
+ */
+function RespuestaNumerica({
+  bloqueada,
+  inicial,
+  onGuardar
+}: {
+  bloqueada: boolean
+  inicial: string
+  onGuardar: (valor: string) => void
+}) {
+  const [error, setError] = useState(false)
+  const id = useId()
+  return (
+    <label className="campo" style={{ maxWidth: '220px', marginBottom: 0 }}>
+      <span>Tu respuesta</span>
+      <input
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        maxLength={30}
+        disabled={bloqueada}
+        defaultValue={inicial}
+        aria-invalid={error || undefined}
+        aria-describedby={error ? id : undefined}
+        // onBlur y no onChange: guardar en cada tecla mandaría "4" cuando el
+        // estudiante va escribiendo "42".
+        onBlur={(e) => {
+          const texto = e.target.value.trim()
+          if (!texto) return setError(false)
+          const valor = normalizarNumero(texto)
+          setError(valor === null)
+          if (valor !== null) onGuardar(valor)
+        }}
+      />
+      {error && (
+        <span id={id} className="ayuda" role="alert">
+          Escribe solo un número, por ejemplo 3,14 o -2.
+        </span>
+      )}
+    </label>
   )
 }

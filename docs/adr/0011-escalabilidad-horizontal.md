@@ -45,7 +45,7 @@ Además:
 
 ## Cómo se probó
 
-Locust (`loadtests/`), con exámenes completos simulados contra **Supabase local** (las 46 migraciones)
+Locust (`tests/carga/`), con exámenes completos simulados contra **Supabase local** (las 46 migraciones)
 y réplicas de 1 CPU y 512 MB detrás de nginx. Presupuestos: p95 < 500 ms por endpoint, entrega
 < 1,5 s, errores < 1 %. Resultados completos en `docs/carga/informe-carga.pdf` (se entrega aparte) y
 cifras clave aquí:

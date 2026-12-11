@@ -1,0 +1,96 @@
+# Producción en Oracle Cloud Always Free (ADR-0011).
+#
+# La misma pila que pasó la prueba de carga (loadtests/docker-compose.carga.yml):
+# balanceador + réplicas de la API sin estado + Redis compartido, más el worker
+# de IA, todo en una VM ARM de 2 núcleos y 12 GB. Caddy pone HTTPS con un
+# certificado de Let's Encrypt que renueva solo.
+#
+#   cd /opt/proctoring/repo/deploy/oci
+#   docker compose up -d --build --scale api=2
+#
+# La configuración secreta va en /opt/proctoring/prod.env, fuera del repo.
+
+name: proctoring
+
+services:
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMINIO: ${DOMINIO:?falta DOMINIO}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_datos:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ../../services/api
+    restart: unless-stopped
+    env_file:
+      - /opt/proctoring/prod.env
+    environment:
+      ENV: production
+      REDIS_URL: redis://redis:6379/0
+      JOB_QUEUE: redis
+      # Con varias réplicas el límite tiene que ser uno solo (ADR-0011).
+      RATE_LIMIT_BACKEND: redis
+      # Caddy es el único proxy de confianza: su red de Docker.
+      TRUSTED_PROXIES: 172.16.0.0/12
+      FORWARDED_ALLOW_IPS: "*"
+      WEB_CONCURRENCY: "1"
+      AI_SERVICE_URL: http://ai-worker:8001
+    deploy:
+      resources:
+        limits:
+          cpus: "0.8"
+          memory: 768M
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  ai-worker:
+    build:
+      context: ../../services/ai
+    restart: unless-stopped
+    env_file:
+      - /opt/proctoring/prod.env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PROCTORING_API_URL: http://api:8000
+      # 100 % local: ningún audio sale del servidor (revisión de Zevallos).
+      ASR_PROVIDER: faster-whisper
+      ASR_FALLBACK_PROVIDER: none
+      # Un proceso sin fork: así el modelo de Whisper se precarga una vez y
+      # no se recarga en cada trabajo (sus mediciones: 14 s frente a 18 s).
+      WORKER_USE_SIMPLE_WORKER: "true"
+      PORT: "8001"
+    deploy:
+      resources:
+        limits:
+          memory: 6G
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis_datos:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  caddy_datos:
+  caddy_config:
+  redis_datos:

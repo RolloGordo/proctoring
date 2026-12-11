@@ -1,0 +1,22 @@
+{
+  "id": "UNIT-AUTOSCALER",
+  "tipo": "Unitarias",
+  "comando": "uv run -q --no-project --with pytest python -m pytest -v -p no:cacheprovider --junitxml=../../docs/evidence/UNIT-AUTOSCALER/junit.xml",
+  "cwd": "deploy/autoescalado",
+  "requiere": "ninguno",
+  "commit": "bd1aedb",
+  "rama": "feat/EN-037-registro-y-validaciones",
+  "fecha": "2026-12-10T23:47:56Z",
+  "duracion_s": 2.4,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 7,
+    "pasan": 7,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 0.0
+  }
+}

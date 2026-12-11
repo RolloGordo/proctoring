@@ -34,6 +34,7 @@ from proctoring_api.domain.exam_session import (
     InvalidExamSessionError,
     SupervisionModule,
     SupervisionPreset,
+    ensure_starts_in_future,
 )
 from proctoring_api.domain.user import AuthenticatedUser
 
@@ -144,10 +145,12 @@ class UpdateExamSession:
         sessions: ExamSessionRepository,
         participants: ParticipantRepository | None = None,
         courses: CourseRepository | None = None,
+        clock: Clock | None = None,
     ) -> None:
         self._sessions = sessions
         self._participants = participants
         self._courses = courses
+        self._clock = clock
 
     def execute(
         self,
@@ -205,6 +208,9 @@ class UpdateExamSession:
             clear_pool_size=changes.clear_pool_size,
             clear_suspicious_activity_limit=changes.clear_suspicious_activity_limit,
         )
+        # Solo si se cambia la hora: corregir el titulo de un examen ya rendido sigue valiendo.
+        if changes.starts_at is not None and self._clock is not None:
+            ensure_starts_in_future(corregida.starts_at, self._clock.now())
         self._sessions.save(corregida)
         return corregida
 

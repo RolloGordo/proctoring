@@ -142,6 +142,8 @@ export interface JoinedExam {
   modules: Record<string, Record<string, unknown>>
   /** Lo que se le enumera al estudiante antes de aceptar. Ver `ExamSession`. */
   watched_modules?: SupervisionModule[]
+  /** El código que tecleó: la API lo pide para matricularse. No lo devuelve la API. */
+  access_code?: string
 }
 
 export type QuestionType =
@@ -643,7 +645,26 @@ async function describeError(response: Response): Promise<string> {
   return `${response.status} ${response.statusText}`
 }
 
+export interface NewAccount {
+  email: string
+  password: string
+  full_name: string
+  role: 'teacher' | 'student'
+  student_code?: string | null
+}
+
+export interface RegisteredAccount {
+  id: string
+  email: string
+  full_name: string
+  role: 'teacher' | 'student'
+}
+
 export const api = {
+  /** Registro público: sin token, porque quien se registra aún no tiene cuenta. */
+  registerAccount: (data: NewAccount): Promise<RegisteredAccount> =>
+    request('/api/v1/accounts', { method: 'POST', body: JSON.stringify(data) }),
+
   health: (): Promise<{ status: string; env: string; version: string; auth: string }> =>
     request('/health'),
   probe: async (): Promise<boolean> => {
@@ -904,10 +925,25 @@ export const api = {
   submittedExamReview: (sessionId: string, token?: string): Promise<Question[]> =>
     request(`/api/v1/exam/${sessionId}/submitted-review`, undefined, token),
 
-  enroll: (sessionId: string, acceptsSupervision: boolean, token?: string): Promise<Participant> =>
+  /**
+   * La primera vez la API exige el código de acceso (AT-09); quien ya está
+   * matriculado vuelve sin él.
+   */
+  enroll: (
+    sessionId: string,
+    acceptsSupervision: boolean,
+    token?: string,
+    accessCode?: string
+  ): Promise<Participant> =>
     request(
       `/api/v1/exam/${sessionId}/enroll`,
-      { method: 'POST', body: JSON.stringify({ accepts_supervision: acceptsSupervision }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          accepts_supervision: acceptsSupervision,
+          ...(accessCode ? { access_code: accessCode } : {})
+        })
+      },
       token
     ),
 

@@ -112,6 +112,11 @@ export function CapaPublica({
               Principios
             </a>
             <BotonTema />
+            {!enAcceso && !conSesion && authEnabled && (
+              <Link to="/registro" className="oculta-movil">
+                Crear cuenta
+              </Link>
+            )}
             {!enAcceso && (
               <Link to={destino} className="boton boton-compacto">
                 {texto}
@@ -159,14 +164,15 @@ export function CapaPanel({ rol, children }: { rol: Rol; children: ReactNode }) 
   const [abierto, setAbierto] = useState(false)
   const inicio = inicioSegunRol(rol)
   const otro: Rol = rol === 'teacher' ? 'student' : 'teacher'
-  const dentroDeExamen = /^\/sesiones\/[^/]+(?:\/|$)/.test(pathname) && pathname !== '/sesiones/nueva'
-  const grupos = dentroDeExamen && rol === 'teacher'
-    ? ENLACES[rol].map((grupo) => ({
-        ...grupo,
-        enlaces: grupo.enlaces.filter((enlace) => enlace.a !== '/sesiones/nueva')
-      }))
-    : ENLACES[rol]
-
+  const dentroDeExamen =
+    /^\/sesiones\/[^/]+(?:\/|$)/.test(pathname) && pathname !== '/sesiones/nueva'
+  const grupos =
+    dentroDeExamen && rol === 'teacher'
+      ? ENLACES[rol].map((grupo) => ({
+          ...grupo,
+          enlaces: grupo.enlaces.filter((enlace) => enlace.a !== '/sesiones/nueva')
+        }))
+      : ENLACES[rol]
 
   return (
     // El tema oscuro de la portada (`panel-oscuro.css`), para los dos roles.
@@ -205,7 +211,6 @@ export function CapaPanel({ rol, children }: { rol: Rol; children: ReactNode }) 
               ))}
             </div>
           ))}
-
         </nav>
 
         <div className="lateral-pie">

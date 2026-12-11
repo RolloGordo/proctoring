@@ -1,0 +1,42 @@
+
+=== Escalón: 1 estudiantes ===
+Creando 1 estudiantes…
+  strict: 7506b1b7-efa7-429f-9949-a16c45b11a9e · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 1, "http": {"peticiones": 375, "errores": 0, "tasa_error": 0.0, "rps": 2.1, "p50_ms": 53.0, "p95_ms": 650.0, "p99_ms": 2000.0, "peor_endpoint": {"nombre": "alerta visible al docente", "p95_ms": 2500.0}}, "audio": {"enviados": 1, "analizados": 1, "e2e_ms": {"n": 1, "p50": 9404, "p90": 9404, "p95": 9404, "max": 9404, "media": 9404}, "proceso_ms": {"n": 1, "p50": 9179, "p90": 9179, "p95": 9179, "max": 9179, "media": 9179}, "bajo_10s": 1, "con_similitud": 1}, "host": {"nucleos": 6, "cpu_media_pct": 21.2, "cpu_max_pct": 53.4, "mem_max_mib": 4914, "mem_total_mib": 11960}}
+
+=== Escalón: 5 estudiantes ===
+Creando 5 estudiantes…
+  strict: bec1bc01-e766-4349-9c75-973928c0ee07 · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 5, "http": {"peticiones": 593, "errores": 0, "tasa_error": 0.0, "rps": 3.3, "p50_ms": 81.0, "p95_ms": 1700.0, "p99_ms": 2300.0, "peor_endpoint": {"nombre": "alerta visible al docente", "p95_ms": 2300.0}}, "audio": {"enviados": 5, "analizados": 5, "e2e_ms": {"n": 5, "p50": 8656, "p90": 9650, "p95": 9650, "max": 9650, "media": 8686}, "proceso_ms": {"n": 5, "p50": 8277, "p90": 9277, "p95": 9277, "max": 9277, "media": 8280}, "bajo_10s": 5, "con_similitud": 5}, "host": {"nucleos": 6, "cpu_media_pct": 28.5, "cpu_max_pct": 63.1, "mem_max_mib": 5259, "mem_total_mib": 11960}}
+
+=== Escalón: 10 estudiantes ===
+Creando 10 estudiantes…
+  strict: df941fe2-04b9-47e9-9aff-94b4b970dc7a · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 10, "http": {"peticiones": 815, "errores": 0, "tasa_error": 0.0, "rps": 4.6, "p50_ms": 130.0, "p95_ms": 2400.0, "p99_ms": 3200.0, "peor_endpoint": {"nombre": "alerta visible al docente", "p95_ms": 3200.0}}, "audio": {"enviados": 10, "analizados": 10, "e2e_ms": {"n": 10, "p50": 9715, "p90": 16329, "p95": 16329, "max": 16329, "media": 9943}, "proceso_ms": {"n": 10, "p50": 9034, "p90": 15864, "p95": 15864, "max": 15864, "media": 9392}, "bajo_10s": 6, "con_similitud": 10}, "host": {"nucleos": 6, "cpu_media_pct": 41.5, "cpu_max_pct": 86.7, "mem_max_mib": 5327, "mem_total_mib": 11960}}
+
+=== Escalón: 30 estudiantes ===
+Creando 30 estudiantes…
+  strict: a51eeb9d-4bad-458d-814f-53f3971f850a · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 30, "http": {"peticiones": 1824, "errores": 0, "tasa_error": 0.0, "rps": 10.3, "p50_ms": 290.0, "p95_ms": 2900.0, "p99_ms": 4500.0, "peor_endpoint": {"nombre": "alerta visible al docente", "p95_ms": 4100.0}}, "audio": {"enviados": 30, "analizados": 30, "e2e_ms": {"n": 30, "p50": 44197, "p90": 62836, "p95": 64879, "max": 66026, "media": 41705}, "proceso_ms": {"n": 30, "p50": 10638, "p90": 14605, "p95": 14628, "max": 15017, "media": 11452}, "bajo_10s": 0, "con_similitud": 30}, "host": {"nucleos": 6, "cpu_media_pct": 78.9, "cpu_max_pct": 97.7, "mem_max_mib": 5797, "mem_total_mib": 11960}}
+
+=== Escalón: 50 estudiantes ===
+Creando 50 estudiantes…
+  strict: 588cb065-0fca-429e-a570-0edb6f42894d · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 50, "http": {"peticiones": 2573, "errores": 0, "tasa_error": 0.0, "rps": 14.4, "p50_ms": 380.0, "p95_ms": 3600.0, "p99_ms": 4600.0, "peor_endpoint": {"nombre": "ingreso: matrícula", "p95_ms": 5400.0}}, "audio": {"enviados": 50, "analizados": 50, "e2e_ms": {"n": 50, "p50": 115783, "p90": 142110, "p95": 152967, "max": 162739, "media": 105376}, "proceso_ms": {"n": 50, "p50": 11163, "p90": 15022, "p95": 18101, "max": 21515, "media": 11648}, "bajo_10s": 0, "con_similitud": 50}, "host": {"nucleos": 6, "cpu_media_pct": 77.7, "cpu_max_pct": 95.6, "mem_max_mib": 5843, "mem_total_mib": 11960}}
+
+=== Escalón: 100 estudiantes ===
+Creando 100 estudiantes…
+  strict: e5b88b41-4018-41a1-ba94-97aa02215dd1 · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 100, "http": {"peticiones": 3575, "errores": 0, "tasa_error": 0.0, "rps": 20.3, "p50_ms": 790.0, "p95_ms": 6000.0, "p99_ms": 7900.0, "peor_endpoint": {"nombre": "ingreso: matrícula", "p95_ms": 9000.0}}, "audio": {"enviados": 100, "analizados": 100, "e2e_ms": {"n": 100, "p50": 214705, "p90": 283229, "p95": 293343, "max": 312770, "media": 211431}, "proceso_ms": {"n": 100, "p50": 9676, "p90": 13421, "p95": 15240, "max": 18555, "media": 10429}, "bajo_10s": 0, "con_similitud": 100}, "host": {"nucleos": 6, "cpu_media_pct": 75.5, "cpu_max_pct": 97.4, "mem_max_mib": 5874, "mem_total_mib": 11960}}
+
+=== Escalón: 300 estudiantes ===
+Creando 300 estudiantes…
+  strict: 26241a35-5f9b-43dd-878a-2952d1f796cb · vigila ai_voice, copy_paste_block, external_voices, extra_person, face_reverification, face_verification, focus_loss, gaze, live_monitoring, multi_monitor, objects, screen_capture
+Listo -> .datos/escenario.json
+{"estudiantes": 300, "http": {"peticiones": 5694, "errores": 37, "tasa_error": 0.0065, "rps": 31.7, "p50_ms": 580.0, "p95_ms": 8800.0, "p99_ms": 11000.0, "peor_endpoint": {"nombre": "alerta visible al docente", "p95_ms": 14000.0}}, "audio": {"enviados": 300, "analizados": 183, "e2e_ms": {"n": 183, "p50": 522352, "p90": 768745, "p95": 810434, "max": 841653, "media": 527553}, "proceso_ms": {"n": 183, "p50": 9900, "p90": 13105, "p95": 14074, "max": 20124, "media": 10263}, "bajo_10s": 0, "con_similitud": 183}, "host": {"nucleos": 6, "cpu_media_pct": 75.5, "cpu_max_pct": 96.8, "mem_max_mib": 6016, "mem_total_mib": 11960}}

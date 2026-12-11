@@ -372,7 +372,10 @@ def test_un_examen_sin_bancos_sigue_usando_sus_propias_preguntas(authed_app: Fas
 
     recibidas = preguntas_del_estudiante(authed_app, session_id)
 
-    assert recibidas == ["Pregunta numero 1", "Pregunta numero 2"]
+    # Con `shuffle_questions` (activo por defecto) el orden puede cambiar, pero
+    # llegan sus propias preguntas, todas. Que se mezclen lo cubre
+    # `test_question_draw_own.py` (F-01).
+    assert sorted(recibidas) == ["Pregunta numero 1", "Pregunta numero 2"]
 
 
 def test_el_estudiante_no_llega_a_los_bancos_del_examen(authed_app: FastAPI) -> None:

@@ -179,6 +179,9 @@ class TestEnsayo:
 
         assert respuesta.status_code == 201, respuesta.text
         assert respuesta.json()["dry_run"] is True
+        # F-03: la vista previa muestra lo que entraría, no una lista vacía.
+        assert respuesta.json()["imported_count"] == 1
+        assert respuesta.json()["imported"][0]["statement"]
         en_el_banco = authed_client.get(
             f"/api/v1/question-banks/{bank_id}/questions",
             headers={"Authorization": f"Bearer {TEACHER_TOKEN}"},

@@ -16,6 +16,8 @@ from proctoring_api.application.ports.job_queue import JobQueue
 from proctoring_api.application.ports.participant_repository import ParticipantRepository
 from proctoring_api.application.ports.question_bank_repository import QuestionBankRepository
 from proctoring_api.application.ports.question_repository import QuestionRepository
+from proctoring_api.application.ports.risk_score_repository import RiskScoreRepository
+from proctoring_api.application.risk_snapshot import save_risk_snapshot
 from proctoring_api.domain.alert import (
     Alert,
     limit_reached_alert,
@@ -95,8 +97,11 @@ class RegisterEvent:
         banks: QuestionBankRepository | None = None,
         sessions: ExamSessionRepository | None = None,
         participants: ParticipantRepository | None = None,
+        risk_scores: RiskScoreRepository | None = None,
     ) -> None:
         self._events = events
+        # La foto del riesgo se actualiza con cada alerta (SPEC-009 CA-1).
+        self._risk_scores = risk_scores
         self._job_queue = job_queue
         self._clock = clock
         self._alerts = alerts
@@ -165,6 +170,9 @@ class RegisterEvent:
         if should_alert(severity) and self._raises_its_episode(event, severity):
             self._alerts.save(Alert.from_event(event, severity, self._clock.now()))
             advertencias, tope = self._contar_advertencias(event)
+            save_risk_snapshot(
+                self._events, self._risk_scores, self._clock, event.session_id, event.student_id
+            )
 
         # El analisis de audio es lo caro: se encola y la peticion responde ya.
         # Solo despues de guardar, para que el worker siempre encuentre el evento.

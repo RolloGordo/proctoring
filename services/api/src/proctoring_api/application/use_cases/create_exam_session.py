@@ -8,6 +8,7 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
+from proctoring_api.application.ports.clock import Clock
 from proctoring_api.application.ports.course_repository import CourseRepository
 from proctoring_api.application.ports.exam_session_repository import ExamSessionRepository
 from proctoring_api.domain.errors import AuthorizationError
@@ -17,6 +18,7 @@ from proctoring_api.domain.exam_session import (
     InvalidExamSessionError,
     SupervisionModule,
     SupervisionPreset,
+    ensure_starts_in_future,
     generate_access_code,
 )
 from proctoring_api.domain.user import AuthenticatedUser
@@ -70,10 +72,12 @@ class CreateExamSession:
         sessions: ExamSessionRepository,
         dev_teacher_id: UUID = DEFAULT_DEV_TEACHER_ID,
         courses: CourseRepository | None = None,
+        clock: Clock | None = None,
     ) -> None:
         self._sessions = sessions
         self._dev_teacher_id = dev_teacher_id
         self._courses = courses
+        self._clock = clock
 
     def execute(
         self, data: CreateExamSessionInput, *, actor: AuthenticatedUser | None = None
@@ -108,6 +112,8 @@ class CreateExamSession:
             max_score=data.max_score,
             modules=data.modules,
         )
+        if self._clock is not None:
+            ensure_starts_in_future(session.starts_at, self._clock.now())
 
         self._sessions.save(session)
         return session

@@ -1,0 +1,22 @@
+{
+  "id": "SMOKE-PROD",
+  "tipo": "Humo",
+  "comando": "uv run -q --no-project --with pytest --with httpx --with websockets==15.0.1 --with playwright python -m pytest humo -v -p no:cacheprovider -o addopts= --junitxml=../docs/evidence/SMOKE-PROD/junit.xml",
+  "cwd": "tests",
+  "requiere": "acceso a internet (producción, solo lectura)",
+  "commit": "bd1aedb",
+  "rama": "feat/EN-037-registro-y-validaciones",
+  "fecha": "2026-12-10T23:49:39Z",
+  "duracion_s": 67.8,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 33,
+    "pasan": 33,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 60.09
+  }
+}

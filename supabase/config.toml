@@ -168,7 +168,7 @@ jwt_expiry = 3600
 # El emisor que verá la API desde su contenedor: el `iss` del token tiene que
 # coincidir con `<SUPABASE_URL>/auth/v1`. Las réplicas de la prueba de carga se
 # conectan a Kong por la red de Docker de Supabase, sin pasar por el puerto del
-# equipo (ver loadtests/README.md).
+# equipo (ver tests/carga/README.md).
 jwt_issuer = "http://supabase_kong_proctoring:8000/auth/v1"
 # Path to JWT signing key. DO NOT commit your signing keys file to git.
 # ES256 como en el proyecto en la nube: la API solo acepta firmas asimétricas.

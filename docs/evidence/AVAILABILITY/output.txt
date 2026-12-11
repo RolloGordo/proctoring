@@ -1,0 +1,9 @@
+{"escenario": "una-replica-de-la-api", "repeticion": 1, "victimas": ["carga-api-1"], "recuperacion_s": 0.69, "peticiones": 48, "fallidas": 0, "corte_visible_s": 0.0}
+{"escenario": "todas-las-replicas", "repeticion": 1, "victimas": ["carga-api-1", "carga-api-2"], "recuperacion_s": 13.95, "peticiones": 157, "fallidas": 102, "corte_visible_s": 12.88, "codigos": ["502", "ReadTimeout"]}
+{"escenario": "redis", "repeticion": 1, "victimas": ["carga-redis-1"], "recuperacion_s": 1.04, "peticiones": 59, "fallidas": 0, "corte_visible_s": 0.0}
+{"escenario": "una-replica-de-la-api", "repeticion": 2, "victimas": ["carga-api-1"], "recuperacion_s": 2.35, "peticiones": 52, "fallidas": 1, "corte_visible_s": 0.1, "codigos": ["ReadTimeout"]}
+{"escenario": "todas-las-replicas", "repeticion": 2, "victimas": ["carga-api-1", "carga-api-2"], "recuperacion_s": 13.61, "peticiones": 161, "fallidas": 106, "corte_visible_s": 12.78, "codigos": ["502", "ReadTimeout"]}
+{"escenario": "redis", "repeticion": 2, "victimas": ["carga-redis-1"], "recuperacion_s": 0.82, "peticiones": 58, "fallidas": 0, "corte_visible_s": 0.0}
+{"escenario": "una-replica-de-la-api", "repeticion": 3, "victimas": ["carga-api-1"], "recuperacion_s": 2.07, "peticiones": 47, "fallidas": 1, "corte_visible_s": 0.1, "codigos": ["ReadTimeout"]}
+{"escenario": "todas-las-replicas", "repeticion": 3, "victimas": ["carga-api-1", "carga-api-2"], "recuperacion_s": 12.79, "peticiones": 165, "fallidas": 111, "corte_visible_s": 12.18, "codigos": ["502"]}
+{"escenario": "redis", "repeticion": 3, "victimas": ["carga-redis-1"], "recuperacion_s": 0.89, "peticiones": 59, "fallidas": 0, "corte_visible_s": 0.0}

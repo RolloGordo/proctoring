@@ -4,7 +4,15 @@ import { EditorPregunta, ListaPreguntas } from '../components/EditorPregunta'
 import { api, type NewQuestion, type Question, type QuestionBank } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
 
-export function Preguntas({ enLienzo = false }: { enLienzo?: boolean } = {}) {
+/**
+ * @param onCambio avisa a quien la contiene (el editor) de que el examen ganó,
+ *   perdió o cambió de puntos una pregunta, para que su resumen se actualice sin
+ *   recargar (hallazgo E2E-03b).
+ */
+export function Preguntas({
+  enLienzo = false,
+  onCambio
+}: { enLienzo?: boolean; onCambio?: () => void } = {}) {
   const { id = '' } = useParams()
   const location = useLocation()
   const { token } = useAuth()
@@ -43,6 +51,7 @@ export function Preguntas({ enLienzo = false }: { enLienzo?: boolean } = {}) {
     try {
       const corregida = await api.updateQuestion(preguntaId, { points: puntos }, token)
       setPreguntas((previas) => (previas ?? []).map((p) => (p.id === preguntaId ? corregida : p)))
+      onCambio?.()
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudieron cambiar los puntos')
       throw fallo
@@ -55,6 +64,7 @@ export function Preguntas({ enLienzo = false }: { enLienzo?: boolean } = {}) {
     try {
       await api.deleteQuestion(preguntaId, token)
       setPreguntas((previas) => (previas ?? []).filter((p) => p.id !== preguntaId))
+      onCambio?.()
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudo quitar la pregunta')
     }
@@ -65,6 +75,7 @@ export function Preguntas({ enLienzo = false }: { enLienzo?: boolean } = {}) {
     try {
       const creadas = await api.addQuestions(id, [nueva], token)
       setPreguntas((previas) => [...(previas ?? []), ...creadas])
+      onCambio?.()
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudo guardar la pregunta')
       throw fallo

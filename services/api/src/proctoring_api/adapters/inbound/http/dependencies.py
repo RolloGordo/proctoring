@@ -84,6 +84,7 @@ from proctoring_api.application.use_cases.manage_questions import (
     SessionBankQuestionSelection,
 )
 from proctoring_api.application.use_cases.read_evidence import CreateEvidenceReadUrl
+from proctoring_api.application.use_cases.register_account import RegisterAccount
 from proctoring_api.application.use_cases.register_event import RegisterEvent
 from proctoring_api.application.use_cases.review_case import (
     GetMyDecision,
@@ -104,6 +105,10 @@ _bearer_scheme = HTTPBearer(auto_error=False, description="Token de Supabase Aut
 def get_settings(request: Request) -> Settings:
     settings: Settings = request.app.state.settings
     return settings
+
+
+def get_register_account(request: Request) -> RegisterAccount:
+    return request.app.state.register_account  # type: ignore[no-any-return]
 
 
 def get_register_event(request: Request) -> RegisterEvent:
@@ -485,3 +490,5 @@ UpdateQuestionDep = Annotated[UpdateQuestion, Depends(get_update_question)]
 DeleteQuestionDep = Annotated[DeleteQuestion, Depends(get_delete_question)]
 ImportQtiDep = Annotated[ImportQtiIntoBank, Depends(get_import_qti)]
 EvidenceReadUrlDep = Annotated[CreateEvidenceReadUrl, Depends(get_evidence_read_url)]
+
+RegisterAccountDep = Annotated[RegisterAccount, Depends(get_register_account)]
