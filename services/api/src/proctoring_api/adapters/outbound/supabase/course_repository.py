@@ -83,6 +83,22 @@ class SupabaseCourseRepository:
         )
         return [_to_course(row) for row in cast("list[dict[str, Any]]", response.data)]
 
+    def unenroll(self, course_id: UUID, student_id: UUID) -> bool:
+        existing = (
+            self._client.table(ENROLLMENTS_TABLE)
+            .select("course_id")
+            .eq("course_id", str(course_id))
+            .eq("student_id", str(student_id))
+            .limit(1)
+            .execute()
+        )
+        if not cast("list[dict[str, Any]]", existing.data):
+            return False
+        self._client.table(ENROLLMENTS_TABLE).delete().eq("course_id", str(course_id)).eq(
+            "student_id", str(student_id)
+        ).execute()
+        return True
+
     def enroll(self, course_id: UUID, student_id: UUID, enrolled_at: datetime) -> bool:
         existing = (
             self._client.table(ENROLLMENTS_TABLE)

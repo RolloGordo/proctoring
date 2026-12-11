@@ -414,3 +414,79 @@ class TestSalaDeEsperaConNombres:
 
         # Sigue siendo un participante: esconderlo seria mentirle al docente.
         assert participante["student_name"] is None
+
+
+class TestQuitarDelCurso:
+    """AD-04: no había forma de quitar a un estudiante ni, por eso, de borrar el curso."""
+
+    def curso_con_ana(self, client: TestClient, app: Any) -> str:
+        registrar_perfiles(app)
+        curso = crear_curso(client)
+        client.post(
+            f"/api/v1/courses/{curso['id']}/students",
+            json={"email": CORREO_ESTUDIANTE},
+            headers=bearer(TEACHER_TOKEN),
+        )
+        return str(curso["id"])
+
+    def test_quitarlo_lo_saca_de_la_lista_y_deja_borrar_el_curso(
+        self, authed_client: TestClient, authed_app: Any
+    ) -> None:
+        curso = self.curso_con_ana(authed_client, authed_app)
+
+        respuesta = authed_client.delete(
+            f"/api/v1/courses/{curso}/students/{CONTRACT_STUDENT_ID}",
+            headers=bearer(TEACHER_TOKEN),
+        )
+
+        assert respuesta.status_code == 204, respuesta.text
+        lista = authed_client.get(
+            f"/api/v1/courses/{curso}/students", headers=bearer(TEACHER_TOKEN)
+        ).json()
+        assert lista == []
+        borrado = authed_client.delete(f"/api/v1/courses/{curso}", headers=bearer(TEACHER_TOKEN))
+        assert borrado.status_code == 204, borrado.text
+
+    def test_quitar_a_quien_no_esta_tambien_responde_204(
+        self, authed_client: TestClient, authed_app: Any
+    ) -> None:
+        curso = self.curso_con_ana(authed_client, authed_app)
+
+        respuesta = authed_client.delete(
+            f"/api/v1/courses/{curso}/students/{uuid4()}", headers=bearer(TEACHER_TOKEN)
+        )
+
+        assert respuesta.status_code == 204
+
+    def test_un_estudiante_no_quita_a_nadie(
+        self, authed_client: TestClient, authed_app: Any
+    ) -> None:
+        curso = self.curso_con_ana(authed_client, authed_app)
+
+        respuesta = authed_client.delete(
+            f"/api/v1/courses/{curso}/students/{CONTRACT_STUDENT_ID}",
+            headers=bearer(STUDENT_TOKEN),
+        )
+
+        assert respuesta.status_code == 403
+        lista = authed_client.get(
+            f"/api/v1/courses/{curso}/students", headers=bearer(TEACHER_TOKEN)
+        ).json()
+        assert len(lista) == 1
+
+    def test_no_se_quita_a_nadie_de_un_curso_ajeno(
+        self, authed_client: TestClient, authed_app: Any
+    ) -> None:
+        from proctoring_api.domain.course import Course
+
+        ajeno = Course.create(teacher_id=OTRO_DOCENTE_ID, name="Ajeno", created_at=NOW)
+        authed_app.state.course_repository.save(ajeno)
+        authed_app.state.course_repository.enroll(ajeno.id, CONTRACT_STUDENT_ID, NOW)
+
+        respuesta = authed_client.delete(
+            f"/api/v1/courses/{ajeno.id}/students/{CONTRACT_STUDENT_ID}",
+            headers=bearer(TEACHER_TOKEN),
+        )
+
+        assert respuesta.status_code == 403
+        assert len(authed_app.state.course_repository.list_enrollments(ajeno.id)) == 1

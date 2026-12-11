@@ -887,6 +887,9 @@ export const api = {
   listCourseMembers: (id: string, token?: string): Promise<CourseMember[]> =>
     request(`/api/v1/courses/${id}/students`, undefined, token),
 
+  unenrollStudent: (id: string, studentId: string, token?: string): Promise<void> =>
+    request(`/api/v1/courses/${id}/students/${studentId}`, { method: 'DELETE' }, token),
+
   enrollStudent: (
     id: string,
     email: string,

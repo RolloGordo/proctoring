@@ -219,6 +219,30 @@ class EnrollStudentInCourse:
         )
 
 
+class UnenrollStudentFromCourse:
+    """Quita a un estudiante de un curso (hallazgo AD-04).
+
+    No había forma: un correo mal escrito dejaba al estudiante equivocado en el
+    curso para siempre, y el curso tampoco se podía borrar porque ya no estaba
+    vacío. Quitarlo del curso **no** toca los exámenes que ya rindió: sus
+    respuestas, eventos y decisiones son evidencia y se conservan.
+    """
+
+    def __init__(self, courses: CourseRepository) -> None:
+        self._courses = courses
+
+    def execute(
+        self, course_id: UUID, student_id: UUID, *, actor: AuthenticatedUser | None = None
+    ) -> bool:
+        """Devuelve `False` si no estaba matriculado (quitarlo dos veces no es un error).
+
+        Raises:
+            AuthorizationError: si el curso no es del docente.
+        """
+        course = ensure_teacher_owns_course(self._courses, course_id, actor)
+        return self._courses.unenroll(course.id, student_id)
+
+
 class ListCourseMembers:
     """Los estudiantes de un curso, con nombre y correo."""
 

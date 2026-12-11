@@ -69,6 +69,7 @@ from proctoring_api.application.use_cases.manage_courses import (
     ListCourseMembers,
     ListMyCourses,
     ListTeacherCourses,
+    UnenrollStudentFromCourse,
 )
 from proctoring_api.application.use_cases.manage_enrollment import (
     EnrollInExam,
@@ -243,6 +244,11 @@ def get_request_course_cover_upload(request: Request) -> RequestCourseCoverUploa
 
 def get_set_course_cover(request: Request) -> SetCourseCover:
     use_case: SetCourseCover = request.app.state.set_course_cover
+    return use_case
+
+
+def get_unenroll_student(request: Request) -> UnenrollStudentFromCourse:
+    use_case: UnenrollStudentFromCourse = request.app.state.unenroll_student
     return use_case
 
 
@@ -461,6 +467,7 @@ RequestCourseCoverUploadDep = Annotated[
 ]
 SetCourseCoverDep = Annotated[SetCourseCover, Depends(get_set_course_cover)]
 EnrollStudentDep = Annotated[EnrollStudentInCourse, Depends(get_enroll_student)]
+UnenrollStudentDep = Annotated[UnenrollStudentFromCourse, Depends(get_unenroll_student)]
 ListCourseMembersDep = Annotated[ListCourseMembers, Depends(get_list_course_members)]
 ListMyCoursesDep = Annotated[ListMyCourses, Depends(get_list_my_courses)]
 ReviewCaseDep = Annotated[ReviewStudentCase, Depends(get_review_case)]

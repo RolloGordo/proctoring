@@ -134,6 +134,7 @@ from proctoring_api.application.use_cases.manage_courses import (
     ListCourseMembers,
     ListMyCourses,
     ListTeacherCourses,
+    UnenrollStudentFromCourse,
 )
 from proctoring_api.application.use_cases.manage_enrollment import (
     EnrollInExam,
@@ -700,6 +701,7 @@ def create_app(
     )
     app.state.set_course_cover = SetCourseCover(course_repository, course_covers)
     app.state.enroll_student = EnrollStudentInCourse(course_repository, profile_repository, clock)
+    app.state.unenroll_student = UnenrollStudentFromCourse(course_repository)
     app.state.list_course_members = ListCourseMembers(course_repository, profile_repository)
     app.state.list_my_courses = ListMyCourses(
         course_repository, session_repository, settings.dev_student_id, course_covers
