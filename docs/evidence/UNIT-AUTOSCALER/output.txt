@@ -1,5 +1,5 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- $HOME\AppData\Local\uv\cache\builds-v0\.tmphC1sVu\Scripts\python.exe
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- $HOME\AppData\Local\uv\cache\builds-v0\.tmpv3ZJuV\Scripts\python.exe
 rootdir: $REPO\deploy\autoescalado
 collecting ... collected 7 items
 
@@ -12,4 +12,4 @@ test_autoescalador.py::test_un_pico_en_la_calma_impide_bajar PASSED      [ 85%]
 test_autoescalador.py::test_no_baja_del_minimo_y_repone_si_falta PASSED  [100%]
 
 - generated xml file: $REPO\docs\evidence\UNIT-AUTOSCALER\junit.xml -
-============================== 7 passed in 0.07s ==============================
+============================== 7 passed in 0.10s ==============================

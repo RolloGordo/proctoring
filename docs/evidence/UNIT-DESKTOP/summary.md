@@ -1,6 +1,6 @@
 # UNIT-DESKTOP · App de escritorio: kiosco, pantallas, procesos, protocolo
 
-**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-10T17:45:11Z · **Commit:** `1ca3f61` (`feat/EN-037-registro-y-validaciones`)
+**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-10T23:47:53Z · **Commit:** `bd1aedb` (`feat/EN-037-registro-y-validaciones`)
 
 ## Cómo se reproduce
 
@@ -24,7 +24,7 @@ Requiere: ninguno.
 
 | Casos | Pasan | Fallan | Errores | Omitidas | Duración de los casos |
 |---:|---:|---:|---:|---:|---:|
-| 59 | 59 | 0 | 0 | 0 | 0.25 s |
+| 59 | 59 | 0 | 0 | 0 | 0.27 s |
 
 ## Archivos de esta evidencia
 
@@ -32,4 +32,4 @@ Requiere: ninguno.
 - [`output.txt`](output.txt)
 - [`run.json`](run.json)
 
-_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-DESKTOP/`. Duración total de la corrida: 2.4 s; código de salida 0._
+_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-DESKTOP/`. Duración total de la corrida: 3.8 s; código de salida 0._

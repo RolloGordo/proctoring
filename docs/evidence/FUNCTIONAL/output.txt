@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmpwqECn9/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 28 items
+
+funcional/test_funcional.py::test_rf01_curso_y_matricula PASSED          [  3%]
+funcional/test_funcional.py::test_rf02_matricula_repetida_y_correo_desconocido PASSED [  7%]
+funcional/test_funcional.py::test_rf03_banco_asociado_al_examen PASSED   [ 10%]
+funcional/test_funcional.py::test_rf04_importar_qti[multiple_choice.xml] PASSED [ 14%]
+funcional/test_funcional.py::test_rf04_importar_qti[true_false.xml] PASSED [ 17%]
+funcional/test_funcional.py::test_rf04_importar_qti[numeric.xml] PASSED  [ 21%]
+funcional/test_funcional.py::test_rf04_importar_qti[numeric_tolerance.xml] PASSED [ 25%]
+funcional/test_funcional.py::test_rf04_importar_qti[fill_blank.xml] PASSED [ 28%]
+funcional/test_funcional.py::test_rf04_importar_qti[essay.xml] PASSED    [ 32%]
+funcional/test_funcional.py::test_rf05_qti_vista_previa_no_guarda PASSED [ 35%]
+funcional/test_funcional.py::test_rf05b_qti_vista_previa_muestra PASSED  [ 39%]
+funcional/test_funcional.py::test_rf06_calificacion_automatica[True-42-20.0] PASSED [ 42%]
+funcional/test_funcional.py::test_rf06_calificacion_automatica[False-13-0.0] PASSED [ 46%]
+funcional/test_funcional.py::test_rf06_calificacion_automatica[True-42.4-20.0] PASSED [ 50%]
+funcional/test_funcional.py::test_rf06_calificacion_automatica[True-43-10.0] PASSED [ 53%]
+funcional/test_funcional.py::test_rf07_revision_de_respuestas PASSED     [ 57%]
+funcional/test_funcional.py::test_rf08_codigo_oculto_hasta_empezar PASSED [ 60%]
+funcional/test_funcional.py::test_rf09_aleatorizacion_preguntas_propias PASSED [ 64%]
+funcional/test_funcional.py::test_rf09b_aleatorizacion_con_banco PASSED  [ 67%]
+funcional/test_funcional.py::test_rf10_pool_preguntas_propias PASSED     [ 71%]
+funcional/test_funcional.py::test_rf10b_pool_con_banco PASSED            [ 75%]
+funcional/test_funcional.py::test_rf11_editar_y_cancelar PASSED          [ 78%]
+funcional/test_funcional.py::test_rf12_limite_de_actividad_sospechosa PASSED [ 82%]
+funcional/test_funcional.py::test_rf13_un_solo_intento PASSED            [ 85%]
+funcional/test_funcional.py::test_rf14_mis_examenes PASSED               [ 89%]
+funcional/test_funcional.py::test_rf15_decision_visible_al_estudiante PASSED [ 92%]
+funcional/test_funcional.py::test_rf16_caso_completo_para_el_docente PASSED [ 96%]
+funcional/test_funcional.py::test_rf17_multiples_correctas PASSED        [100%]
+
+-- generated xml file: $REPO/docs/evidence/FUNCTIONAL/junit.xml ---
+======================== 28 passed in 60.05s (0:01:00) =========================

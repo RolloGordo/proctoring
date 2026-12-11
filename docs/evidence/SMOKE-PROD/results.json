@@ -1,0 +1,427 @@
+{
+ "inicio": 1796946519.0833282,
+ "fin": 1796946579.6546495,
+ "api": "",
+ "casos": [
+  {
+   "id": "HU-01",
+   "tecnica": "Web",
+   "descripcion": "Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 1.397,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "proctoring-upao.me_ms": 774
+   }
+  },
+  {
+   "id": "HU-01",
+   "tecnica": "Web",
+   "descripcion": "Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.655,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "proctoring-upao.app_ms": 639
+   }
+  },
+  {
+   "id": "HU-01",
+   "tecnica": "Web",
+   "descripcion": "Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "resultado": "passed",
+   "segundos": 0.552,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "web.86-48-18-81.sslip.io_ms": 535
+   }
+  },
+  {
+   "id": "HU-02",
+   "tecnica": "Web",
+   "descripcion": "Los JS y CSS del índice cargan con su tipo MIME correcto y caché larga.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu02_assets[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 1.807,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-02",
+   "tecnica": "Web",
+   "descripcion": "Los JS y CSS del índice cargan con su tipo MIME correcto y caché larga.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu02_assets[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 1.829,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-03",
+   "tecnica": "Web",
+   "descripcion": "Una ruta interna (/login) devuelve la aplicación, y un archivo oculto (/.env) devuelve 404.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu03_ruta_spa[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.943,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-03",
+   "tecnica": "Web",
+   "descripcion": "Una ruta interna (/login) devuelve la aplicación, y un archivo oculto (/.env) devuelve 404.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu03_ruta_spa[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.72,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-04",
+   "tecnica": "API",
+   "descripcion": "/health responde ok, en producción y con la autenticación activada.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.458,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.proctoring-upao.me_ms": 439
+   }
+  },
+  {
+   "id": "HU-04",
+   "tecnica": "API",
+   "descripcion": "/health responde ok, en producción y con la autenticación activada.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.666,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.proctoring-upao.app_ms": 648
+   }
+  },
+  {
+   "id": "HU-04",
+   "tecnica": "API",
+   "descripcion": "/health responde ok, en producción y con la autenticación activada.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "resultado": "passed",
+   "segundos": 0.63,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.86-48-18-81.sslip.io_ms": 612
+   }
+  },
+  {
+   "id": "HU-05",
+   "tecnica": "API",
+   "descripcion": "El preflight de CORS autoriza a la web de su dominio.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu05_cors[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.357,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-05",
+   "tecnica": "API",
+   "descripcion": "El preflight de CORS autoriza a la web de su dominio.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu05_cors[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.348,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-05",
+   "tecnica": "API",
+   "descripcion": "El preflight de CORS autoriza a la web de su dominio.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu05_cors[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "resultado": "passed",
+   "segundos": 0.357,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-06",
+   "tecnica": "API",
+   "descripcion": "Un endpoint protegido sin token responde 401 (la autenticación está puesta).",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu06_protegido_sin_token[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.384,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-06",
+   "tecnica": "API",
+   "descripcion": "Un endpoint protegido sin token responde 401 (la autenticación está puesta).",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu06_protegido_sin_token[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.4,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.247,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "proctoring-upao.me_dias": 75
+   }
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.247,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.proctoring-upao.me_dias": 75
+   }
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.329,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "proctoring-upao.app_dias": 67
+   }
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.233,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.proctoring-upao.app_dias": 67
+   }
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[web.86-48-18-81.sslip.io]",
+   "resultado": "passed",
+   "segundos": 0.446,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "web.86-48-18-81.sslip.io_dias": 63
+   }
+  },
+  {
+   "id": "HU-07",
+   "tecnica": "TLS",
+   "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu07_certificado[api.86-48-18-81.sslip.io]",
+   "resultado": "passed",
+   "segundos": 0.244,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "api.86-48-18-81.sslip.io_dias": 60
+   }
+  },
+  {
+   "id": "HU-08",
+   "tecnica": "TLS",
+   "descripcion": "HTTP redirige a HTTPS y la respuesta trae HSTS de un año y nosniff.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu08_http_a_https_y_hsts[proctoring-upao.me-api.proctoring-upao.me]",
+   "resultado": "passed",
+   "segundos": 0.627,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-08",
+   "tecnica": "TLS",
+   "descripcion": "HTTP redirige a HTTPS y la respuesta trae HSTS de un año y nosniff.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu08_http_a_https_y_hsts[proctoring-upao.app-api.proctoring-upao.app]",
+   "resultado": "passed",
+   "segundos": 0.823,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-09",
+   "tecnica": "Supabase",
+   "descripcion": "Auth responde (el proyecto no está pausado).",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu09_supabase_auth",
+   "resultado": "passed",
+   "segundos": 0.981,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-10",
+   "tecnica": "Supabase",
+   "descripcion": "La base responde y, sin sesión, RLS no deja leer ningún evento.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu10_supabase_rest_rls",
+   "resultado": "passed",
+   "segundos": 0.61,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-11",
+   "tecnica": "Supabase",
+   "descripcion": "Realtime acepta una conexión WebSocket y la unión a un canal.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu11_supabase_realtime",
+   "resultado": "passed",
+   "segundos": 1.132,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-12",
+   "tecnica": "Servidor",
+   "descripcion": "Todos los servicios de Swarm tienen corriendo las réplicas que piden.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu12_replicas",
+   "resultado": "passed",
+   "segundos": 1.892,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-13",
+   "tecnica": "Servidor",
+   "descripcion": "El autoescalador está activo, habilitado al arranque y midiendo (última medición de hace menos de 1 min).",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu13_autoescalador",
+   "resultado": "passed",
+   "segundos": 2.025,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-14",
+   "tecnica": "Servidor",
+   "descripcion": "Cada worker de IA responde su salud, que incluye la conexión a Redis (503 si la pierde).",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu14_worker_ia_y_redis",
+   "resultado": "passed",
+   "segundos": 4.244,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-15",
+   "tecnica": "Servidor",
+   "descripcion": "El disco tiene más de 20 % libre y la memoria disponible pasa de 2 GB.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu15_recursos",
+   "resultado": "passed",
+   "segundos": 4.458,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-16",
+   "tecnica": "Red",
+   "descripcion": "Desde fuera, el panel de Dokploy (3000), Redis (6379) y la API directa (8000) no responden.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu16_puertos_cerrados",
+   "resultado": "passed",
+   "segundos": 16.036,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-17",
+   "tecnica": "Distribución",
+   "descripcion": "La última versión publicada de la app de escritorio es la 1.1.4 y su instalador se puede descargar.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu17_instalador_publicado",
+   "resultado": "passed",
+   "segundos": 1.128,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "HU-18",
+   "tecnica": "Navegador",
+   "descripcion": "Chrome abre el login de proctoring-upao.me sin errores de consola, con crossOriginIsolated (lo exige el detector de voz) y la API de su dominio.",
+   "archivo": "humo/test_humo.py",
+   "prueba": "test_hu18_navegador_real",
+   "resultado": "passed",
+   "segundos": 11.586,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  }
+ ]
+}

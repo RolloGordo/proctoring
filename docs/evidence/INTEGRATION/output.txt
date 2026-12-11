@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmpRB6ZC1/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 18 items
+
+integracion/test_integracion.py::test_in01_token_real_de_auth PASSED     [  5%]
+integracion/test_integracion.py::test_in02_rol_desde_profiles PASSED     [ 11%]
+integracion/test_integracion.py::test_in03_evento_persistido PASSED      [ 16%]
+integracion/test_integracion.py::test_in04_riesgo_persistido PASSED      [ 22%]
+integracion/test_integracion.py::test_in05_preguntas_sin_clave_desde_la_base PASSED [ 27%]
+integracion/test_integracion.py::test_in06_rls_estudiante_no_lee_ajenos PASSED [ 33%]
+integracion/test_integracion.py::test_in07_rls_estudiante_no_inserta_eventos PASSED [ 38%]
+integracion/test_integracion.py::test_in07b_rls_estudiante_no_escala_rol PASSED [ 44%]
+integracion/test_integracion.py::test_in08_caras_de_referencia_solo_servidor PASSED [ 50%]
+integracion/test_integracion.py::test_in09_subida_firmada_y_bucket_privado PASSED [ 55%]
+integracion/test_integracion.py::test_in10_estudiante_no_firma_rutas_ajenas PASSED [ 61%]
+integracion/test_integracion.py::test_in11_audio_por_la_cola_hasta_el_analisis PASSED [ 66%]
+integracion/test_integracion.py::test_in12_cola_sobrevive_a_un_worker PASSED [ 72%]
+integracion/test_integracion.py::test_in13_endpoint_interno_exige_secreto PASSED [ 77%]
+integracion/test_integracion.py::test_in14_alerta_llega_por_realtime PASSED [ 83%]
+integracion/test_integracion.py::test_in15_realtime_no_filtra_a_otro_docente PASSED [ 88%]
+integracion/test_integracion.py::test_in16_limite_compartido_entre_replicas PASSED [ 94%]
+integracion/test_integracion.py::test_in17_preguntas_por_el_balanceador PASSED [100%]
+
+=============================== warnings summary ===============================
+integracion/test_integracion.py::test_in11_audio_por_la_cola_hasta_el_analisis
+  integracion/test_integracion.py:208: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_in11_audio_por_la_cola_hasta_el_analisis(escenario: dict[str, Any], servicio: httpx.Client, record_property: Any) -> None:
+
+integracion/test_integracion.py::test_in12_cola_sobrevive_a_un_worker
+  integracion/test_integracion.py:234: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_in12_cola_sobrevive_a_un_worker(escenario: dict[str, Any], servicio: httpx.Client, record_property: Any) -> None:
+
+integracion/test_integracion.py::test_in14_alerta_llega_por_realtime
+  integracion/test_integracion.py:268: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_in14_alerta_llega_por_realtime(claves: dict[str, str], escenario: dict[str, Any], record_property: Any) -> None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+-- generated xml file: $REPO/docs/evidence/INTEGRATION/junit.xml --
+================== 18 passed, 3 warnings in 65.66s (0:01:05) ===================

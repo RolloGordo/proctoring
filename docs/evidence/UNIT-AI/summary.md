@@ -1,6 +1,6 @@
 # UNIT-AI · Servicio de IA: transcripción, worker de audio, verificación facial (con dobles)
 
-**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-10T17:45:00Z · **Commit:** `1ca3f61` (`feat/EN-037-registro-y-validaciones`)
+**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T01:09:26Z · **Commit:** `b5bf2db` (`feat/EN-037-registro-y-validaciones`)
 
 ## Cómo se reproduce
 
@@ -24,7 +24,7 @@ Requiere: ninguno.
 
 | Casos | Pasan | Fallan | Errores | Omitidas | Duración de los casos |
 |---:|---:|---:|---:|---:|---:|
-| 232 | 226 | 0 | 0 | 6 | 4.81 s |
+| 235 | 229 | 0 | 0 | 6 | 4.82 s |
 
 ## Archivos de esta evidencia
 
@@ -32,4 +32,4 @@ Requiere: ninguno.
 - [`output.txt`](output.txt)
 - [`run.json`](run.json)
 
-_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-AI/`. Duración total de la corrida: 11.1 s; código de salida 0._
+_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-AI/`. Duración total de la corrida: 11.3 s; código de salida 0._

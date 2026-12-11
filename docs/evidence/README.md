@@ -6,16 +6,17 @@ unitarias) y cada `summary.md` dice qué comando la produjo, en qué commit y co
 
 | ID | Tipo | Qué prueba | Resultado | Casos que pasan | Corrida |
 |---|---|---|---|---:|---|
-| [UNIT-API](UNIT-API/summary.md) | Unitarias | API principal: dominio, casos de uso y endpoints con adaptadores en memoria | pasa | 1135/1142 | 2026-12-10 · `1ca3f61` |
-| [UNIT-AI](UNIT-AI/summary.md) | Unitarias | Servicio de IA: transcripción, worker de audio, verificación facial (con dobles) | pasa | 226/232 | 2026-12-10 · `1ca3f61` |
-| [UNIT-WEB](UNIT-WEB/summary.md) | Unitarias | Web (docente y examen): lógica y componentes | pasa | 386/386 | 2026-12-10 · `1ca3f61` |
-| [UNIT-DESKTOP](UNIT-DESKTOP/summary.md) | Unitarias | App de escritorio: kiosco, pantallas, procesos, protocolo | pasa | 59/59 | 2026-12-10 · `1ca3f61` |
-| [UNIT-AUTOSCALER](UNIT-AUTOSCALER/summary.md) | Unitarias | Autoescalador del VPS | pasa | 7/7 | 2026-12-10 · `1ca3f61` |
-| [WHITE-BOX](WHITE-BOX/summary.md) | Caja blanca | Caminos básicos de las reglas críticas, con cobertura de ramas | pasa | 83/83 | 2026-12-10 · `1ca3f61` |
-| BLACK-BOX | Caja negra | La API desde fuera: particiones, valores límite, tablas de decisión | sin correr | | |
-| FUNCTIONAL | Funcionales | Cada funcionalidad contra su requisito | sin correr | | |
-| INTEGRATION | Integración | Fronteras reales: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA, Realtime | sin correr | | |
-| SECURITY | Seguridad | Permisos de los clientes en la base (RLS y grants), tokens y límites de peticiones | sin correr | | |
-| E2E-WEB | Extremo a extremo | Docente y estudiante en navegadores reales | sin correr | | |
-| SMOKE-PROD | Humo | Producción, solo lectura: dominios, salud, cabeceras | sin correr | | |
-| STRESS-STEPS | Estrés | Carga escalonada 1→5→10→30→50→100→300 estudiantes con todos los servicios (cámara, audio, transcripción) | sin correr | | |
+| [UNIT-API](UNIT-API/summary.md) | Unitarias | API principal: dominio, casos de uso y endpoints con adaptadores en memoria | pasa | 1137/1144 | 2026-12-10 · `bd1aedb` |
+| [UNIT-AI](UNIT-AI/summary.md) | Unitarias | Servicio de IA: transcripción, worker de audio, verificación facial (con dobles) | pasa | 229/235 | 2026-12-11 · `b5bf2db` |
+| [UNIT-WEB](UNIT-WEB/summary.md) | Unitarias | Web (docente y examen): lógica y componentes | pasa | 386/386 | 2026-12-10 · `bd1aedb` |
+| [UNIT-DESKTOP](UNIT-DESKTOP/summary.md) | Unitarias | App de escritorio: kiosco, pantallas, procesos, protocolo | pasa | 59/59 | 2026-12-10 · `bd1aedb` |
+| [UNIT-AUTOSCALER](UNIT-AUTOSCALER/summary.md) | Unitarias | Autoescalador del VPS | pasa | 7/7 | 2026-12-10 · `bd1aedb` |
+| [WHITE-BOX](WHITE-BOX/summary.md) | Caja blanca | Caminos básicos de las reglas críticas, con cobertura de ramas | pasa | 83/83 | 2026-12-10 · `bd1aedb` |
+| [BLACK-BOX](BLACK-BOX/summary.md) | Caja negra | La API desde fuera: particiones, valores límite, tablas de decisión | pasa | 105/105 | 2026-12-10 · `5147e95` |
+| [FUNCTIONAL](FUNCTIONAL/summary.md) | Funcionales | Cada funcionalidad contra su requisito | pasa | 28/28 | 2026-12-10 · `5147e95` |
+| [INTEGRATION](INTEGRATION/summary.md) | Integración | Fronteras reales: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA, Realtime | pasa | 18/18 | 2026-12-11 · `543fad1` |
+| [SECURITY](SECURITY/summary.md) | Seguridad | Permisos de los clientes en la base (RLS y grants), tokens y límites de peticiones | pasa | 41/41 | 2026-12-10 · `5147e95` |
+| [E2E-WEB](E2E-WEB/summary.md) | Extremo a extremo | Docente y estudiante en navegadores reales | pasa | 15/15 | 2026-12-10 · `5147e95` |
+| [SMOKE-PROD](SMOKE-PROD/summary.md) | Humo | Producción, solo lectura: dominios, salud, cabeceras | pasa | 33/33 | 2026-12-10 · `bd1aedb` |
+| [STRESS-STEPS](STRESS-STEPS/summary.md) | Estrés | Carga escalonada 1→5→10→30→50→100→300 estudiantes con todos los servicios (cámara, audio, transcripción) | medición completa (metas en report.md) | — | 2026-12-11 · `543fad1` |
+| [AVAILABILITY](AVAILABILITY/summary.md) | Disponibilidad | MTTR con caídas provocadas (una réplica, todas, Redis) y MTBF observado en producción | medición completa (metas en report.md) | — | 2026-12-10 · `8d19000` |

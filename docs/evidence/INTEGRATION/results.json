@@ -1,0 +1,232 @@
+{
+ "inicio": 1796950928.0458086,
+ "fin": 1796950993.732973,
+ "api": "",
+ "casos": [
+  {
+   "id": "IN-01",
+   "tecnica": "Supabase Auth ⇄ API",
+   "descripcion": "Un token emitido por Auth al iniciar sesión con contraseña (no uno firmado por la prueba) es aceptado por la API, que lo verifica con el JWKS de Auth.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in01_token_real_de_auth",
+   "resultado": "passed",
+   "segundos": 0.296,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-02",
+   "tecnica": "API ⇄ PostgreSQL",
+   "descripcion": "El rol que aplica la API sale de la tabla profiles: un perfil teacher entra al panel y uno student recibe 403.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in02_rol_desde_profiles",
+   "resultado": "passed",
+   "segundos": 0.155,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-03",
+   "tecnica": "API ⇄ PostgreSQL",
+   "descripcion": "Un evento aceptado por la API queda en events con los mismos campos, y su alerta en alerts ligada por event_id.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in03_evento_persistido",
+   "resultado": "passed",
+   "segundos": 0.18,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-04",
+   "tecnica": "API ⇄ PostgreSQL",
+   "descripcion": "El riesgo queda en risk_scores desglosado por señal, y coincide con lo que la API le muestra al docente.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in04_riesgo_persistido",
+   "resultado": "passed",
+   "segundos": 0.259,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-05",
+   "tecnica": "API ⇄ PostgreSQL",
+   "descripcion": "La base guarda la respuesta correcta, pero la API se la quita al estudiante al servir las preguntas.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in05_preguntas_sin_clave_desde_la_base",
+   "resultado": "passed",
+   "segundos": 0.22,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-06",
+   "tecnica": "Cliente ⇄ PostgreSQL (RLS)",
+   "descripcion": "Con su token real y la clave publicable, un estudiante que consulta la base directamente no ve los eventos, alertas ni perfiles de otro.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in06_rls_estudiante_no_lee_ajenos",
+   "resultado": "passed",
+   "segundos": 0.246,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-07",
+   "tecnica": "Cliente ⇄ PostgreSQL (RLS)",
+   "descripcion": "Un estudiante no puede saltarse la API insertando un evento directo en la base (la API es la que valida módulos, límite de peticiones y crea la alerta).",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in07_rls_estudiante_no_inserta_eventos",
+   "resultado": "passed",
+   "segundos": 0.093,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-07b",
+   "tecnica": "Cliente ⇄ PostgreSQL (RLS)",
+   "descripcion": "Un estudiante no puede subirse el rol a teacher ni borrar alertas escribiendo directo en la base.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in07b_rls_estudiante_no_escala_rol",
+   "resultado": "passed",
+   "segundos": 0.212,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-08",
+   "tecnica": "Cliente ⇄ PostgreSQL (RLS)",
+   "descripcion": "Las fotos de referencia (reference_faces) no se leen desde el cliente, ni siquiera las propias.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in08_caras_de_referencia_solo_servidor",
+   "resultado": "passed",
+   "segundos": 0.068,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-09",
+   "tecnica": "API ⇄ Storage",
+   "descripcion": "La API firma una subida; el cliente sube directo a Storage; el objeto existe, no se lee sin firma y el docente lo abre con una URL firmada de lectura.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in09_subida_firmada_y_bucket_privado",
+   "resultado": "passed",
+   "segundos": 0.522,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-10",
+   "tecnica": "API ⇄ Storage",
+   "descripcion": "Un estudiante no puede pedir una URL de subida a nombre de otro estudiante.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in10_estudiante_no_firma_rutas_ajenas",
+   "resultado": "passed",
+   "segundos": 0.05,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-11",
+   "tecnica": "API ⇄ Redis ⇄ worker IA ⇄ API",
+   "descripcion": "Un speech_detected con su audio se encola, el worker lo transcribe con Whisper y lo compara con el enunciado, y el resultado vuelve a audio_analyses.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in11_audio_por_la_cola_hasta_el_analisis",
+   "resultado": "passed",
+   "segundos": 12.464,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "espera_s": 12.3,
+    "procesamiento_ms": 9551,
+    "similitud": 0.816621,
+    "transcripcion": "¿Cuántos segundos como máximo puede dar la alerta de la por vos?"
+   }
+  },
+  {
+   "id": "IN-12",
+   "tecnica": "Redis ⇄ workers",
+   "descripcion": "Con varios audios a la vez, la cola los reparte entre los dos workers y todos terminan analizados.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in12_cola_sobrevive_a_un_worker",
+   "resultado": "passed",
+   "segundos": 25.669,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "analizados": "4 de 4"
+   }
+  },
+  {
+   "id": "IN-13",
+   "tecnica": "worker IA ⇄ API",
+   "descripcion": "Los endpoints internos que usa el worker rechazan a quien no trae el secreto compartido, aunque sea un docente con token válido.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in13_endpoint_interno_exige_secreto",
+   "resultado": "passed",
+   "segundos": 0.167,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-14",
+   "tecnica": "PostgreSQL ⇄ Realtime ⇄ cliente",
+   "descripcion": "El docente suscrito por WebSocket recibe la alerta en menos de 5 s desde que el estudiante manda la señal (SPEC-009 CA-2).",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in14_alerta_llega_por_realtime",
+   "resultado": "passed",
+   "segundos": 0.272,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {
+    "alerta_a_docente_s": 0.151
+   }
+  },
+  {
+   "id": "IN-15",
+   "tecnica": "Realtime (RLS)",
+   "descripcion": "Otro docente suscrito al mismo examen no recibe sus alertas: Realtime respeta las políticas de la tabla.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in15_realtime_no_filtra_a_otro_docente",
+   "resultado": "passed",
+   "segundos": 11.502,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-16",
+   "tecnica": "réplicas de la API ⇄ Redis",
+   "descripcion": "El límite de 10 intentos de código por minuto se cuenta en Redis: aunque nginx reparta entre las 2 réplicas, el 11.º intento es 429.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in16_limite_compartido_entre_replicas",
+   "resultado": "passed",
+   "segundos": 1.217,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "IN-17",
+   "tecnica": "nginx ⇄ réplicas",
+   "descripcion": "40 lecturas seguidas por el balanceador responden todas 200 y con los mismos datos, venga de la réplica que venga.",
+   "archivo": "integracion/test_integracion.py",
+   "prueba": "test_in17_preguntas_por_el_balanceador",
+   "resultado": "passed",
+   "segundos": 5.926,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  }
+ ]
+}

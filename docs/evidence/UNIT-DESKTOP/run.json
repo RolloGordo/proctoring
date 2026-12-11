@@ -4,10 +4,10 @@
   "comando": "npx vitest run --reporter=default --reporter=junit --outputFile.junit=../../docs/evidence/UNIT-DESKTOP/junit.xml",
   "cwd": "apps/desktop",
   "requiere": "ninguno",
-  "commit": "1ca3f61",
+  "commit": "bd1aedb",
   "rama": "feat/EN-037-registro-y-validaciones",
-  "fecha": "2026-12-10T17:45:11Z",
-  "duracion_s": 2.4,
+  "fecha": "2026-12-10T23:47:53Z",
+  "duracion_s": 3.8,
   "codigo_salida": 0,
   "python": "3.11.9",
   "sistema": "Windows-10-10.0.26300-SP0",
@@ -17,6 +17,6 @@
     "fallan": 0,
     "errores": 0,
     "omitidas": 0,
-    "segundos": 0.25
+    "segundos": 0.27
   }
 }

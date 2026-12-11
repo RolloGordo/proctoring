@@ -1,6 +1,6 @@
 {
- "inicio": 1796924713.7494211,
- "fin": 1796924715.6742647,
+ "inicio": 1796946477.9079063,
+ "fin": 1796946480.356313,
  "api": "",
  "casos": [
   {
@@ -106,7 +106,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb01_severidad_todos_los_caminos[C9]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -358,7 +358,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb07_tope_total",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -370,7 +370,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb08_desglose_ordenado_y_maxima_severidad",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -382,7 +382,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb09_episodio_cuenta_una_vez",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -406,7 +406,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb11_empate_conserva_el_primero",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -526,7 +526,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb15_pool_que_no_recorta[20]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -538,7 +538,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb16_pool_recorta_y_conserva_orden",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -562,7 +562,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb18_mezcla_no_altera_la_entrada",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -574,7 +574,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb19_desarrollo_queda_para_el_docente",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -586,7 +586,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb20_sin_respuesta_vale_cero",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -598,7 +598,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb21_opcion_unica[0-True]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -622,7 +622,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb21_opcion_unica[None-False]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -670,7 +670,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb22_varias_correctas[marcadas3-False]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -754,7 +754,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb25_completar[  \\xc1rbol   binario -True]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -766,7 +766,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb25_completar[ARBOL BINARIO-True]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -778,7 +778,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb25_completar[a\\xf1o-False]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -790,7 +790,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb25_completar[None-False]",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -862,7 +862,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb28_score_exam_registra_solo_lo_respondido",
    "resultado": "passed",
-   "segundos": 0.0,
+   "segundos": 0.001,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -874,7 +874,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb29_ventana_admite_hasta_el_limite",
    "resultado": "passed",
-   "segundos": 0.006,
+   "segundos": 0.008,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -910,7 +910,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb32_semilla_estable",
    "resultado": "passed",
-   "segundos": 0.259,
+   "segundos": 0.46,
    "detalle": "",
    "evidencia": [],
    "medidas": {}
@@ -922,7 +922,7 @@
    "archivo": "caja_blanca/test_caja_blanca.py",
    "prueba": "test_cb33_ventana_libera_claves_vencidas",
    "resultado": "passed",
-   "segundos": 0.01,
+   "segundos": 0.013,
    "detalle": "",
    "evidencia": [],
    "medidas": {}

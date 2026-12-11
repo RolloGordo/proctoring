@@ -1,0 +1,15 @@
+{
+  "id": "AVAILABILITY",
+  "tipo": "Disponibilidad",
+  "comando": "uv run -q python disponibilidad.py --salida ../../docs/evidence/AVAILABILITY",
+  "cwd": "tests/carga",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA; sudo sin contraseña para matar procesos; lectura de Docker Swarm de producción",
+  "commit": "8d19000",
+  "rama": "feat/EN-037-registro-y-validaciones",
+  "fecha": "2026-12-10T18:24:06Z",
+  "duracion_s": 216.8,
+  "codigo_salida": 0,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {}
+}

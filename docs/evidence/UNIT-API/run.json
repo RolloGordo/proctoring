@@ -4,19 +4,19 @@
   "comando": "uv run pytest -v -p no:cacheprovider --junitxml=../../docs/evidence/UNIT-API/junit.xml",
   "cwd": "services/api",
   "requiere": "ninguno",
-  "commit": "1ca3f61",
+  "commit": "bd1aedb",
   "rama": "feat/EN-037-registro-y-validaciones",
-  "fecha": "2026-12-10T17:44:49Z",
-  "duracion_s": 40.6,
+  "fecha": "2026-12-10T23:47:19Z",
+  "duracion_s": 48.6,
   "codigo_salida": 0,
   "python": "3.11.9",
   "sistema": "Windows-10-10.0.26300-SP0",
   "totales": {
-    "total": 1142,
-    "pasan": 1135,
+    "total": 1144,
+    "pasan": 1137,
     "fallan": 0,
     "errores": 0,
     "omitidas": 7,
-    "segundos": 31.73
+    "segundos": 34.46
   }
 }
