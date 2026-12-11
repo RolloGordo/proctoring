@@ -137,3 +137,5 @@ def alert_reason(event_type: EventType, duration_ms: int) -> str:
             return f"La camara no mostro sus hombros y brazos durante {seconds:.0f} s"
         case EventType.IDENTITY_CHECK:
             return "Verificacion de identidad"
+        case EventType.SUPERVISION_LOST:
+            return "Dejaron de llegar las senales de la aplicacion de escritorio"

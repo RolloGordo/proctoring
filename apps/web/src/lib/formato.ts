@@ -144,7 +144,8 @@ const EVENTOS: Record<EventType, string> = {
   speech_detected: 'Voz detectada',
   prohibited_object: 'Objeto no permitido',
   framing_lost: 'Encuadre insuficiente',
-  identity_check: 'Verificación de identidad'
+  identity_check: 'Verificación de identidad',
+  supervision_lost: 'Supervisión interrumpida'
 }
 
 export function nombreEvento(tipo: EventType): string {
@@ -227,6 +228,13 @@ export function nombreSeveridad(severidad: Severity): string {
  * documenta, y lo demás se ignora en vez de mostrarse a medias.
  */
 export function detalleEvento(metadatos: Record<string, unknown>): string {
+  // supervision_lost (AT-19/AT-20): la registra la API cuando la app deja de latir.
+  if (metadatos.reason === 'no_heartbeat') {
+    return 'La aplicación de escritorio nunca envió señales de vida'
+  }
+  if (metadatos.reason === 'heartbeat_stopped') {
+    return 'La aplicación de escritorio dejó de enviar señales de vida'
+  }
   if (typeof metadatos.shortcut === 'string') {
     return `Atajo ${metadatos.shortcut} bloqueado`
   }

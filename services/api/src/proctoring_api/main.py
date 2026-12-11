@@ -34,6 +34,7 @@ from proctoring_api.adapters.inbound.http.routers import (
 )
 from proctoring_api.adapters.inbound.qti.package import parse_upload
 from proctoring_api.adapters.outbound.clock import SystemClock
+from proctoring_api.adapters.outbound.hmac_attestation import HmacDesktopAttestation
 from proctoring_api.adapters.outbound.memory.alert_repository import InMemoryAlertRepository
 from proctoring_api.adapters.outbound.memory.answer_repository import InMemoryAnswerRepository
 from proctoring_api.adapters.outbound.memory.audio_analysis_repository import (
@@ -162,6 +163,10 @@ from proctoring_api.application.use_cases.review_case import (
     ListSessionRisk,
     RecordDecision,
     ReviewStudentCase,
+)
+from proctoring_api.application.use_cases.supervision_heartbeat import (
+    RecordHeartbeat,
+    SupervisionWatch,
 )
 from proctoring_api.config import ENVS_WITHOUT_AUTH, Settings
 from proctoring_api.domain.evidence import EvidenceKind
@@ -785,11 +790,23 @@ def create_app(
     app.state.list_session_banks = ListSessionBanks(bank_repository, session_repository)
     app.state.participant_repository = participant_repository
     app.state.answer_repository = answer_repository
+    app.state.record_heartbeat = RecordHeartbeat(
+        participant_repository,
+        clock,
+        HmacDesktopAttestation(settings.desktop_attestation_key),
+        settings.dev_student_id,
+    )
+    supervision_watch = SupervisionWatch(
+        participant_repository,
+        clock,
+        app.state.register_event,
+        required=settings.supervision_heartbeat_required,
+    )
     app.state.enroll_in_exam = EnrollInExam(
         participant_repository, session_repository, clock, settings.dev_student_id
     )
     app.state.list_participants = ListSessionParticipantsWithNames(
-        participant_repository, session_repository, profile_repository
+        participant_repository, session_repository, profile_repository, supervision_watch
     )
     app.state.review_identity = ReviewParticipantIdentity(
         participant_repository,
@@ -825,6 +842,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         bank_repository,
+        supervision_watch,
     )
     app.state.list_my_answers = ListMyAnswers(
         answer_repository, participant_repository, settings.dev_student_id

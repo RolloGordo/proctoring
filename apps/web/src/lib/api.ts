@@ -23,6 +23,8 @@ export type EventType =
   | 'speech_detected'
   | 'prohibited_object'
   | 'framing_lost'
+  /** La registra la API: dejaron de llegar los latidos de la app (AT-19/AT-20). */
+  | 'supervision_lost'
   | 'identity_check'
 
 export type Severity = 'low' | 'medium' | 'high'
@@ -239,6 +241,11 @@ export interface Participant {
   /** Quién es. Solo lo trae la sala de espera del docente. */
   student_name?: string | null
   student_email?: string | null
+  /** Último latido de la app de escritorio (AT-19/AT-20). */
+  last_heartbeat_at?: string | null
+  heartbeat_client?: 'desktop' | 'desktop_unverified' | null
+  /** Desde cuándo se cortó la supervisión, si se cortó y no volvió. */
+  supervision_lost_at?: string | null
 }
 
 /** Una respuesta guardada. No lleva si acertó: eso no lo sabe el estudiante. */

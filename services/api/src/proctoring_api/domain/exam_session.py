@@ -177,6 +177,16 @@ EVENT_MODULES: dict[EventType, frozenset[SupervisionModule]] = {
     EventType.IDENTITY_CHECK: frozenset(
         {SupervisionModule.FACE_VERIFICATION, SupervisionModule.FACE_REVERIFICATION}
     ),
+    # El latido lo manda la misma app que vigila la ventana, los monitores y los
+    # programas: si alguno de esos modulos esta activo, se espera el latido.
+    EventType.SUPERVISION_LOST: frozenset(
+        {
+            SupervisionModule.FOCUS_LOSS,
+            SupervisionModule.COPY_PASTE_BLOCK,
+            SupervisionModule.MULTI_MONITOR,
+            SupervisionModule.SCREEN_CAPTURE,
+        }
+    ),
 }
 
 

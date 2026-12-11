@@ -83,6 +83,11 @@ def default_severity(event_type: EventType, duration_ms: int) -> Severity:
         case EventType.COPY_ATTEMPT:
             return Severity.MEDIUM
 
+        # Sin latido de la app no hay supervision: puede ser un corte de red
+        # largo o un cliente que bloquea lo que manda. Lo distingue el docente.
+        case EventType.SUPERVISION_LOST:
+            return Severity.MEDIUM
+
         # Un monitor adicional es relevante, pero puede ser el entorno habitual
         # del estudiante. Lo decide el docente al revisar.
         case EventType.EXTRA_DISPLAY:

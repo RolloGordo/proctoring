@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from proctoring_api.application.exam_questions import questions_for
@@ -24,6 +25,9 @@ from proctoring_api.domain.errors import AuthorizationError
 from proctoring_api.domain.exam_session import ExamSession
 from proctoring_api.domain.participant import SessionParticipant
 from proctoring_api.domain.user import AuthenticatedUser
+
+if TYPE_CHECKING:
+    from proctoring_api.application.use_cases.supervision_heartbeat import SupervisionWatch
 
 #: Tope de respuestas por peticion. La pantalla del examen guarda de a una,
 #: asi que un lote grande solo aparece al retomar; mas que el maximo de
@@ -66,6 +70,7 @@ class SaveAnswers:
         clock: Clock,
         dev_student_id: UUID = DEFAULT_DEV_STUDENT_ID,
         banks: QuestionBankRepository | None = None,
+        supervision: SupervisionWatch | None = None,
     ) -> None:
         self._answers = answers
         self._questions = questions
@@ -74,6 +79,8 @@ class SaveAnswers:
         self._clock = clock
         self._dev_student_id = dev_student_id
         self._banks = banks
+        # AT-19/AT-20: quien responde sin que la app lata es justo quien hay que mirar.
+        self._supervision = supervision
 
     def execute(
         self,
@@ -103,6 +110,8 @@ class SaveAnswers:
 
         ahora = self._clock.now()
         sesion, participante = self._require_participant(session_id, actor, ahora)
+        if self._supervision is not None:
+            self._supervision.check(sesion, [participante])
 
         # Las preguntas **de este estudiante**, indexadas: responder una pregunta
         # de otro examen tiene que fallar aunque se conozca su id.

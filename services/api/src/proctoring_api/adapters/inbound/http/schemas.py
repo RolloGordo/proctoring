@@ -539,6 +539,11 @@ class ParticipantResponse(BaseModel):
     #: rutas el estudiante ya sabe quien es.
     student_name: str | None = None
     student_email: str | None = None
+    #: Último latido de la app de escritorio y quién lo mandó (AT-19/AT-20).
+    last_heartbeat_at: datetime | None = None
+    heartbeat_client: str | None = None
+    #: Desde cuándo se cortó la supervisión, si se cortó y no volvió.
+    supervision_lost_at: datetime | None = None
 
     @classmethod
     def from_entity(cls, participant: SessionParticipant) -> ParticipantResponse:
@@ -554,6 +559,11 @@ class ParticipantResponse(BaseModel):
             submitted_at=participant.submitted_at,
             can_take_exam=participant.can_take_exam,
             score=participant.score,
+            last_heartbeat_at=participant.last_heartbeat_at,
+            heartbeat_client=(
+                participant.heartbeat_client.value if participant.heartbeat_client else None
+            ),
+            supervision_lost_at=participant.supervision_lost_at,
         )
 
     @classmethod
@@ -1426,3 +1436,9 @@ class GradeAnswerRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     points: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
+
+
+class HeartbeatResponse(BaseModel):
+    """Qué cliente reconoció la API: `desktop` (firma válida) o `desktop_unverified`."""
+
+    client: str

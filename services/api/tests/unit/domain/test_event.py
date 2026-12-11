@@ -165,6 +165,7 @@ def test_event_type_values_match_the_shared_contract() -> None:
         "identity_check",
         "prohibited_object",
         "framing_lost",
+        "supervision_lost",
     }
 
 

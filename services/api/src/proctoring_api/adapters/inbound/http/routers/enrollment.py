@@ -2,21 +2,24 @@
 
 from __future__ import annotations
 
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Header, status
 
 from proctoring_api.adapters.inbound.http.dependencies import (
     CurrentUserDep,
     EnrollInExamDep,
     ListMyExamsDep,
     ListParticipantsDep,
+    RecordHeartbeatDep,
     ReviewIdentityDep,
     SubmitExamDep,
 )
 from proctoring_api.adapters.inbound.http.schemas import (
     EnrollRequest,
     ErrorResponse,
+    HeartbeatResponse,
     MyExamResponse,
     ParticipantResponse,
     ReviewIdentityRequest,
@@ -103,6 +106,28 @@ def submit_exam(
     Reenviar responde 400: sobrescribir la hora de entrega destruiria evidencia.
     """
     return ParticipantResponse.from_entity(use_case.execute(session_id, actor=current_user))
+
+
+@router.post(
+    "/exam/{session_id}/heartbeat",
+    response_model=HeartbeatResponse,
+    summary="Latido de la app de escritorio mientras el examen está abierto",
+    responses=AUTH_RESPONSES,
+)
+def heartbeat(
+    session_id: UUID,
+    use_case: RecordHeartbeatDep,
+    current_user: CurrentUserDep,
+    x_proctoring_desktop: Annotated[str | None, Header(max_length=200)] = None,
+) -> HeartbeatResponse:
+    """Lo manda el proceso principal de la app cada 30 s (AT-19/AT-20).
+
+    Si deja de llegar mientras el estudiante puede rendir, el docente recibe un
+    aviso de supervisión interrumpida. Con firma exigida, uno sin firma válida
+    responde 403 y no cuenta como latido.
+    """
+    cliente = use_case.execute(session_id, x_proctoring_desktop, actor=current_user)
+    return HeartbeatResponse(client=cliente.value)
 
 
 @router.get(

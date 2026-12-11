@@ -98,6 +98,7 @@ from proctoring_api.application.use_cases.review_case import (
     RecordDecision,
     ReviewStudentCase,
 )
+from proctoring_api.application.use_cases.supervision_heartbeat import RecordHeartbeat
 from proctoring_api.config import Settings
 from proctoring_api.domain.errors import AuthenticationError
 from proctoring_api.domain.user import AuthenticatedUser
@@ -268,6 +269,11 @@ def get_list_course_members(request: Request) -> ListCourseMembers:
 
 def get_list_my_courses(request: Request) -> ListMyCourses:
     use_case: ListMyCourses = request.app.state.list_my_courses
+    return use_case
+
+
+def get_record_heartbeat(request: Request) -> RecordHeartbeat:
+    use_case: RecordHeartbeat = request.app.state.record_heartbeat
     return use_case
 
 
@@ -485,6 +491,7 @@ UnenrollStudentDep = Annotated[UnenrollStudentFromCourse, Depends(get_unenroll_s
 ListCourseMembersDep = Annotated[ListCourseMembers, Depends(get_list_course_members)]
 ListMyCoursesDep = Annotated[ListMyCourses, Depends(get_list_my_courses)]
 ReviewCaseDep = Annotated[ReviewStudentCase, Depends(get_review_case)]
+RecordHeartbeatDep = Annotated[RecordHeartbeat, Depends(get_record_heartbeat)]
 SubmissionAnswersDep = Annotated[ListSubmissionAnswers, Depends(get_submission_answers)]
 GradeEssayDep = Annotated[GradeEssayAnswer, Depends(get_grade_essay)]
 RecordDecisionDep = Annotated[RecordDecision, Depends(get_record_decision)]

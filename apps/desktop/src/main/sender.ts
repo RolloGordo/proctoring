@@ -33,7 +33,7 @@ function scheduleRetry(): void {
   }, RETRY_MS)
 }
 
-async function refreshAccessToken(event: ProctoringEvent): Promise<boolean> {
+async function refreshAccessToken(event: ProctoringEvent | null): Promise<boolean> {
   const supabaseUrl = process.env['SUPABASE_URL']
   const publishableKey = process.env['SUPABASE_PUBLISHABLE_KEY']
   if (!authSession || !supabaseUrl || !publishableKey) {
@@ -41,7 +41,7 @@ async function refreshAccessToken(event: ProctoringEvent): Promise<boolean> {
       unauthorizedEvent = event
       console.error(
         '[sender] no se puede renovar la sesion: faltan los tokens de Supabase o su configuracion',
-        event.event_type
+        event?.event_type ?? 'latido'
       )
     }
     return false
@@ -327,6 +327,21 @@ async function flush(): Promise<void> {
   } finally {
     sending = false
   }
+}
+
+/** Renueva la sesión tras un 401 del latido, igual que tras uno de un evento. */
+export function renewAccessToken(): Promise<boolean> {
+  return refreshAccessToken(null)
+}
+
+/** El token vigente (se renueva solo tras un 401). Lo usa también el latido. */
+export function currentAccessToken(): string | null {
+  return authSession?.accessToken ?? null
+}
+
+/** El endpoint de eventos de la API, embebido al construir o del entorno. */
+export function apiEventsUrl(): string {
+  return API_URL
 }
 
 export function setAuthSession(session: AuthSession | null): void {

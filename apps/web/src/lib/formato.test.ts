@@ -113,3 +113,10 @@ describe('nombreDecision (AD-09)', () => {
     expect(nombreDecision('confirmed')).toBe('Confirmado')
   })
 })
+
+describe('supervisión interrumpida (AT-19/AT-20)', () => {
+  it('explica por qué se cortó', () => {
+    expect(detalleEvento({ reason: 'no_heartbeat' })).toMatch(/nunca envió/)
+    expect(detalleEvento({ reason: 'heartbeat_stopped' })).toMatch(/dejó de enviar/)
+  })
+})

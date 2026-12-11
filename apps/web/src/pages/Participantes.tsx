@@ -213,6 +213,15 @@ export function Participantes() {
                     >
                       {ESTADOS[participante.verification_status].nombre}
                     </span>
+                    {participante.supervision_lost_at && !participante.submitted_at && (
+                      // AT-19/AT-20: la app dejó de latir mientras podía rendir.
+                      <span
+                        className="severidad severidad-high"
+                        title={`Sin señales de la aplicación desde las ${soloHora(participante.supervision_lost_at)}`}
+                      >
+                        Sin señales de la app
+                      </span>
+                    )}
                   </td>
                   <td className="hora">
                     {participante.consent_at ? soloHora(participante.consent_at) : '—'}

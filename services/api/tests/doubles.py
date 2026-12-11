@@ -55,6 +55,9 @@ class FakeQueryBuilder:
         self._limit: int | None = None
         self._range: tuple[int, int] | None = None
         self._insert: dict[str, Any] | None = None
+        self._update: dict[str, Any] | None = None
+        self._upsert: tuple[dict[str, Any], list[str]] | None = None
+        self._nulls: list[str] = []
 
     def select(self, columns: str = "*") -> FakeQueryBuilder:
         self._table.selected_columns = columns
@@ -62,6 +65,20 @@ class FakeQueryBuilder:
 
     def insert(self, row: dict[str, Any]) -> FakeQueryBuilder:
         self._insert = row
+        return self
+
+    def upsert(self, row: dict[str, Any], on_conflict: str = "id") -> FakeQueryBuilder:
+        self._upsert = (row, [c.strip() for c in on_conflict.split(",")])
+        return self
+
+    def update(self, values: dict[str, Any]) -> FakeQueryBuilder:
+        self._update = values
+        return self
+
+    def is_(self, column: str, value: str) -> FakeQueryBuilder:
+        """Solo `is null`, que es lo que usan los adaptadores."""
+        assert value == "null", "el doble solo entiende is_(columna, 'null')"
+        self._nulls.append(column)
         return self
 
     def eq(self, column: str, value: Any) -> FakeQueryBuilder:
@@ -87,13 +104,24 @@ class FakeQueryBuilder:
             self._table.inserted.append(dict(self._insert))
             return FakeResponse([dict(self._insert)])
 
+        if self._upsert is not None:
+            fila, claves = self._upsert
+            for existente in self._table.rows:
+                if all(str(existente.get(c)) == str(fila.get(c)) for c in claves):
+                    existente.update(fila)
+                    return FakeResponse([dict(existente)])
+            self._table.rows.append(dict(fila))
+            return FakeResponse([dict(fila)])
+
+        if self._update is not None:
+            cambiadas = [row for row in self._table.rows if self._coincide(row)]
+            for row in cambiadas:
+                row.update(self._update)
+            # Como PostgREST con `return=representation`: devuelve las filas tocadas.
+            return FakeResponse([dict(row) for row in cambiadas])
+
         self._table.select_count += 1
-        rows = [
-            row
-            for row in self._table.rows
-            # PostgREST compara en texto por la URL, asi que el doble hace lo mismo.
-            if all(str(_valor(row, column)) == str(value) for column, value in self._filters)
-        ]
+        rows = [row for row in self._table.rows if self._coincide(row)]
         # Orden estable: del último criterio al primero.
         for column, desc in reversed(self._orders):
 
@@ -108,6 +136,12 @@ class FakeQueryBuilder:
         if self._table.max_rows is not None:
             rows = rows[: self._table.max_rows]
         return FakeResponse([dict(row) for row in rows])
+
+    def _coincide(self, row: dict[str, Any]) -> bool:
+        # PostgREST compara en texto por la URL, asi que el doble hace lo mismo.
+        return all(
+            str(_valor(row, column)) == str(value) for column, value in self._filters
+        ) and all(row.get(column) is None for column in self._nulls)
 
 
 class FakeSupabaseClient:
