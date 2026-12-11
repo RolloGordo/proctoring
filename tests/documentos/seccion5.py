@@ -31,6 +31,22 @@ from evidencia import BATERIAS, DESTINO  # noqa: E402
 from generar import Doc  # noqa: E402
 
 EV = DESTINO
+
+
+def _presupuestos() -> dict[str, float]:
+    """Los presupuestos del estrés, leídos de tests/carga/escalones.py para no repetirlos aquí."""
+    import ast
+
+    arbol = ast.parse((RAIZ / "tests" / "carga" / "escalones.py").read_text(encoding="utf-8"))
+    nombres = {"P95_HTTP_MS", "ERRORES_MAX", "AUDIO_P95_MS", "ROSTRO_P90_MS", "CPU_UTIL_MAX", "MEM_UTIL_MAX"}
+    return {
+        n.targets[0].id: ast.literal_eval(n.value)
+        for n in arbol.body
+        if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name) and n.targets[0].id in nombres
+    }
+
+
+PRES = _presupuestos()
 REL = "docs/evidence"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
@@ -107,7 +123,7 @@ def seccion_estres(d: Doc) -> None:
     ns = [p["estudiantes"] for p in pasos]
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
     ax[0].plot(ns, [p["http"]["p95_ms"] for p in pasos], "o-", color="#1f4e79", label="p95 HTTP")
-    ax[0].axhline(2000, color="#c0392b", ls="--", lw=1, label="presupuesto 2 s")
+    ax[0].axhline(PRES["P95_HTTP_MS"], color="#c0392b", ls="--", lw=1, label=f"presupuesto {PRES['P95_HTTP_MS']:.0f} ms")
     ax[0].set_xscale("log")
     ax[0].set_xlabel("estudiantes simultáneos")
     ax[0].set_ylabel("ms")
@@ -142,14 +158,29 @@ def seccion_estres(d: Doc) -> None:
         [
             ["Memoria", f"{num(cap['mem_base_mib'])} MiB de base + {num(cap['mem_por_estudiante_mib'], 2)} MiB por estudiante; 85 % de la RAM ≈ {num(cap['estudiantes_hasta_mem_85'])} estudiantes"],
             ["CPU", f"{num(cap['cpu_base_pct'], 1)} % de base + {num(cap['cpu_por_estudiante_pct'], 3)} % por estudiante; 80 % de la CPU ≈ {num(cap['estudiantes_hasta_cpu_80'])} estudiantes"],
-            ["API: p95 ≤ 2 s", tramo(pd.get("api", {}).get("p95"))],
-            ["API: errores ≤ 1 %", tramo(pd.get("api", {}).get("errores"))],
-            ["Verificación facial: P90 ≤ 500 ms", tramo(pd.get("rostro"))],
-            ["Voz: p95 evento→análisis ≤ 10 s", tramo(pd.get("audio"))],
+            [f"API: p95 ≤ {PRES['P95_HTTP_MS']:.0f} ms", tramo(pd.get("api", {}).get("p95"))],
+            [f"API: errores ≤ {100 * PRES['ERRORES_MAX']:.0f} %", tramo(pd.get("api", {}).get("errores"))],
+            [f"Verificación facial: P90 ≤ {PRES['ROSTRO_P90_MS']:.0f} ms", tramo(pd.get("rostro"))],
+            [f"Voz: p95 evento→análisis ≤ {PRES['AUDIO_P95_MS'] / 1000:.0f} s", tramo(pd.get("audio"))],
         ],
         [5.0, 11.0],
     )
     fuente(d, "tests/carga/escalones.py, función capacidad()", f"{REL}/STRESS-STEPS/metrics.json (clave «capacidad»)")
+
+    alto = pasos[-1]
+    grupos = sorted(alto["contenedores"].items(), key=lambda kv: kv[1]["cpu_max_pct"], reverse=True)
+    sin_errores = max((p["estudiantes"] for p in pasos if p["http"]["errores"] == 0), default=0)
+    voz = pd.get("audio", {})
+    d.p(
+        f"Lectura: la API no tuvo ningún error hasta {sin_errores} estudiantes simultáneos y con {alto['estudiantes']} la tasa fue de "
+        f"{num(100 * alto['http']['tasa_error'], 2)} %, pero su p95 creció de {num(pasos[0]['http']['p95_ms'])} ms a {num(alto['http']['p95_ms'])} ms. "
+        f"En el escalón más alto, lo que más CPU usa es «{grupos[0][0]}» ({num(grupos[0][1]['cpu_max_pct'])} % de un núcleo) y luego «{grupos[1][0]}» "
+        f"({num(grupos[1][1]['cpu_max_pct'])} %). La memoria no limita: la recta llega al 85 % recién con ≈ {num(cap['estudiantes_hasta_mem_85'])} estudiantes. "
+        f"El límite es la CPU del único VPS, que comparten la IA, la API, la base de prueba y producción: el análisis de voz cumple su meta hasta "
+        f"{voz.get('ultimo_que_cumple', '—')} estudiantes y desde {voz.get('primero_que_incumple') or '—'} la cola de audio crece con cada estudiante. "
+        "Por eso el umbral para escalar en horizontal lo marca el worker de IA: más workers en un segundo nodo, antes que más réplicas de la API.",
+        0,
+    )
 
 
 def seccion_disponibilidad(d: Doc) -> None:
@@ -213,11 +244,13 @@ def seccion_ancho(d: Doc) -> None:
     filas = [[p["estudiantes"], num(p["ancho_de_banda"]["bajada_http_mb"], 2), num(p["ancho_de_banda"]["subida_storage_mb"], 2), num(p["ancho_de_banda"]["mbps_medio"], 3), num(p["ancho_de_banda"]["kbps_por_estudiante"], 1)] for p in m["pasos"]]
     d.tabla("Tráfico medido por escalón", ["Estudiantes", "Respuestas HTTP (MB)", "Subidas a Storage (MB)", "Mbps medios", "kbps por estudiante"], filas, [2.4, 3.2, 3.2, 2.6, 3.0])
     fuente(d, "tests/carga/escalones.py, función medir()", f"{REL}/STRESS-STEPS/metrics.json (clave «ancho_de_banda»)")
-    kbps = [p["ancho_de_banda"]["kbps_por_estudiante"] for p in m["pasos"] if p["estudiantes"] >= 10] or [m["pasos"][-1]["ancho_de_banda"]["kbps_por_estudiante"]]
-    media = sum(kbps) / len(kbps)
+    libres = [p for p in m["pasos"] if (p["host"]["cpu_max_pct"] or 100) < 100 * PRES["CPU_UTIL_MAX"]] or m["pasos"][:1]
+    media = sum(p["ancho_de_banda"]["kbps_por_estudiante"] for p in libres) / len(libres)
     d.p(
-        f"Como no se envía video continuo (solo eventos, capturas cada 30 s y fragmentos de voz con habla), cada estudiante consume en promedio unos {num(media, 0)} kbps. "
-        f"Cien estudiantes suman ≈ {num(media * 100 / 1000, 1)} Mbps entre bajada y subida.",
+        f"Como no se envía video continuo (solo eventos, capturas cada 30 s y fragmentos de voz con habla), cada estudiante consume unos {num(media, 0)} kbps "
+        f"(media de los escalones con la CPU por debajo del {100 * PRES['CPU_UTIL_MAX']:.0f} %: {', '.join(str(p['estudiantes']) for p in libres)} estudiantes). "
+        f"Cien estudiantes suman ≈ {num(media * 100 / 1000, 1)} Mbps entre bajada y subida. En los escalones saturados la cifra por estudiante baja, "
+        "pero no porque necesiten menos: la API responde más lento y cada estudiante alcanza a hacer menos peticiones en el mismo tiempo.",
         0,
     )
 

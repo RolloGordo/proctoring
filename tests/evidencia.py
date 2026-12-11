@@ -138,9 +138,17 @@ def _leer_junit(ruta: Path) -> dict[str, object]:
             "omitidas": omitidas, "segundos": round(tiempo, 2), "fallas": lista_fallas}
 
 
+def _estado(run: dict[str, object]) -> str:
+    """Las baterías de medición (estrés, disponibilidad) no tienen casos que pasen o fallen:
+    que terminen bien no significa que se cumplan las metas, eso lo dice su report.md."""
+    if run.get("totales"):
+        return "pasa" if run["codigo_salida"] == 0 else "falla"
+    return "medición completa (metas en report.md)" if run["codigo_salida"] == 0 else "medición interrumpida"
+
+
 def _resumen(b: Bateria, run: dict[str, object], junit: dict[str, object], casos: list[dict[str, object]], carpeta: Path) -> str:
     rel = carpeta.relative_to(RAIZ).as_posix()
-    estado = "PASA" if run["codigo_salida"] == 0 else "FALLA"
+    estado = _estado(run).upper() if run.get("totales") else _estado(run)
     lineas = [
         f"# {b.ident} · {b.titulo}",
         "",
@@ -265,8 +273,8 @@ def indice() -> None:
             continue
         run = json.loads(run_json.read_text(encoding="utf-8"))
         t = run.get("totales") or {}
-        cifras = f"{t.get('pasan', '?')}/{t.get('total', '?')}" if t else "ver summary"
-        estado = "pasa" if run["codigo_salida"] == 0 else "falla"
+        cifras = f"{t.get('pasan', '?')}/{t.get('total', '?')}" if t else "—"
+        estado = _estado(run)
         filas.append(f"| [{b.ident}]({b.ident}/summary.md) | {b.tipo} | {b.titulo} | {estado} | {cifras} | {run['fecha'][:10]} · `{run['commit']}` |")
     texto = "\n".join([
         "# Evidencias de las pruebas",
