@@ -1,0 +1,86 @@
+<section class="portada">
+<h1>Informe de carga: batería completa tras la migración a proctoring-upao.app</h1>
+<p class="meta">Sistema Proctoring · Taller Integrador 1 (UPAO) · 18/11/2026 · Código de <code>main</code> tras el PR #118
+(dominio propio, modo claro y endurecimiento) · Servidor: Contabo Cloud VPS 6 (6 vCPU compartidos, 12 GB)</p>
+</section>
+
+<p>Se probó todo lo que se mueve en un examen, con seis herramientas distintas: el examen completo de 60 a 540
+estudiantes, todos los módulos de supervisión a la vez, las reglas de cada preset, el pico de ingreso, el punto de
+quiebre, las alertas en vivo por WebSocket, la cola de IA con audio y worker reales, 20 minutos seguidos, navegadores
+reales con la supervisión encendida, la web vista por un usuario y el borde de producción con sus defensas.</p>
+
+<div class="veredicto">
+  <div><b>100 %</b><span>de las señales aceptadas o rechazadas según el preset, y con la severidad exacta del dominio
+  (4.547 comprobadas bajo carga)</span></div>
+  <div><b>3,1 s</b><span>p95 de la alerta en la pantalla del docente por Realtime, con 300 estudiantes haciendo trampa
+  a la vez (meta: 5 s). 1 perdida de 3.506</span></div>
+  <div><b>0 errores</b><span>en el examen de 60, de 300 y en 20 minutos seguidos con 120. Con 540, 1 de 12.200</span></div>
+  <div><b>100 %</b><span>de las defensas del 18/11 se cumplieron bajo carga en producción: 413, 404, 401, CORS,
+  HSTS</span></div>
+  <div><b style="color:var(--rojo)">19–36 s</b><span>tarda el análisis de un audio de 8 s. La meta de la alerta de IA
+  por voz es 10 s: <strong>no se cumple</strong>, tampoco en producción</span></div>
+  <div><b style="color:var(--rojo)">~200</b><span>conexiones en vivo como máximo (Supabase gratis). Por encima, los
+  siguientes estudiantes no reciben avisos en vivo</span></div>
+</div>
+
+<h2>Veredicto por meta</h2>
+<table><thead><tr><th>Meta</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>
+<tr><td>Alerta de navegador o cámara al docente en &lt; 5 s</td><td>p95 3,1 s con 300 estudiantes por Realtime; 1,5 s con
+la carga de 227 conexiones</td><td><b>Cumple</b>, salvo rostro y mirada (ver defecto)</td></tr>
+<tr><td>Alerta de IA por voz en &lt; 10 s</td><td>19–36 s con un solo estudiante hablando; 6,8 min el último si hablan 30 a
+la vez. En producción, p50 de 17 a 52 s según el día</td><td><b style="color:var(--rojo)">No cumple</b></td></tr>
+<tr><td>Rostro ausente y mirada fuera generan alerta</td><td>Con el rostro ausente 3 min, una señal de 3 s, baja, sin
+alerta</td><td><b style="color:var(--rojo)">Defecto</b> (sección 7)</td></tr>
+<tr><td>Reglas de módulos por preset</td><td>2.701 señales: 100 % aceptadas o rechazadas como corresponde; 1.846
+severidades, 100 % exactas</td><td><b>Cumple</b></td></tr>
+<tr><td>Examen de 60: sin errores, p95 &lt; 500 ms al guardar y entregar</td><td>0 errores; guardar 720 ms, entregar 2,1 s
+(con producción encendida en la misma máquina)</td><td>Sin errores; <b>por encima del presupuesto</b></td></tr>
+<tr><td>300 a la vez, &lt; 0,1 % de errores (criterio del 13/11)</td><td>0 % de errores; p95 entre 1,6 y 8,7 s</td><td><b>Cumple</b> en
+errores; lento</td></tr>
+<tr><td>Sin fugas en un examen largo</td><td>20 min con 120: 0 errores; la memoria de la API baja de 337 a 256 MiB</td><td><b>Cumple</b></td></tr>
+<tr><td>Defensas del endurecimiento bajo carga</td><td>276 de 276 comprobaciones</td><td><b>Cumple</b></td></tr>
+</tbody></table>
+
+<h2>Cómo se montó</h2>
+<p>Todo lo que escribe en la base corrió en un <b>entorno aislado</b> dentro del mismo VPS: Supabase local (Postgres,
+PostgREST, Auth, Storage y Realtime), 3 réplicas de la API con 1 CPU y 512 MB cada una, como producción, Redis y dos
+copias del worker de IA de producción. Sus puertos están cerrados a internet (<code>DOCKER-USER</code>). Ni una cuenta
+ni un dato de prueba tocó la base real. La producción siguió encendida y compitió por la CPU, como en un examen de
+verdad. Lo único que se probó contra producción fue de solo lectura: la web, <code>/health</code>, CORS y las defensas.</p>
+<table><thead><tr><th>Herramienta</th><th>Qué se probó con ella</th></tr></thead><tbody>
+<tr><td><b>Locust</b></td><td>El examen completo (60, 300 y 540) y todos los módulos a la vez (60 y 300), y 20 minutos con 120</td></tr>
+<tr><td><b>k6</b> (Grafana)</td><td>Pico de 600 ingresos en el mismo segundo, reglas de los 5 presets, rampa de 100 a 900 señales/s, y
+el borde de producción</td></tr>
+<tr><td><b>WebSocket a Realtime</b> (Python)</td><td>Alertas, señales y admisiones en vivo, de punta a punta, con 300 y 600 conexiones</td></tr>
+<tr><td><b>Worker de IA real</b></td><td>Audio en español a Storage, cola en Redis, faster-whisper y similitud, en ráfagas de 1 a 30</td></tr>
+<tr><td><b>Playwright + Chrome</b></td><td>8 navegadores reales con MediaPipe y VAD, y un docente mirando la cámara en vivo</td></tr>
+<tr><td><b>Lighthouse</b></td><td>Rendimiento, accesibilidad, buenas prácticas y SEO de la web real, en teléfono y escritorio</td></tr>
+<tr><td><b>SQL de solo lectura</b></td><td>Tiempos reales de los análisis de audio en producción (solo agregados)</td></tr>
+</tbody></table>
+
+<h2>Qué hacer, por prioridad</h2>
+<table><thead><tr><th>#</th><th>Hallazgo</th><th>Propuesta</th><th>Área</th></tr></thead><tbody>
+<tr><td>1</td><td>Rostro ausente y mirada fuera nunca llegan a alerta</td><td>Informar la duración real al cerrar el episodio
+(y periódicamente si sigue abierto). Con prueba unitaria y la prueba de navegadores, que ya lo reproduce</td><td>Visión / web (Jesús, Rider)</td></tr>
+<tr><td>2</td><td>El análisis de voz tarda 2–4 veces lo que dura el audio</td><td>Medir un modelo más chico (<code>base</code>) o cuantizado
+(<code>int8</code>), recortar el silencio antes de transcribir y escalar los workers con la cola. Sin esto, la meta de 10 s es inalcanzable</td><td>IA (Pierreluiggi)</td></tr>
+<tr><td>3</td><td>Tope de ~200 conexiones de Realtime en el plan gratuito</td><td>Declararlo como capacidad del sistema (unos 190 estudiantes en vivo
+a la vez), y que el cliente vuelva al sondeo si no conecta. Subir de plan cuesta dinero, y el proyecto no usa planes de pago</td><td>Arquitectura (Héctor)</td></tr>
+<tr><td>4</td><td>Un <code>POST</code> cortado con Supabase sale como 500</td><td>Responder 503 con <code>Retry-After</code> para que el cliente reintente,
+con una clave de idempotencia para que el reintento no duplique la señal</td><td>API (Héctor)</td></tr>
+<tr><td>5</td><td>La web comprime cada asset en cada petición</td><td>Precomprimir al construir y <code>gzip_static on</code>, o 1 CPU por réplica</td><td>Infraestructura (Héctor)</td></tr>
+<tr><td>6</td><td>Las 3 réplicas de la API llegan a su techo hacia los 300 estudiantes</td><td>Activar el autoescalador de 2 a 5 réplicas (probado el 13/11).
+Pasado eso, la máquina entera se llena: hace falta un segundo nodo</td><td>Infraestructura (Héctor)</td></tr>
+<tr><td>7</td><td>Portada en teléfono: rendimiento 57 (bloqueo de 1,1 s)</td><td>Cargar la burbuja WebGL después de pintar el contenido</td><td>Frontend (Rider)</td></tr>
+</tbody></table>
+
+<h2>Límites de esta prueba</h2>
+<ul>
+<li>En producción, la base es Supabase Cloud, no la local. Aquí Postgres, PostgREST y Kong compitieron por la CPU
+con la API (≈ 1,5 núcleos con 540 estudiantes): para el VPS, esta prueba es el caso pesimista.</li>
+<li>La carga se generó desde el propio VPS, fijada a un núcleo. Mide la capacidad del servidor, sin la latencia de
+internet de cada estudiante. Esa la da Lighthouse, desde Perú.</li>
+<li>La voz es sintética (espeak-ng). La cámara de prueba de Chromium no tiene rostro, así que solo se pudo provocar
+«rostro ausente». Faltan la grabación con anomalías y la segunda voz sintética, que siguen pendientes del equipo.</li>
+<li>El pico del borde se midió desde el VPS hacia su propio dominio (TLS y Traefik reales, sin internet de por medio).</li>
+</ul>

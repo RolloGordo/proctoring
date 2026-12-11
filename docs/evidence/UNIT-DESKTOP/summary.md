@@ -2,6 +2,11 @@
 
 **Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T04:08:42Z · **Commit:** `58e0379` (`feat/EN-038-hallazgos-agentes`)
 
+**Qué cubre:** Proceso principal de la app de escritorio aislado (vitest); sin Electron ni API.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

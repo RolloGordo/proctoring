@@ -1,0 +1,11 @@
+{
+  "id": "REALTIME",
+  "tipo": "Concurrencia (tiempo real)",
+  "titulo": "Alertas en vivo por Supabase Realtime con 300 y 600 estudiantes haciendo trampa a la vez",
+  "fecha": "2026-11-18T00:00:00",
+  "commit": "c5861ba",
+  "comando": "uv run python completa/tiempo_real.py (paso realtime-N)",
+  "estado": "medición completa (meta: alerta al docente < 5 s)",
+  "cobertura": "WebSocket de Supabase Realtime y la API: los estudiantes mandan señales por HTTP y el docente las recibe en vivo. Sin cámara ni audio: las señales son las que mandaría el cliente.",
+  "codigo": "tests/carga/completa/tiempo_real.py"
+}

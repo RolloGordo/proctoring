@@ -2,6 +2,7 @@
 
 - **Tipo:** Exploratorias con agentes de IA
 - **Fecha de la corrida:** 02/12/2026 · commit `2d424f5`
+- **Qué cubre:** La web, la API y PostgREST del entorno aislado, usados por tres agentes como los usaría una persona (Chrome real y peticiones directas); sin la app de escritorio.
 - **Entorno:** Entorno aislado en el VPS (web, 2 réplicas de la API, Redis, workers de IA, Supabase local) por túnel SSH. Agentes: 3 instancias de Claude trabajando en paralelo en Windows 11, cada una con sus propios scripts (Playwright con Google Chrome para la web; httpx para la API), sus cuentas de prueba y su carpeta de trabajo, con la consigna de no tocar producción ni el repositorio.
 - **Código:** carpetas de trabajo de los tres agentes, fuera del repositorio (sus capturas y escenarios.json están en esta carpeta); tests/evidencias/ev_agentes_repro.py (reproducción); tests/informes/agentes.py.
 

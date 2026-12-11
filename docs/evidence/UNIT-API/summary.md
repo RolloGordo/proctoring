@@ -2,6 +2,11 @@
 
 **Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T04:08:28Z · **Commit:** `58e0379` (`feat/EN-038-hallazgos-agentes`)
 
+**Qué cubre:** Código de la API aislado, con adaptadores en memoria; sin red ni servicios externos.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

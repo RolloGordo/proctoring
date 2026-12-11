@@ -101,6 +101,42 @@ BATERIAS: list[Bateria] = [
 ]
 POR_ID = {b.ident: b for b in BATERIAS}
 
+#: Qué parte del sistema ejercita cada batería: si usa todos los servicios como un examen real o solo una
+#: parte (lo pidió el docente el 05/12). Va en cada `summary.md` y en el índice.
+COBERTURA: dict[str, str] = {
+    "UNIT-API": "Código de la API aislado, con adaptadores en memoria; sin red ni servicios externos.",
+    "UNIT-AI": "Código del servicio de IA aislado, con dobles de los modelos; sin red ni servicios externos.",
+    "UNIT-WEB": "Lógica y componentes de la web aislados (vitest); sin navegador real ni API.",
+    "UNIT-DESKTOP": "Proceso principal de la app de escritorio aislado (vitest); sin Electron ni API.",
+    "UNIT-AUTOSCALER": "El autoescalador aislado, con Docker simulado.",
+    "WHITE-BOX": "Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas.",
+    "BLACK-BOX": "Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio.",
+    "FUNCTIONAL": "La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales.",
+    "INTEGRATION": ("Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de "
+                    "IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez."),
+    "SECURITY": "La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web.",
+    "E2E-WEB": ("La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio "
+                "ni cámara física."),
+    "SMOKE-PROD": "Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS.",
+    "STRESS-STEPS": ("Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, "
+                     "capturas a Storage y voz con transcripción y similitud en el worker de IA."),
+    "AVAILABILITY": "Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción.",
+}
+
+
+def anotar_cobertura() -> None:
+    """Pone «Qué cubre» en el `summary.md` de cada batería ya corrida, sin volver a correrla."""
+    for ident, texto in COBERTURA.items():
+        resumen = DESTINO / ident / "summary.md"
+        if not resumen.exists():
+            continue
+        lineas = [x for x in resumen.read_text(encoding="utf-8").splitlines() if not x.startswith("**Qué cubre:**")]
+        # Después del título y la línea de tipo/resultado (las dos primeras líneas con contenido).
+        con_contenido = [i for i, x in enumerate(lineas) if x.strip()]
+        pos = con_contenido[1] + 1 if len(con_contenido) > 1 else len(lineas)
+        lineas[pos:pos] = ["", f"**Qué cubre:** {texto}"]
+        resumen.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
 
 def _git(*args: str) -> str:
     try:
@@ -265,24 +301,25 @@ def correr(b: Bateria) -> int:
 
 def indice() -> None:
     """`docs/evidence/README.md`: una fila por evidencia que existe, con su resultado."""
+    anotar_cobertura()
     filas = []
     for b in BATERIAS:
         run_json = DESTINO / b.ident / "run.json"
         if not run_json.exists():
-            filas.append(f"| {b.ident} | {b.tipo} | {b.titulo} | sin correr | | |")
+            filas.append(f"| {b.ident} | {b.tipo} | {b.titulo} | {COBERTURA.get(b.ident, '')} | sin correr | | |")
             continue
         run = json.loads(run_json.read_text(encoding="utf-8"))
         t = run.get("totales") or {}
         cifras = f"{t.get('pasan', '?')}/{t.get('total', '?')}" if t else "—"
         estado = _estado(run)
-        filas.append(f"| [{b.ident}]({b.ident}/summary.md) | {b.tipo} | {b.titulo} | {estado} | {cifras} | {run['fecha'][:10]} · `{run['commit']}` |")
+        filas.append(f"| [{b.ident}]({b.ident}/summary.md) | {b.tipo} | {b.titulo} | {COBERTURA.get(b.ident, '')} | {estado} | {cifras} | {run['fecha'][:10]} · `{run['commit']}` |")
     # Corridas que este script no rehace (tests/evidencias/importar_previas.py): traen su propio estado.
     for run_json in sorted(DESTINO.glob("*/run.json")):
         if run_json.parent.name in POR_ID:
             continue
         run = json.loads(run_json.read_text(encoding="utf-8"))
         ident = run_json.parent.name
-        filas.append(f"| [{ident}]({ident}/summary.md) | {run['tipo']} | {run['titulo']} | {run['estado']} | — | {run['fecha'][:10]} · `{run['commit']}` |")
+        filas.append(f"| [{ident}]({ident}/summary.md) | {run['tipo']} | {run['titulo']} | {run.get('cobertura', '')} | {run['estado']} | — | {run['fecha'][:10]} · `{run['commit']}` |")
     texto = "\n".join([
         "# Evidencias de las pruebas",
         "",
@@ -290,8 +327,8 @@ def indice() -> None:
         "escribe a mano. El código de cada prueba está en `tests/` (o en la suite del servicio, para las",
         "unitarias) y cada `summary.md` dice qué comando la produjo, en qué commit y con qué resultado.",
         "",
-        "| ID | Tipo | Qué prueba | Resultado | Casos que pasan | Corrida |",
-        "|---|---|---|---|---:|---|",
+        "| ID | Tipo | Qué prueba | Qué cubre | Resultado | Casos que pasan | Corrida |",
+        "|---|---|---|---|---|---:|---|",
         *filas,
         "",
     ])

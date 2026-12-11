@@ -1,0 +1,257 @@
+{
+  "estudiantes": 600,
+  "examenes": 10,
+  "minutos": 4.0,
+  "canales": {
+    "pedidos": 610,
+    "unidos": 227,
+    "suscritos": 227,
+    "caidos": 383
+  },
+  "suscripcion_s": 120.1,
+  "senales_enviadas": 1233,
+  "senales_vistas_por_docente": 1233,
+  "alertas_enviadas": 1048,
+  "alertas_perdidas": 0,
+  "senal_a_docente_ms": {
+    "copy_attempt": {
+      "n": 115,
+      "p50": 546,
+      "p95": 2357,
+      "p99": 3003,
+      "max": 3178,
+      "media": 653
+    },
+    "extra_display": {
+      "n": 114,
+      "p50": 462,
+      "p95": 955,
+      "p99": 1356,
+      "max": 2852,
+      "media": 481
+    },
+    "extra_person": {
+      "n": 128,
+      "p50": 480,
+      "p95": 1052,
+      "p99": 2958,
+      "max": 3425,
+      "media": 552
+    },
+    "face_absent": {
+      "n": 118,
+      "p50": 473,
+      "p95": 1590,
+      "p99": 3123,
+      "max": 4099,
+      "media": 625
+    },
+    "focus_lost": {
+      "n": 102,
+      "p50": 465,
+      "p95": 863,
+      "p99": 1150,
+      "max": 2288,
+      "media": 501
+    },
+    "framing_lost": {
+      "n": 142,
+      "p50": 491,
+      "p95": 1614,
+      "p99": 3190,
+      "max": 4681,
+      "media": 615
+    },
+    "gaze_away": {
+      "n": 132,
+      "p50": 485,
+      "p95": 1211,
+      "p99": 2349,
+      "max": 2395,
+      "media": 564
+    },
+    "prohibited_object": {
+      "n": 135,
+      "p50": 437,
+      "p95": 2350,
+      "p99": 3624,
+      "max": 4180,
+      "media": 607
+    },
+    "speech_detected": {
+      "n": 110,
+      "p50": 444,
+      "p95": 1541,
+      "p99": 2987,
+      "max": 5968,
+      "media": 626
+    },
+    "suspicious_process": {
+      "n": 137,
+      "p50": 510,
+      "p95": 2093,
+      "p99": 4122,
+      "max": 4134,
+      "media": 648
+    }
+  },
+  "alerta_a_docente_ms": {
+    "todas": {
+      "n": 1048,
+      "p50": 488,
+      "p95": 1513,
+      "p99": 3623,
+      "max": 6736,
+      "media": 619
+    },
+    "copy_attempt": {
+      "n": 115,
+      "p50": 558,
+      "p95": 2357,
+      "p99": 3003,
+      "max": 3178,
+      "media": 665
+    },
+    "extra_display": {
+      "n": 114,
+      "p50": 475,
+      "p95": 955,
+      "p99": 1982,
+      "max": 2852,
+      "media": 514
+    },
+    "extra_person": {
+      "n": 128,
+      "p50": 480,
+      "p95": 1180,
+      "p99": 3426,
+      "max": 4181,
+      "media": 580
+    },
+    "face_absent": {
+      "n": 101,
+      "p50": 493,
+      "p95": 1590,
+      "p99": 2741,
+      "max": 4099,
+      "media": 659
+    },
+    "focus_lost": {
+      "n": 94,
+      "p50": 462,
+      "p95": 959,
+      "p99": 2288,
+      "max": 2288,
+      "media": 518
+    },
+    "framing_lost": {
+      "n": 31,
+      "p50": 548,
+      "p95": 1037,
+      "p99": 3914,
+      "max": 3914,
+      "media": 663
+    },
+    "gaze_away": {
+      "n": 83,
+      "p50": 511,
+      "p95": 1597,
+      "p99": 2625,
+      "max": 2625,
+      "media": 603
+    },
+    "prohibited_object": {
+      "n": 135,
+      "p50": 458,
+      "p95": 2350,
+      "p99": 3624,
+      "max": 4181,
+      "media": 630
+    },
+    "speech_detected": {
+      "n": 110,
+      "p50": 446,
+      "p95": 2351,
+      "p99": 3981,
+      "max": 6736,
+      "media": 691
+    },
+    "suspicious_process": {
+      "n": 137,
+      "p50": 535,
+      "p95": 2093,
+      "p99": 4134,
+      "max": 4352,
+      "media": 671
+    }
+  },
+  "alerta_a_estudiante_ms": {
+    "n": 0
+  },
+  "admision_a_estudiante_ms": {
+    "n": 42,
+    "p50": 621,
+    "p95": 2691,
+    "p99": 10593,
+    "max": 10593,
+    "media": 1153
+  },
+  "admisiones": {
+    "pedidas": 425,
+    "vistas": 42
+  },
+  "api_ms": {
+    "docente: sala": {
+      "n": 1545,
+      "p50": 89,
+      "p95": 701,
+      "p99": 11930,
+      "max": 36442,
+      "media": 414
+    },
+    "ingreso: código": {
+      "n": 600,
+      "p50": 25592,
+      "p95": 43885,
+      "p99": 48716,
+      "max": 52130,
+      "media": 25574
+    },
+    "ingreso: matrícula": {
+      "n": 553,
+      "p50": 9693,
+      "p95": 29458,
+      "p99": 38717,
+      "max": 40366,
+      "media": 11314
+    },
+    "docente: admitir": {
+      "n": 425,
+      "p50": 29,
+      "p95": 1414,
+      "p99": 9178,
+      "max": 17938,
+      "media": 409
+    },
+    "señal": {
+      "n": 1253,
+      "p50": 91,
+      "p95": 1016,
+      "p99": 2975,
+      "max": 6874,
+      "media": 236
+    }
+  },
+  "errores": {
+    "ws: InvalidMessage": 383,
+    "canales de estudiante sin suscribir a los 120 s": 383,
+    "ingreso: código: HTTP 500": 42,
+    "ingreso: código: HTTP 502": 5,
+    "ingreso: matrícula: HTTP 500": 122,
+    "ingreso: matrícula: HTTP 502": 6,
+    "docente: sala: HTTP 500": 4,
+    "docente: admitir: HTTP 500": 4,
+    "docente: admitir: HTTP 429": 305,
+    "señal: HTTP 500": 20
+  }
+}

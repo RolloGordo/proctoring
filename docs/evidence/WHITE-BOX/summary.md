@@ -2,6 +2,11 @@
 
 **Tipo:** Caja blanca · **Resultado:** PASA · **Fecha:** 2026-12-10T23:48:00Z · **Commit:** `bd1aedb` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

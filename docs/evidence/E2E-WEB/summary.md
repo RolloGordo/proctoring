@@ -2,6 +2,11 @@
 
 **Tipo:** Extremo a extremo · **Resultado:** PASA · **Fecha:** 2026-12-10T18:18:23Z · **Commit:** `5147e95` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

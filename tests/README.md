@@ -21,6 +21,18 @@ recursos, `metrics.json` y `report.md`. `docs/evidence/README.md` es el índice.
 | `seguridad/` | Seguridad | Grants y RLS vistos desde PostgREST, tokens falsos, límites, registro, inyección |
 | `carga/escalones.py` | Estrés escalonado | 1→300 estudiantes con todo encendido (HTTP, rostro, capturas, voz): capacidad del VPS y umbral para escalar |
 | `carga/disponibilidad.py` | Disponibilidad | MTTR con caídas provocadas y MTBF de producción (cota inferior) |
+| `web/lighthouse.sh` | Rendimiento de la web | Lighthouse 12.6.1 sobre las páginas públicas de producción, escritorio y móvil |
+| `calidad/metricas_codigo.py` | Calidad del código | Cobertura del dominio, complejidad ciclomática (radon) y mutación (mutmut) |
+
+Las corridas que no rehace `evidencia.py` se llevan a `docs/evidence/` con su propio script, que copia los
+archivos originales y arma el `summary.md` solo con ellos:
+
+- `evidencias/importar_bateria_completa.py`: la batería del 18/11 (Locust, k6, Realtime, cola de IA,
+  navegadores), Lighthouse y k6 del borde del 11/12, y las mediciones de los modelos de IA (06/11).
+- `evidencias/importar_previas.py`: la carga del 02/12 y las pruebas exploratorias con agentes.
+
+Cada carpeta dice **qué cubre** (todos los servicios como un examen real, o solo una parte); el índice
+`docs/evidence/README.md` lo repite en una columna.
 
 ## Baterías del 27/11/2026
 

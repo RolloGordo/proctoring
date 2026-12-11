@@ -1,0 +1,11 @@
+{
+  "id": "LIGHTHOUSE",
+  "tipo": "Rendimiento y accesibilidad de la web",
+  "titulo": "Lighthouse sobre las páginas públicas de producción, en escritorio y móvil",
+  "fecha": "2026-12-11T00:00:00",
+  "commit": "f1e45a3",
+  "comando": "bash tests/web/lighthouse.sh <salida>",
+  "estado": "medición completa",
+  "cobertura": "La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen ni a las pantallas con sesión.",
+  "codigo": "tests/web/lighthouse.sh"
+}

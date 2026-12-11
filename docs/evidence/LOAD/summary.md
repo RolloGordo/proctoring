@@ -2,6 +2,7 @@
 
 - **Tipo:** Carga
 - **Fecha de la corrida:** 02/12/2026 · commit `2d424f5`
+- **Qué cubre:** Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz).
 - **Entorno:** Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.
 - **Código:** tests/carga/locustfile.py, tests/carga/preparar.py, tests/carga/recursos.py, tests/carga/docker-compose.carga.yml, tests/carga/nginx.conf, tests/evidencias/ev_carga.py.
 

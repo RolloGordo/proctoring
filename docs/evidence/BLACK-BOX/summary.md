@@ -2,6 +2,11 @@
 
 **Tipo:** Caja negra · **Resultado:** PASA · **Fecha:** 2026-12-10T18:14:27Z · **Commit:** `5147e95` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

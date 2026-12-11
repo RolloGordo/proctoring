@@ -5,5 +5,6 @@
   "fecha": "2026-12-02T00:00:00",
   "commit": "2d424f5",
   "comando": "python tests/evidencias/importar_previas.py pruebas-out/ev  (corrida original: carpetas de trabajo de los tres agentes, fuera del repositorio (sus capturas y escenarios.json están en esta carpeta); tests/evidencias/ev_agentes_repro.py (reproducción); tests/informes/agentes.py.)",
-  "estado": "22 corregidos, 2 mitigados, 0 sin corregir (de 24)"
+  "estado": "22 corregidos, 2 mitigados, 0 sin corregir (de 24)",
+  "cobertura": "La web, la API y PostgREST del entorno aislado, usados por tres agentes como los usaría una persona (Chrome real y peticiones directas); sin la app de escritorio."
 }

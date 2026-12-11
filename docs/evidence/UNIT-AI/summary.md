@@ -2,6 +2,11 @@
 
 **Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T01:09:26Z · **Commit:** `b5bf2db` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Código del servicio de IA aislado, con dobles de los modelos; sin red ni servicios externos.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash
