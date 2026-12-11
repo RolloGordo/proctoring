@@ -1,6 +1,6 @@
 # UNIT-WEB · Web (docente y examen): lógica y componentes
 
-**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-10T23:47:49Z · **Commit:** `bd1aedb` (`feat/EN-037-registro-y-validaciones`)
+**Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T04:08:38Z · **Commit:** `58e0379` (`feat/EN-038-hallazgos-agentes`)
 
 ## Cómo se reproduce
 
@@ -24,7 +24,7 @@ Requiere: ninguno.
 
 | Casos | Pasan | Fallan | Errores | Omitidas | Duración de los casos |
 |---:|---:|---:|---:|---:|---:|
-| 386 | 386 | 0 | 0 | 0 | 7.1 s |
+| 390 | 390 | 0 | 0 | 0 | 7.22 s |
 
 ## Archivos de esta evidencia
 
@@ -32,4 +32,4 @@ Requiere: ninguno.
 - [`output.txt`](output.txt)
 - [`run.json`](run.json)
 
-_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-WEB/`. Duración total de la corrida: 13.1 s; código de salida 0._
+_Generado por `tests/evidencia.py` en `docs/evidence/UNIT-WEB/`. Duración total de la corrida: 10.0 s; código de salida 0._

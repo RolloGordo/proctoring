@@ -4,19 +4,19 @@
   "comando": "npx vitest run --reporter=default --reporter=junit --outputFile.junit=../../docs/evidence/UNIT-WEB/junit.xml",
   "cwd": "apps/web",
   "requiere": "ninguno",
-  "commit": "bd1aedb",
-  "rama": "feat/EN-037-registro-y-validaciones",
-  "fecha": "2026-12-10T23:47:49Z",
-  "duracion_s": 13.1,
+  "commit": "58e0379",
+  "rama": "feat/EN-038-hallazgos-agentes",
+  "fecha": "2026-12-11T04:08:38Z",
+  "duracion_s": 10.0,
   "codigo_salida": 0,
   "python": "3.11.9",
   "sistema": "Windows-10-10.0.26300-SP0",
   "totales": {
-    "total": 386,
-    "pasan": 386,
+    "total": 390,
+    "pasan": 390,
     "fallan": 0,
     "errores": 0,
     "omitidas": 0,
-    "segundos": 7.1
+    "segundos": 7.22
   }
 }

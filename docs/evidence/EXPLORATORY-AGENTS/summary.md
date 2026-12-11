@@ -24,32 +24,32 @@ Tres agentes de IA autónomos, cada uno con un perfil y sin guion fijo, usaron e
 
 | Hallazgo | Reproducción independiente (02/12) | Estado hoy |
 |---|---|---|
-| AD-01 (alta): No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo | — | Sin corregir |
+| AD-01 (alta): No hay forma de ver las respuestas del estudiante ni de calificar las preguntas de desarrollo | — | Corregido; lo comprueba UNIT-API (tests/integration/http/test_grading_flow.py::TestElDocenteCalificaElDesarrollo) |
 | AD-02 (media): Se puede crear un examen con fecha de inicio pasada y nace «terminado» sin aviso | — | Corregido; lo comprueba SEC-15 |
 | AD-03 (media): Una respuesta numérica con coma decimal se guarda sin la coma (3,14 pasa a 314) | escrito 3,14 → campo '314' → guardado ['314'] | Corregido; lo comprueba UNIT-WEB (apps/web/src/lib/numero.test.ts) |
-| AD-04 (media): No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar | — | Sin corregir |
-| AD-05 (media): «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles | — | Sin corregir |
-| AD-08 (baja): Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco») | — | Sin corregir |
-| AD-09 (baja): La columna «Revisión» de Entregas muestra el verbo «Descartar» en vez del estado | — | Sin corregir |
-| AD-10 (baja): Los botones «Admitir» y «Rechazar» no tienen un nombre accesible distinto por estudiante | — | Sin corregir |
+| AD-04 (media): No se puede quitar del curso a un estudiante matriculado, y el curso ya no se puede eliminar | — | Corregido; lo comprueba UNIT-API (tests/integration/http/test_courses.py::TestQuitarDelCurso) |
+| AD-05 (media): «Cantidad de preguntas para cada estudiante» acepta más preguntas de las disponibles | — | Corregido; lo comprueba UNIT-API (tests/unit/application/test_edit_exam_session.py::TestCuantasPreguntasRecibe) |
+| AD-08 (baja): Formato inconsistente de puntos y plurales («0.0 pts», «1 pts», «1 preguntas», «los 1 banco») | — | Corregido; lo comprueba UNIT-WEB (apps/web/src/lib/formato.test.ts, cantidad y puntos) |
+| AD-09 (baja): La columna «Revisión» de Entregas muestra el verbo «Descartar» en vez del estado | — | Corregido; lo comprueba UNIT-WEB (apps/web/src/lib/formato.test.ts, nombreDecision) |
+| AD-10 (baja): Los botones «Admitir» y «Rechazar» no tienen un nombre accesible distinto por estudiante | — | Corregido; aria-label por estudiante en apps/web/src/pages/Participantes.tsx (sin prueba automática) |
 | AT-09 (alta): La API matricula sin código de acceso en cualquier examen, incluso de otro docente | HTTP 201 | Corregido; lo comprueba SEC-06 |
 | AT-11 (alta): Un estudiante no admitido ni verificado puede responder por PostgREST y entregar con nota | insert 201, submit 200, nota 20.0 | Corregido; lo comprueba SEC-01 |
 | AT-13 (alta): En un examen sin navegación hacia atrás se puede cambiar por PostgREST una respuesta ya enviada | API 400, base 200 | Corregido; lo comprueba SEC-01 |
-| AT-19 (alta): Si el cliente bloquea los envíos de supervisión, el docente se queda sin señales y sin aviso | — | Sin corregir |
+| AT-19 (alta): Si el cliente bloquea los envíos de supervisión, el docente se queda sin señales y sin aviso | — | Corregido; lo comprueba UNIT-API (tests/integration/http/test_supervision_heartbeat.py) y UNIT-DESKTOP (latido.test.ts) |
 | AT-05 (media): Tras entregar, el estudiante ve qué respuestas acertó aunque el docente desactivó el repaso | API 403, base 200 | Corregido; lo comprueba SEC-03 |
-| AT-20 (media): Que se use la app de escritorio solo lo comprueba el cliente (window.api) | — | Sin corregir |
+| AT-20 (media): Que se use la app de escritorio solo lo comprueba el cliente (window.api) | — | Mitigado; UNIT-API (tests/integration/http/test_supervision_heartbeat.py::TestFirmaDeLaApp); límites en ADR-0012 |
 | AT-14 (media): El estudiante puede falsear el answered_at de sus respuestas | base 200 | Corregido; lo comprueba SEC-01 |
-| AT-32 (baja): El estudiante ve los umbrales exactos de cada detector | — | Sin corregir |
+| AT-32 (baja): El estudiante ve los umbrales exactos de cada detector | — | Mitigado; UNIT-API (test_grading_flow.py::TestUmbralesQueVeElEstudiante); umbrales de cámara aceptados en ADR-0012 |
 | AT-34 (baja): courses y course_enrollments responden 500 por recursión infinita en RLS | 500, 500 | Corregido; lo comprueba SEC-03 |
 | AS-H01 (crítica): Un estudiante crea exámenes por PostgREST, se vuelve "docente" de ellos y con eso lee perfiles ajenos, matricula a otros, les aprueba la identidad y les emite decisiones de "falta confirmada" | crear examen como estudiante: HTTP 201 | Corregido; lo comprueba SEC-01, SEC-10 |
 | AS-H02 (alta): Matrícula en cualquier examen sin código de acceso: POST /api/v1/exam/{session_id}/enroll no valida el código ni el curso | — | Corregido; lo comprueba SEC-06 |
 | AS-H03 (media): POST /api/v1/evidence/upload-url firma subidas para exámenes en los que el estudiante no está matriculado, o que no existen | HTTP 201 | Corregido; lo comprueba SEC-07 |
 | AS-H04 (media): Respuestas escritas directo en la tabla answers por PostgREST, saltándose las validaciones de la API (otra pregunta, otro examen, answered_at falso) | — | Corregido; lo comprueba SEC-01 |
-| AS-H05 (baja): POST /api/v1/events acepta un evidence_path de otro examen u otro estudiante | — | Sin corregir |
+| AS-H05 (baja): POST /api/v1/events acepta un evidence_path de otro examen u otro estudiante | — | Corregido; lo comprueba UNIT-API (tests/unit/domain/test_event.py::TestEvidencePath) |
 | AS-H06 (baja): Recursión infinita en las políticas RLS de courses y course_enrollments | — | Corregido; lo comprueba SEC-03 |
 | AS-H07 (media): El limitador de peticiones toma el sub de un JWT sin verificar: cualquiera puede bloquear a un estudiante concreto con tokens falsos | falsos [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; víctima 429 | Corregido; lo comprueba SEC-09 |
 
-**14 de 24 corregidos, 10 sin corregir.** Cada corregido tiene un caso automático que falla si el hallazgo vuelve (los SEC-xx están en [SECURITY](../SECURITY/summary.md)).
+**22 de 24 corregidos, 2 mitigados y 0 sin corregir.** Cada corregido, salvo el que se indica, tiene un caso automático que falla si el hallazgo vuelve (los SEC-xx están en [SECURITY](../SECURITY/summary.md)). Lo que queda abierto de los mitigados está en [ADR-0012](../../adr/0012-limites-de-confiar-en-el-cliente.md).
 
 ## Agentes
 

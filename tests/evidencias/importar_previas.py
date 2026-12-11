@@ -40,7 +40,23 @@ REPRUEBA = {
     "AT-34": "SEC-03",
     "AD-02": "SEC-15",
     "AD-03": "UNIT-WEB (apps/web/src/lib/numero.test.ts)",
+    # Corregidos en EN-038 (11/12/2026); el caso que lo comprueba va entre paréntesis.
+    "AD-01": "UNIT-API (tests/integration/http/test_grading_flow.py::TestElDocenteCalificaElDesarrollo)",
+    "AD-04": "UNIT-API (tests/integration/http/test_courses.py::TestQuitarDelCurso)",
+    "AD-05": "UNIT-API (tests/unit/application/test_edit_exam_session.py::TestCuantasPreguntasRecibe)",
+    "AD-08": "UNIT-WEB (apps/web/src/lib/formato.test.ts, cantidad y puntos)",
+    "AD-09": "UNIT-WEB (apps/web/src/lib/formato.test.ts, nombreDecision)",
+    "AD-10": "aria-label por estudiante en apps/web/src/pages/Participantes.tsx (sin prueba automática)",
+    "AT-19": "UNIT-API (tests/integration/http/test_supervision_heartbeat.py) y UNIT-DESKTOP (latido.test.ts)",
+    "AT-20": "UNIT-API (tests/integration/http/test_supervision_heartbeat.py::TestFirmaDeLaApp); límites en ADR-0012",
+    "AT-32": "UNIT-API (test_grading_flow.py::TestUmbralesQueVeElEstudiante); umbrales de cámara aceptados en ADR-0012",
+    "AS-H05": "UNIT-API (tests/unit/domain/test_event.py::TestEvidencePath)",
 }
+
+#: Atendidos solo en parte: lo que queda abierto está escrito en ADR-0012.
+MITIGADOS = frozenset({"AT-20", "AT-32"})
+#: Corregidos sin un caso automático que lo compruebe.
+SIN_PRUEBA = frozenset({"AD-10"})
 
 # La corrida original citaba las carpetas con sus nombres de entonces.
 RUTAS_ACTUALES = {
@@ -142,26 +158,34 @@ def agentes(ev: Path, commit: str) -> None:
     ]
     errores = d["listado_tecnico"]["errores"]
     total = len(errores)
-    abiertos = 0
+    abiertos = mitigados = 0
     for h in errores:
         ident = h.split(" ", 1)[0]
-        if ident in REPRUEBA:
+        if ident in MITIGADOS:
+            estado = f"Mitigado; {REPRUEBA[ident]}"
+            mitigados += 1
+        elif ident in SIN_PRUEBA:
+            estado = f"Corregido; {REPRUEBA[ident]}"
+        elif ident in REPRUEBA:
             estado = f"Corregido; lo comprueba {REPRUEBA[ident]}"
         else:
             estado = "Sin corregir"
             abiertos += 1
         cuerpo.append(f"| {h} | {repro.get(ident, '—')} | {estado} |")
+    corregidos = total - abiertos - mitigados
     cuerpo += [
         "",
-        f"**{total - abiertos} de {total} corregidos, {abiertos} sin corregir.** Cada corregido tiene un caso automático "
-        "que falla si el hallazgo vuelve (los SEC-xx están en [SECURITY](../SECURITY/summary.md)).",
+        f"**{corregidos} de {total} corregidos, {mitigados} mitigados y {abiertos} sin corregir.** "
+        "Cada corregido, salvo el que se indica, tiene un caso automático que falla si el hallazgo vuelve "
+        "(los SEC-xx están en [SECURITY](../SECURITY/summary.md)). Lo que queda abierto de los mitigados "
+        "está en [ADR-0012](../../adr/0012-limites-de-confiar-en-el-cliente.md).",
         "",
         "## Agentes",
         "",
     ]
     for e in d["escenarios"]:
         cuerpo += [f"### {e['nombre']}", "", e["entorno"], "", e["resumen_resultados"], ""]
-    escribir("EXPLORATORY-AGENTS", "Exploratorias con agentes de IA", "Tres agentes autónomos (docente, tramposo, atacante)", f"{abiertos} de {total} hallazgos sin corregir", d, cuerpo, archivos, commit)
+    escribir("EXPLORATORY-AGENTS", "Exploratorias con agentes de IA", "Tres agentes autónomos (docente, tramposo, atacante)", f"{corregidos} corregidos, {mitigados} mitigados, {abiertos} sin corregir (de {total})", d, cuerpo, archivos, commit)
 
 
 def main() -> int:

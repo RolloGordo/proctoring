@@ -369,9 +369,11 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
                     placeholder="Todas las preguntas disponibles"
                   />
                   <span className="ayuda">
-                    {cantidadBancos === 1
-                      ? 'Se sortean del banco asociado.'
-                      : `Se sortean de los ${cantidadBancos} bancos asociados en conjunto.`}{' '}
+                    {cantidadBancos === 0
+                      ? 'Se sortean de las preguntas del examen.'
+                      : cantidadBancos === 1
+                        ? 'Se sortean del banco asociado.'
+                        : `Se sortean de los ${cantidadBancos} bancos asociados en conjunto.`}{' '}
                     {disponibles ? `Hay ${cantidad(disponibles, 'pregunta disponible', 'preguntas disponibles')}. ` : ''}
                     Déjalo vacío para usar todas. Máximo 500.
                   </span>
