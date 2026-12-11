@@ -6,3 +6,5 @@ declare const __PROCTORING_WEB_URL__: string
 declare const __PROCTORING_STUDENT_ID__: string
 /** Endpoint de eventos, embebido al construir el instalador. */
 declare const __PROCTORING_API_URL__: string
+/** Clave con la que se firma el latido (AT-20). Vacía si no se definió al construir. */
+declare const __PROCTORING_DESKTOP_KEY__: string

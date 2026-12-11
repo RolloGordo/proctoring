@@ -32,12 +32,13 @@ import threading
 import time
 import uuid
 from collections import defaultdict, deque
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from fastapi import Request, status
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.types import ASGIApp
 
@@ -67,7 +68,12 @@ LIMITE_GENERAL = Limite(peticiones=120, ventana_segundos=60)
 LIMITE_CODIGO = Limite(peticiones=10, ventana_segundos=60)
 
 #: Rutas con límite propio, por prefijo.
-RUTAS_ESTRICTAS = {"/api/v1/sessions/join": LIMITE_CODIGO}
+#: Registro de cuentas: por IP (quien se registra aún no tiene token). Holgado
+#: porque en el campus una sección entera comparte la IP de salida y puede
+#: registrarse en el mismo minuto; corta a un script que crea cuentas sin parar.
+LIMITE_REGISTRO = Limite(peticiones=20, ventana_segundos=60)
+
+RUTAS_ESTRICTAS = {"/api/v1/sessions/join": LIMITE_CODIGO, "/api/v1/accounts": LIMITE_REGISTRO}
 
 #: Métodos que no cuentan para el límite general.
 #:
@@ -92,6 +98,10 @@ class VentanaDeslizante:
     def __init__(self) -> None:
         self._marcas: dict[str, deque[float]] = defaultdict(deque)
         self._lock = threading.Lock()
+        # La ventana más larga vista y el último barrido: con eso se sabe qué
+        # claves ya no pueden contar para nada y se pueden soltar.
+        self._ventana_max = 0.0
+        self._ultimo_barrido = 0.0
 
     def admite(self, clave: str, limite: Limite) -> tuple[bool, int]:
         """Registra un intento y dice si se admite y cuántos segundos esperar."""
@@ -108,13 +118,25 @@ class VentanaDeslizante:
                 return False, max(espera, 1)
 
             marcas.append(ahora)
-
-            # Las claves que se quedan vacías se eliminan: si no, el diccionario
-            # crece con cada IP que pasa por el servicio y nunca baja.
-            if not marcas:
-                del self._marcas[clave]
-
+            self._ventana_max = max(self._ventana_max, float(limite.ventana_segundos))
+            self._barrer(ahora)
             return True, 0
+
+    def _barrer(self, ahora: float) -> None:
+        """Suelta las claves de quien no volvió (hallazgo CB-33).
+
+        Antes se intentaba borrar la clave justo después de añadirle una marca,
+        así que nunca estaba vacía y el diccionario crecía con cada IP que
+        pasaba. Ahora, como mucho una vez por ventana, se borran las claves
+        cuya última marca ya salió de la ventana más larga: no pueden limitar a
+        nadie. Se llama con el candado tomado.
+        """
+        if ahora - self._ultimo_barrido < self._ventana_max:
+            return
+        self._ultimo_barrido = ahora
+        corte = ahora - self._ventana_max
+        for clave in [c for c, m in self._marcas.items() if not m or m[-1] < corte]:
+            del self._marcas[clave]
 
     def limpiar(self) -> None:
         """Vacía el contador. Solo para pruebas."""
@@ -210,8 +232,10 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         estrictas: dict[str, Limite] | None = None,
         ventana: Ventana | None = None,
         proxies_de_confianza: Iterable[str] = (),
+        verificar_sujeto: Callable[[str], str | None] | None = None,
     ) -> None:
         super().__init__(app)
+        self._verificar = verificar_sujeto
         self._general = general
         self._estrictas = estrictas if estrictas is not None else dict(RUTAS_ESTRICTAS)
         self._ventana: Ventana = ventana or VentanaEnMemoria()
@@ -229,7 +253,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 return await call_next(request)  # type: ignore[return-value]
             limite = self._general
 
-        quien = _identificar(request, self._proxies)
+        quien = await self._quien(request)
         clave = f"{quien}|{ruta if ruta in self._estrictas else '*'}"
         admitida, espera = await self._ventana.admite(clave, limite)
 
@@ -246,6 +270,23 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
             )
 
         return await call_next(request)  # type: ignore[return-value]
+
+    async def _quien(self, request: Request) -> str:
+        """Por persona solo si el token es auténtico; si no, por IP.
+
+        Antes bastaba con que el `sub` se pudiera leer, sin verificar la firma:
+        un atacante fabricaba tokens con el `sub` de otro estudiante y le agotaba
+        su cupo, dejándolo fuera del examen (hallazgo AS-H07). Ahora un token
+        que no pasa la verificación cuenta contra la IP de quien lo manda.
+        """
+        if self._verificar is None:
+            return _identificar(request, self._proxies)
+        autorizacion = request.headers.get("Authorization", "")
+        if autorizacion.startswith("Bearer ") and _sujeto(autorizacion[7:]) is not None:
+            sujeto = await run_in_threadpool(self._verificar, autorizacion[7:])
+            if sujeto is not None:
+                return f"u:{sujeto}"
+        return f"ip:{_ip_del_cliente(request, self._proxies)}"
 
 
 def redes(proxies: Iterable[str]) -> tuple[Red, ...]:

@@ -21,6 +21,14 @@ from proctoring_api.domain.errors import DomainError, InvalidEventError
 from proctoring_api.domain.event import EventType
 
 MAX_TITLE_LENGTH = 200
+#: Un título necesita al menos tres letras o números: «...» o «-» no dicen qué examen es.
+MIN_TITLE_MEANINGFUL_CHARS = 3
+#: Cinco horas: más que cualquier examen de la UPAO (los finales duran dos o tres).
+MAX_DURATION_MINUTES = 300
+#: La tolerancia de ingreso es para quien llega tarde, no una segunda ventana del examen.
+MAX_ENTRY_TOLERANCE_MINUTES = 60
+#: Margen para «empezar ahora»: lo que tarda el docente en llenar el formulario.
+PAST_START_GRACE = timedelta(minutes=5)
 #: Mas alla de esto el tope deja de significar algo.
 MAX_SUSPICIOUS_ACTIVITY_LIMIT = 100
 MAX_DESCRIPTION_LENGTH = 2000
@@ -169,6 +177,16 @@ EVENT_MODULES: dict[EventType, frozenset[SupervisionModule]] = {
     EventType.IDENTITY_CHECK: frozenset(
         {SupervisionModule.FACE_VERIFICATION, SupervisionModule.FACE_REVERIFICATION}
     ),
+    # El latido lo manda la misma app que vigila la ventana, los monitores y los
+    # programas: si alguno de esos modulos esta activo, se espera el latido.
+    EventType.SUPERVISION_LOST: frozenset(
+        {
+            SupervisionModule.FOCUS_LOSS,
+            SupervisionModule.COPY_PASTE_BLOCK,
+            SupervisionModule.MULTI_MONITOR,
+            SupervisionModule.SCREEN_CAPTURE,
+        }
+    ),
 }
 
 
@@ -187,6 +205,37 @@ DESKTOP_MODULES: frozenset[SupervisionModule] = frozenset(
         SupervisionModule.SCREEN_CAPTURE,
     }
 )
+
+
+#: Umbrales que decide **el servidor** y que el cliente no usa (hallazgo AT-32).
+#:
+#: Se le mandaban al estudiante junto con los demás y le decían, por ejemplo, con
+#: qué similitud su voz cuenta como consulta a una IA. Los que el cliente sí
+#: necesita (los de la cámara: mirada, objetos, rostro) siguen yendo, porque la
+#: detección corre en su equipo y sin video continuo no puede correr en otro
+#: lado: es un riesgo aceptado y documentado en ADR-0012.
+SERVER_ONLY_SETTINGS: dict[SupervisionModule, frozenset[str]] = {
+    SupervisionModule.FACE_VERIFICATION: frozenset({"similarity_threshold"}),
+    SupervisionModule.FACE_REVERIFICATION: frozenset({"interval_minutes"}),
+    SupervisionModule.AI_VOICE: frozenset({"similarity_threshold", "synthetic_threshold"}),
+    SupervisionModule.EXTERNAL_VOICES: frozenset({"min_speakers"}),
+    SupervisionModule.MULTI_MONITOR: frozenset({"max_displays"}),
+    SupervisionModule.SCREEN_CAPTURE: frozenset({"scan_interval_ms"}),
+}
+
+
+def client_module_settings(
+    modules: Mapping[SupervisionModule, Mapping[str, Any]],
+) -> dict[SupervisionModule, dict[str, Any]]:
+    """Los módulos como los ve el estudiante: sin los umbrales que solo usa el servidor."""
+    return {
+        module: {
+            clave: valor
+            for clave, valor in settings.items()
+            if clave not in SERVER_ONLY_SETTINGS.get(module, frozenset())
+        }
+        for module, settings in modules.items()
+    }
 
 
 #: Modulos que no tienen sentido sin otro.
@@ -341,6 +390,10 @@ class ExamSession:
             raise InvalidExamSessionError("El titulo no puede estar vacio")
         if len(clean_title) > MAX_TITLE_LENGTH:
             raise InvalidExamSessionError(f"El titulo supera los {MAX_TITLE_LENGTH} caracteres")
+        if sum(c.isalnum() for c in clean_title) < MIN_TITLE_MEANINGFUL_CHARS:
+            raise InvalidExamSessionError(
+                f"El titulo debe tener al menos {MIN_TITLE_MEANINGFUL_CHARS} letras o numeros"
+            )
 
         if description is not None:
             description = description.strip() or None
@@ -351,8 +404,20 @@ class ExamSession:
 
         if duration_minutes <= 0:
             raise InvalidExamSessionError("La duracion debe ser mayor que cero")
+        if duration_minutes > MAX_DURATION_MINUTES:
+            raise InvalidExamSessionError(
+                f"La duracion no puede pasar de {MAX_DURATION_MINUTES} minutos (5 horas)"
+            )
         if entry_tolerance_minutes < 0:
             raise InvalidExamSessionError("La tolerancia de ingreso no puede ser negativa")
+        if entry_tolerance_minutes > MAX_ENTRY_TOLERANCE_MINUTES:
+            raise InvalidExamSessionError(
+                f"La tolerancia de ingreso no puede pasar de {MAX_ENTRY_TOLERANCE_MINUTES} minutos"
+            )
+        if entry_tolerance_minutes > duration_minutes:
+            raise InvalidExamSessionError(
+                "La tolerancia de ingreso no puede ser mayor que la duracion del examen"
+            )
         if max_attempts <= 0:
             raise InvalidExamSessionError("El numero de intentos debe ser mayor que cero")
         if suspicious_activity_limit is not None and not (
@@ -653,3 +718,17 @@ def _validate_max_score(value: Decimal) -> None:
         raise InvalidExamSessionError("La nota maxima debe ser mayor que cero")
     if value > HIGHEST_MAX_SCORE:
         raise InvalidExamSessionError(f"La nota maxima no puede pasar de {HIGHEST_MAX_SCORE}")
+
+
+def ensure_starts_in_future(starts_at: datetime, now: datetime) -> None:
+    """Un examen nuevo, o uno al que se le cambia la hora, no puede empezar en el pasado.
+
+    Se deja un margen de `PAST_START_GRACE` para el examen que se programa «para ya».
+
+    Raises:
+        InvalidExamSessionError: si `starts_at` ya pasó.
+    """
+    if starts_at < now - PAST_START_GRACE:
+        raise InvalidExamSessionError(
+            "La fecha y hora de inicio ya pasaron: elige una fecha futura"
+        )

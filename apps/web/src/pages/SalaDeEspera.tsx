@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { api, type JoinedExam, type Participant } from '../lib/api'
+import { api, comoExamenUnido, type JoinedExam, type Participant } from '../lib/api'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth-context'
 import { recordarExamen, recuperarExamen } from '../lib/examen-guardado'
@@ -35,9 +35,28 @@ export function SalaDeEspera() {
   // Viene de la pantalla del código. Si el estudiante recarga, el estado de
   // navegación se pierde, así que también se guarda por sesión del navegador.
   const { state } = useLocation()
-  const [examen] = useState<JoinedExam | null>(
+  const [examen, setExamen] = useState<JoinedExam | null>(
     () => (state as JoinedExam | null) ?? recuperarExamen(id)
   )
+  // Enlace directo (desde la app de escritorio, otra pestaña o un favorito):
+  // sin estado de navegación, se busca entre los exámenes donde ya está
+  // matriculado. Antes decía «No encontramos ese examen» (hallazgo ED-06a).
+  const [buscandoExamen, setBuscandoExamen] = useState(() => examen === null)
+  useEffect(() => {
+    if (examen || !id) return
+    let cancelado = false
+    api
+      .myExams(token)
+      .then((mios) => {
+        const mio = mios.find((e) => e.session_id === id)
+        if (!cancelado && mio) setExamen(comoExamenUnido(mio))
+      })
+      .catch(() => undefined)
+      .finally(() => !cancelado && setBuscandoExamen(false))
+    return () => {
+      cancelado = true
+    }
+  }, [examen, id, token])
   const [matricula, setMatricula] = useState<Participant>()
   const [acepta, setAcepta] = useState(false)
   const [entrando, setEntrando] = useState(false)
@@ -126,7 +145,7 @@ export function SalaDeEspera() {
     setError(undefined)
     setEntrando(true)
     try {
-      const mia = await api.enroll(id, true, token)
+      const mia = await api.enroll(id, true, token, examen?.access_code)
       setMatricula(mia)
       if (mia.can_take_exam) navegar(`/examen/${id}/rendir`)
     } catch (fallo) {
@@ -134,6 +153,16 @@ export function SalaDeEspera() {
     } finally {
       setEntrando(false)
     }
+  }
+
+  if (!examen && buscandoExamen) {
+    return (
+      <div className="centrado-estrecho">
+        <p className="subtitulo" role="status">
+          Cargando el examen…
+        </p>
+      </div>
+    )
   }
 
   if (!examen) {

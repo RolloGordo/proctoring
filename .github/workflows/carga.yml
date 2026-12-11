@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths:
       - "services/api/**"
-      - "loadtests/**"
+      - "tests/carga/**"
       - "supabase/migrations/**"
       - ".github/workflows/carga.yml"
   workflow_dispatch:
@@ -41,21 +41,21 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-          cache-dependency-glob: loadtests/uv.lock
+          cache-dependency-glob: tests/carga/uv.lock
 
       - name: Dependencias de la prueba
-        working-directory: loadtests
+        working-directory: tests/carga
         run: uv sync --locked
 
       # La clave ES256 de pruebas no está en el repo: se genera en cada corrida.
       - name: Supabase local
-        working-directory: loadtests
+        working-directory: tests/carga
         run: |
           uv run python preparar.py clave
           supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit,postgres-meta
 
       - name: Pila (balanceador + 2 réplicas + Redis)
-        working-directory: loadtests
+        working-directory: tests/carga
         run: |
           uv run python preparar.py env
           docker compose -f docker-compose.carga.yml -p carga up -d --build --scale api=2
@@ -67,7 +67,7 @@ jobs:
       # de la tolerancia de ingreso, que es de minutos. 20/s sigue siendo un pico
       # mucho más duro que el real, y el presupuesto de 500 ms no cambia.
       - name: Examen de 60
-        working-directory: loadtests
+        working-directory: tests/carga
         run: >
           uv run python correr.py --nombre ci-examen60 --examenes 1 --por-examen 60
           --docentes 1 --replicas 2 --duracion-examen 90 --margen-entrega 20
@@ -78,5 +78,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: carga-examen60
-          path: loadtests/resultados/
+          path: tests/carga/resultados/
           retention-days: 14

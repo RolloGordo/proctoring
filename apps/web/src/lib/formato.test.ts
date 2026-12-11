@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { cuandoEmpieza, detalleEvento, estadoExamen, horaCorta, nombreSeveridad } from './formato'
+import {
+  cantidad,
+  cuandoEmpieza,
+  detalleEvento,
+  estadoExamen,
+  horaCorta,
+  nombreDecision,
+  nombreSeveridad,
+  puntos
+} from './formato'
 import { inicioSegunRol } from './rutas'
 
 const INICIO = '2026-10-05T15:00:00.000Z'
@@ -79,5 +88,35 @@ describe('nombreSeveridad', () => {
     expect(nombreSeveridad('high')).toBe('Alta')
     expect(nombreSeveridad('medium')).toBe('Media')
     expect(nombreSeveridad('low')).toBe('Baja')
+  })
+})
+
+describe('cantidad y puntos (AD-08)', () => {
+  it('usa el singular solo con 1', () => {
+    expect(cantidad(1, 'pregunta')).toBe('1 pregunta')
+    expect(cantidad(0, 'pregunta')).toBe('0 preguntas')
+    expect(cantidad(3, 'señal', 'señales')).toBe('3 señales')
+  })
+
+  it('escribe los puntos sin «0.0» ni «1 pts»', () => {
+    expect(puntos(0)).toBe('0 pts')
+    expect(puntos('0.0')).toBe('0 pts')
+    expect(puntos(1)).toBe('1 pt')
+    expect(puntos(2.5)).toBe('2.5 pts')
+    expect(puntos(undefined)).toBe('0 pts')
+  })
+})
+
+describe('nombreDecision (AD-09)', () => {
+  it('muestra la decisión como estado, no como verbo', () => {
+    expect(nombreDecision('dismissed')).toBe('Descartado')
+    expect(nombreDecision('confirmed')).toBe('Confirmado')
+  })
+})
+
+describe('supervisión interrumpida (AT-19/AT-20)', () => {
+  it('explica por qué se cortó', () => {
+    expect(detalleEvento({ reason: 'no_heartbeat' })).toMatch(/nunca envió/)
+    expect(detalleEvento({ reason: 'heartbeat_stopped' })).toMatch(/dejó de enviar/)
   })
 })

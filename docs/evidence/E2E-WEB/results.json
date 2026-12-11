@@ -1,0 +1,217 @@
+{
+ "inicio": 1796926635.1920106,
+ "fin": 1796926702.6937454,
+ "api": "",
+ "casos": [
+  {
+   "id": "E2E-01",
+   "tecnica": "Autenticación",
+   "descripcion": "El docente inicia sesión con correo y contraseña y llega a su panel.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e01_docente_inicia_sesion",
+   "resultado": "passed",
+   "segundos": 5.713,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e01-panel-docente.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-02",
+   "tecnica": "Gestión de exámenes",
+   "descripcion": "El docente crea un examen desde el formulario y recibe un código de acceso.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e02_docente_crea_examen",
+   "resultado": "passed",
+   "segundos": 1.031,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e02-examen-creado.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-03",
+   "tecnica": "Gestión de exámenes",
+   "descripcion": "El docente escribe dos preguntas de opción múltiple en el editor y quedan guardadas.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e03_docente_agrega_preguntas",
+   "resultado": "passed",
+   "segundos": 1.39,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e03-preguntas.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-03b",
+   "tecnica": "Gestión de exámenes",
+   "descripcion": "Al añadir preguntas a mano, el resumen «N preguntas en el examen · puntos» se actualiza sin recargar la página.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e03b_resumen_se_actualiza",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "detalle": "",
+   "evidencia": [],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-04",
+   "tecnica": "Ingreso",
+   "descripcion": "El estudiante inicia sesión, escribe el código en minúsculas y con espacios, y llega a la sala de espera.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e04_estudiante_entra_con_codigo",
+   "resultado": "passed",
+   "segundos": 4.674,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e04-sala-de-espera.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-05",
+   "tecnica": "Consentimiento",
+   "descripcion": "«Aceptar y continuar» está deshabilitado hasta marcar el consentimiento; al aceptar, queda en espera del docente.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e05_consentimiento",
+   "resultado": "passed",
+   "segundos": 0.779,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e05-consentimiento.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-06",
+   "tecnica": "Sala de espera en vivo",
+   "descripcion": "El docente ve al estudiante esperando y lo admite; la pantalla del estudiante cambia sola, sin recargar.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e06_docente_admite_en_vivo",
+   "resultado": "passed",
+   "segundos": 1.847,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e06a-docente-admite.png",
+    "capturas-e2e/e2e06b-estudiante-admitido.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-07",
+   "tecnica": "Rendición",
+   "descripcion": "El estudiante ve las preguntas sin la clave, elige respuestas y quedan guardadas en el servidor.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e07_rinde_y_guarda",
+   "resultado": "passed",
+   "segundos": 2.548,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e07-rindiendo.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-08",
+   "tecnica": "Supervisión",
+   "descripcion": "Con la cámara sin nadie delante, el estudiante ve «No se detecta tu rostro», el examen sigue, y el servidor registra face_absent.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e08_sin_rostro_genera_senal",
+   "resultado": "passed",
+   "segundos": 26.789,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e08-sin-rostro.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-09",
+   "tecnica": "Alertas en vivo",
+   "descripcion": "En «Actividad» el docente ve al estudiante con sus señales de rostro ausente, sin recargar.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e09_docente_ve_alertas",
+   "resultado": "passed",
+   "segundos": 0.586,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e09-actividad.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-10",
+   "tecnica": "Entrega",
+   "descripcion": "El estudiante entrega, confirma, y el servidor registra la entrega con nota.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e10_entrega",
+   "resultado": "passed",
+   "segundos": 0.558,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e10-entregado.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-11",
+   "tecnica": "Revisión y decisión",
+   "descripcion": "El docente abre el caso con riesgo, línea de tiempo y evidencia, y registra una decisión con justificación.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e11_docente_revisa_y_decide",
+   "resultado": "passed",
+   "segundos": 1.978,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e11a-caso.png",
+    "capturas-e2e/e2e11b-decision.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-12",
+   "tecnica": "Roles",
+   "descripcion": "Un estudiante que escribe /docente en la barra no ve el panel del docente.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e12_estudiante_no_entra_al_panel_docente",
+   "resultado": "passed",
+   "segundos": 2.95,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e12-rol.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-13",
+   "tecnica": "Interfaz",
+   "descripcion": "El botón de tema cambia a oscuro y la elección se mantiene al recargar.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e13_tema_oscuro_persiste",
+   "resultado": "passed",
+   "segundos": 0.718,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e13-oscuro.png"
+   ],
+   "medidas": {}
+  },
+  {
+   "id": "E2E-14",
+   "tecnica": "Autenticación",
+   "descripcion": "Al cerrar sesión vuelve al inicio y las rutas privadas piden iniciar sesión de nuevo.",
+   "archivo": "e2e/test_e2e_web.py",
+   "prueba": "test_e2e14_cerrar_sesion",
+   "resultado": "passed",
+   "segundos": 3.06,
+   "detalle": "",
+   "evidencia": [
+    "capturas-e2e/e2e14-sesion-cerrada.png"
+   ],
+   "medidas": {}
+  }
+ ]
+}

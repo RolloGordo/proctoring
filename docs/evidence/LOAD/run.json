@@ -1,0 +1,9 @@
+{
+  "id": "LOAD",
+  "tipo": "Carga",
+  "titulo": "Exámenes completos con 60, 300 y 1.020 estudiantes a la vez (Locust)",
+  "fecha": "2026-12-02T00:00:00",
+  "commit": "2d424f5",
+  "comando": "python tests/evidencias/importar_previas.py pruebas-out/ev  (corrida original: tests/carga/locustfile.py, tests/carga/preparar.py, tests/carga/recursos.py, tests/carga/docker-compose.carga.yml, tests/carga/nginx.conf, tests/evidencias/ev_carga.py.)",
+  "estado": "medición completa (metas en summary.md)"
+}

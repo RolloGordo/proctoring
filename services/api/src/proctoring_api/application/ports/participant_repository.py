@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from datetime import datetime
 from typing import Protocol
 from uuid import UUID
 
-from proctoring_api.domain.participant import SessionParticipant
+from proctoring_api.domain.participant import SessionParticipant, SupervisionClient
 
 
 class ParticipantRepository(Protocol):
@@ -18,7 +19,35 @@ class ParticipantRepository(Protocol):
     """
 
     def save(self, participant: SessionParticipant) -> None:
-        """Crea o actualiza la matrícula."""
+        """Crea o actualiza la matrícula.
+
+        **No toca** el latido (`last_heartbeat_at`, `heartbeat_client`,
+        `supervision_lost_at`): esos los escriben solo `record_heartbeat` y
+        `mark_supervision_lost`. Si `save` los escribiera, un latido que llega
+        mientras el estudiante entrega podría devolver la fila a «sin entregar»,
+        o una entrega podría borrar el latido.
+        """
+        ...
+
+    def record_heartbeat(
+        self,
+        participant_id: UUID,
+        moment: datetime,
+        client: SupervisionClient,
+        *,
+        clear_supervision_lost: bool,
+    ) -> None:
+        """Guarda el latido y, si se pide, limpia el aviso de supervisión cortada.
+
+        El latido no va en `session_participants` (publicada en Realtime): cada
+        latido recargaría la sala del docente. Solo se toca esa tabla para
+        limpiar un corte, que es raro.
+        """
+        ...
+
+    def mark_supervision_lost(self, participant_id: UUID, moment: datetime) -> bool:
+        """Marca que se avisó del corte. `False` si ya estaba marcado (otra réplica
+        se adelantó): así cada corte avisa una sola vez."""
         ...
 
     def find(self, session_id: UUID, student_id: UUID) -> SessionParticipant | None:

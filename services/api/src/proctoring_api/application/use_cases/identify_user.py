@@ -79,6 +79,17 @@ class IdentifyUser:
             else None
         )
 
+    def verified_subject(self, token: str) -> UUID | None:
+        """El usuario del token **si la firma es válida**; `None` si no.
+
+        Lo usa el límite de peticiones para contar por persona sin creerle a un
+        token falsificado (hallazgo AS-H07). No lee el perfil: solo la firma.
+        """
+        try:
+            return self._tokens.verify(token).user_id
+        except AuthenticationError:
+            return None
+
     def execute(self, token: str) -> AuthenticatedUser:
         """Identifica al portador del token.
 

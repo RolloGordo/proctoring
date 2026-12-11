@@ -108,7 +108,8 @@ class ImportQtiIntoBank:
             )
 
         if dry_run:
-            return QtiImportResult(imported=(), skipped=descartados, warnings=avisos)
+            vista = self._add_questions.build(bank_id, nuevas, actor=actor)
+            return QtiImportResult(imported=vista, skipped=descartados, warnings=avisos)
 
         # Si una sola viola una regla no se guarda ninguna: es la misma promesa
         # que ya hace `AddQuestionsToBank`, y es la que evita que importar

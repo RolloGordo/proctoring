@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,docente: admitir,HTTPError('502 Server Error: Bad Gateway for url: docente: admitir'),1,2026-12-02T08:03:32Z,2026-12-02T08:03:32Z
+PUT,examen: guardar respuestas,HTTPError('500 Server Error: Internal Server Error for url: examen: guardar respuestas'),1,2026-12-02T08:05:21Z,2026-12-02T08:05:21Z
+GET,examen: preguntas,HTTPError('500 Server Error: Internal Server Error for url: examen: preguntas'),1,2026-12-02T08:05:14Z,2026-12-02T08:05:14Z
+POST,docente: admitir,HTTPError('500 Server Error: Internal Server Error for url: docente: admitir'),1,2026-12-02T08:03:32Z,2026-12-02T08:03:32Z

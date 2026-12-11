@@ -18,6 +18,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from uuid import UUID
 
 from proctoring_api.domain.answer import Answer
+from proctoring_api.domain.errors import DomainError
 from proctoring_api.domain.question import Question, QuestionType
 
 #: Tipos que corrige una persona.
@@ -25,6 +26,10 @@ MANUAL_TYPES = frozenset({QuestionType.ESSAY})
 
 #: Decimales de la nota final. Dos, para que 13.33 no se convierta en 13.
 SCORE_PLACES = Decimal("0.01")
+
+
+class InvalidGradeError(DomainError):
+    """La nota que pone el docente no vale para esa pregunta."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,6 +75,22 @@ class ExamScore:
         return bruto.quantize(SCORE_PLACES, rounding=ROUND_HALF_UP)
 
 
+def manual_grade(question: Question, points: Decimal) -> Decimal:
+    """Valida la nota que el docente pone a un desarrollo (hallazgo AD-01).
+
+    Raises:
+        InvalidGradeError: si la pregunta se califica sola, o la nota es negativa o
+            pasa de lo que vale la pregunta.
+    """
+    if question.question_type not in MANUAL_TYPES:
+        raise InvalidGradeError(
+            "Esta pregunta se califica sola; solo los desarrollos se califican a mano"
+        )
+    if not points.is_finite() or points < 0 or points > question.points:
+        raise InvalidGradeError(f"La nota tiene que estar entre 0 y {question.points} puntos")
+    return points.quantize(SCORE_PLACES, rounding=ROUND_HALF_UP)
+
+
 def normalize_text(value: str) -> str:
     """Deja un texto listo para compararlo con la respuesta esperada.
 
@@ -92,11 +113,15 @@ def normalize_text(value: str) -> str:
 def grade_answer(question: Question, answer: Answer | None) -> GradedAnswer:
     """Corrige una respuesta contra su pregunta.
 
-    Una pregunta sin responder vale cero, salvo los desarrollos, que no tienen
-    nota automática de ningún modo.
+    Una pregunta sin responder vale cero, también un desarrollo: no hay nada
+    que el docente pueda calificar. Un desarrollo respondido conserva la nota
+    que le puso el docente (`points_awarded`); mientras no la tenga, queda
+    pendiente (`points=None`), que no es lo mismo que un cero.
     """
     if question.question_type in MANUAL_TYPES:
-        return GradedAnswer(is_correct=None, points=None)
+        if answer is None:
+            return GradedAnswer(is_correct=None, points=Decimal(0))
+        return GradedAnswer(is_correct=None, points=answer.points_awarded)
 
     correct = _is_correct(question, answer) if answer is not None else False
     return GradedAnswer(is_correct=correct, points=question.points if correct else Decimal(0))

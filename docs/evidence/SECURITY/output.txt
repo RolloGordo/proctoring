@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmps5oUeu/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 41 items
+
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[exam_sessions-<lambda>] PASSED [  2%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[session_participants-<lambda>] PASSED [  4%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[decisions-<lambda>] PASSED [  7%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[answers-<lambda>] PASSED [  9%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[events-<lambda>] PASSED [ 12%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[courses-<lambda>] PASSED [ 14%]
+seguridad/test_seguridad.py::test_sec01_estudiante_no_escribe_en_la_base[risk_scores-<lambda>] PASSED [ 17%]
+seguridad/test_seguridad.py::test_sec02_estudiante_no_se_cambia_el_rol PASSED [ 19%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[answers] PASSED [ 21%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[questions] PASSED [ 24%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[question_options] PASSED [ 26%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[courses] PASSED [ 29%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[course_enrollments] PASSED [ 31%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[decisions] PASSED [ 34%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[reference_faces] PASSED [ 36%]
+seguridad/test_seguridad.py::test_sec03_estudiante_no_lee_tablas_privadas[audio_analyses] PASSED [ 39%]
+seguridad/test_seguridad.py::test_sec04_sin_sesion_no_se_lee_nada[profiles] PASSED [ 41%]
+seguridad/test_seguridad.py::test_sec04_sin_sesion_no_se_lee_nada[exam_sessions] PASSED [ 43%]
+seguridad/test_seguridad.py::test_sec04_sin_sesion_no_se_lee_nada[events] PASSED [ 46%]
+seguridad/test_seguridad.py::test_sec04_sin_sesion_no_se_lee_nada[alerts] PASSED [ 48%]
+seguridad/test_seguridad.py::test_sec05_estudiante_no_ve_eventos_ajenos PASSED [ 51%]
+seguridad/test_seguridad.py::test_sec06_matricula_exige_el_codigo PASSED [ 53%]
+seguridad/test_seguridad.py::test_sec07_subida_solo_para_matriculados PASSED [ 56%]
+seguridad/test_seguridad.py::test_sec08_token_falso_se_rechaza PASSED    [ 58%]
+seguridad/test_seguridad.py::test_sec09_tokens_falsos_no_bloquean_a_otro PASSED [ 60%]
+seguridad/test_seguridad.py::test_sec10_estudiante_no_usa_rutas_de_docente PASSED [ 63%]
+seguridad/test_seguridad.py::test_sec11_preguntas_sin_respuestas PASSED  [ 65%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios0-contrase\xf1a de menos de 8] PASSED [ 68%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios1-contrase\xf1a sin n\xfameros] PASSED [ 70%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios2-nombre con HTML] PASSED [ 73%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios3-nombre de una sola palabra] PASSED [ 75%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios4-correo inv\xe1lido] PASSED [ 78%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios5-rol que no existe] PASSED [ 80%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios6-campo extra] PASSED [ 82%]
+seguridad/test_seguridad.py::test_sec12_registro_valida_entradas[cambios7-c\xf3digo de estudiante con letras] PASSED [ 85%]
+seguridad/test_seguridad.py::test_sec13_registro_no_duplica_ni_escala PASSED [ 87%]
+seguridad/test_seguridad.py::test_sec14_textos_maliciosos_se_guardan_tal_cual['; DROP TABLE exam_sessions; --] PASSED [ 90%]
+seguridad/test_seguridad.py::test_sec14_textos_maliciosos_se_guardan_tal_cual[Examen <img src=x onerror=alert(1)>] PASSED [ 92%]
+seguridad/test_seguridad.py::test_sec14_textos_maliciosos_se_guardan_tal_cual[Examen ${7*7} {{7*7}}] PASSED [ 95%]
+seguridad/test_seguridad.py::test_sec15_examen_en_el_pasado_se_rechaza PASSED [ 97%]
+seguridad/test_seguridad.py::test_sec16_registro_tiene_limite PASSED     [100%]
+
+--- generated xml file: $REPO/docs/evidence/SECURITY/junit.xml ----
+============================= 41 passed in 16.88s ==============================

@@ -23,6 +23,8 @@ export type EventType =
   | 'speech_detected'
   | 'prohibited_object'
   | 'framing_lost'
+  /** La registra la API: dejaron de llegar los latidos de la app (AT-19/AT-20). */
+  | 'supervision_lost'
   | 'identity_check'
 
 export type Severity = 'low' | 'medium' | 'high'
@@ -142,6 +144,8 @@ export interface JoinedExam {
   modules: Record<string, Record<string, unknown>>
   /** Lo que se le enumera al estudiante antes de aceptar. Ver `ExamSession`. */
   watched_modules?: SupervisionModule[]
+  /** El código que tecleó: la API lo pide para matricularse. No lo devuelve la API. */
+  access_code?: string
 }
 
 export type QuestionType =
@@ -192,6 +196,26 @@ export interface Question extends Omit<ExamQuestion, 'options'> {
   correct_text_answer: string | null
 }
 
+export interface StudentAnswer {
+  selected_option_id: string | null
+  selected_option_ids: string[]
+  text_answer: string | null
+  numeric_answer: string | null
+  is_correct: boolean | null
+  /** `null` en un desarrollo que todavía no se califica. */
+  points_awarded: string | null
+  answered_at: string
+}
+
+export interface SubmissionAnswers {
+  student_id: string
+  submitted_at: string | null
+  score: number | null
+  max_score: string
+  pending_manual: boolean
+  items: Array<{ question: Question; answer: StudentAnswer | null }>
+}
+
 export interface NewQuestion {
   question_type: QuestionType
   statement: string
@@ -217,6 +241,11 @@ export interface Participant {
   /** Quién es. Solo lo trae la sala de espera del docente. */
   student_name?: string | null
   student_email?: string | null
+  /** Último latido de la app de escritorio (AT-19/AT-20). */
+  last_heartbeat_at?: string | null
+  heartbeat_client?: 'desktop' | 'desktop_unverified' | null
+  /** Desde cuándo se cortó la supervisión, si se cortó y no volvió. */
+  supervision_lost_at?: string | null
 }
 
 /** Una respuesta guardada. No lleva si acertó: eso no lo sabe el estudiante. */
@@ -643,7 +672,26 @@ async function describeError(response: Response): Promise<string> {
   return `${response.status} ${response.statusText}`
 }
 
+export interface NewAccount {
+  email: string
+  password: string
+  full_name: string
+  role: 'teacher' | 'student'
+  student_code?: string | null
+}
+
+export interface RegisteredAccount {
+  id: string
+  email: string
+  full_name: string
+  role: 'teacher' | 'student'
+}
+
 export const api = {
+  /** Registro público: sin token, porque quien se registra aún no tiene cuenta. */
+  registerAccount: (data: NewAccount): Promise<RegisteredAccount> =>
+    request('/api/v1/accounts', { method: 'POST', body: JSON.stringify(data) }),
+
   health: (): Promise<{ status: string; env: string; version: string; auth: string }> =>
     request('/health'),
   probe: async (): Promise<boolean> => {
@@ -686,6 +734,24 @@ export const api = {
     request(
       '/api/v1/sessions/join',
       { method: 'POST', body: JSON.stringify({ access_code: accessCode }) },
+      token
+    ),
+
+  /** Lo que respondió el estudiante, pregunta por pregunta (AD-01). */
+  submissionAnswers: (sessionId: string, studentId: string, token?: string): Promise<SubmissionAnswers> =>
+    request(`/api/v1/sessions/${sessionId}/students/${studentId}/answers`, undefined, token),
+
+  /** Pone los puntos de un desarrollo y devuelve la nota recalculada. */
+  gradeEssay: (
+    sessionId: string,
+    studentId: string,
+    questionId: string,
+    points: string,
+    token?: string
+  ): Promise<SubmissionAnswers> =>
+    request(
+      `/api/v1/sessions/${sessionId}/students/${studentId}/answers/${questionId}/grade`,
+      { method: 'PUT', body: JSON.stringify({ points }) },
       token
     ),
 
@@ -866,6 +932,9 @@ export const api = {
   listCourseMembers: (id: string, token?: string): Promise<CourseMember[]> =>
     request(`/api/v1/courses/${id}/students`, undefined, token),
 
+  unenrollStudent: (id: string, studentId: string, token?: string): Promise<void> =>
+    request(`/api/v1/courses/${id}/students/${studentId}`, { method: 'DELETE' }, token),
+
   enrollStudent: (
     id: string,
     email: string,
@@ -904,10 +973,25 @@ export const api = {
   submittedExamReview: (sessionId: string, token?: string): Promise<Question[]> =>
     request(`/api/v1/exam/${sessionId}/submitted-review`, undefined, token),
 
-  enroll: (sessionId: string, acceptsSupervision: boolean, token?: string): Promise<Participant> =>
+  /**
+   * La primera vez la API exige el código de acceso (AT-09); quien ya está
+   * matriculado vuelve sin él.
+   */
+  enroll: (
+    sessionId: string,
+    acceptsSupervision: boolean,
+    token?: string,
+    accessCode?: string
+  ): Promise<Participant> =>
     request(
       `/api/v1/exam/${sessionId}/enroll`,
-      { method: 'POST', body: JSON.stringify({ accepts_supervision: acceptsSupervision }) },
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          accepts_supervision: acceptsSupervision,
+          ...(accessCode ? { access_code: accessCode } : {})
+        })
+      },
       token
     ),
 

@@ -10,7 +10,14 @@ import { applyPermissionPolicy } from './permisos'
 import { applyWindowProtection } from './protection'
 import { startProcessMonitor, type ProcessMonitor } from './processes'
 import { examSessionFromArguments } from './protocol'
-import { sendEvent, setAuthSession } from './sender'
+import {
+  apiEventsUrl,
+  currentAccessToken,
+  renewAccessToken,
+  sendEvent,
+  setAuthSession
+} from './sender'
+import { empezarLatido } from './latido'
 import { examUrl, loadExam, recoverFromLoadFailure, restrictNavigation, webBaseUrl } from './web'
 
 // Se conservan para mostrarlos en el panel local.
@@ -247,6 +254,15 @@ if (!hasSingleInstanceLock) {
       // Quien rinde es quien dice el token. Con null (cerro sesion) vuelve al
       // respaldo del entorno.
       setStudentFromToken(session?.accessToken ?? null)
+    })
+
+    // Latido de supervisión (AT-19/AT-20): solo sale cuando hay examen y sesión.
+    empezarLatido({
+      apiEventsUrl: apiEventsUrl(),
+      clave: typeof __PROCTORING_DESKTOP_KEY__ === 'undefined' ? '' : __PROCTORING_DESKTOP_KEY__,
+      contexto: () => examContext,
+      token: currentAccessToken,
+      renovar: renewAccessToken
     })
 
     screen.on('display-added', () => checkDisplays('display_added'))

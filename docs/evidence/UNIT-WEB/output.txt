@@ -1,0 +1,81 @@
+
+ RUN  v5.1.0 $REPO/apps/web
+
+ ✓ src/supervision/audioUpload.test.ts (3 tests) 52ms
+stderr | src/supervision/emisor.audio.test.ts > never emits a speech event without an audio file
+[supervisión] fragmento de voz descartado antes de salir: sin audio
+
+ ✓ src/supervision/emisor.audio.test.ts (6 tests) 84ms
+stderr | src/supervision/detectores/motorRemoto.test.ts > motor de visión en segundo plano > si el worker no contesta a tiempo, se termina y los detectores vuelven al hilo principal
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: el motor no respondió a tiempo
+
+stderr | src/supervision/detectores/motorRemoto.test.ts > motor de visión en segundo plano > si el worker lanza un error, también se vuelve al hilo principal
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: wasm roto
+
+stderr | src/supervision/detectores/motorRemoto.test.ts > motor de visión en segundo plano > un modelo que no carga hace caer el worker y el detector usa su motor local
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: sin modelo
+
+ ✓ src/supervision/detectores/motorRemoto.test.ts (12 tests) 141ms
+ ✓ src/lib/api-lecturas.test.ts (3 tests) 68ms
+ ✓ src/lib/identidad-api.test.ts (1 test) 49ms
+ ✓ src/lib/identidad.test.ts (4 tests) 57ms
+ ✓ src/lib/portada.test.ts (11 tests) 104ms
+ ✓ src/supervision/emisor.image.test.ts (6 tests) 163ms
+ ✓ src/supervision/monitoreo.test.ts (26 tests) 35ms
+ ✓ src/components/NotaDestacada.test.ts (6 tests) 46ms
+ ✓ src/lib/cola-de-guardado.test.ts (9 tests) 27ms
+ ✓ src/supervision/avisos.test.ts (18 tests) 21ms
+ ✓ src/supervision/reconexionCamara.test.ts (6 tests) 24ms
+ ✓ src/supervision/detectores/voz.test.ts (5 tests) 20ms
+ ✓ src/supervision/detectores/encuadre.test.ts (18 tests) 19ms
+ ✓ src/supervision/arranque.test.ts (10 tests) 25ms
+ ✓ src/supervision/seguimiento.test.ts (22 tests) 18ms
+ ✓ src/lib/formato.test.ts (16 tests) 16ms
+ ✓ src/lib/importar-preguntas.test.ts (11 tests) 15ms
+ ✓ src/supervision/detectores/ojos.test.ts (11 tests) 15ms
+ ✓ src/supervision/calibration.test.ts (13 tests) 13ms
+ ✓ src/supervision/imageUpload.test.ts (3 tests) 11ms
+ ✓ src/lib/modulos.test.ts (13 tests) 15ms
+ ✓ src/lib/preguntas.test.ts (7 tests) 10ms
+ ✓ src/lib/validar-examen.test.ts (18 tests) 12ms
+ ✓ src/supervision/detectores/vision-core.test.ts (8 tests) 9ms
+ ✓ src/lib/registro.test.ts (16 tests) 11ms
+ ✓ src/lib/sondeo.test.ts (3 tests) 11ms
+ ✓ src/supervision/detectores/vision.test.ts (1 test) 11ms
+ ✓ src/lib/linea-examen.test.ts (5 tests) 10ms
+ ✓ src/lib/lista-acotada.test.ts (3 tests) 10ms
+ ✓ src/supervision/capturasVision.test.ts (3 tests) 9ms
+ ✓ src/lib/participant-search.test.ts (3 tests) 8ms
+ ✓ src/lib/acceso.test.ts (5 tests) 7ms
+ ✓ src/lib/tema.test.ts (7 tests) 12ms
+ ✓ src/lib/conexion.test.ts (4 tests) 8ms
+ ✓ src/lib/curso.test.ts (8 tests) 8ms
+ ✓ src/supervision/diagnostics.test.ts (2 tests) 8ms
+ ✓ src/lib/supabase.test.ts (5 tests) 8ms
+ ✓ src/supervision/encuadreSala.test.ts (3 tests) 8ms
+ ✓ src/lib/numero.test.ts (14 tests) 8ms
+ ✓ src/lib/exportar.test.ts (4 tests) 7ms
+ ✓ src/lib/baseApi.test.ts (6 tests) 6ms
+ ✓ src/lib/bank-list.test.ts (4 tests) 7ms
+ ✓ src/lib/resultados.test.ts (2 tests) 6ms
+ ✓ src/lib/avisos-examen.test.ts (3 tests) 9ms
+ ✓ src/supervision/cameraHealth.test.ts (7 tests) 8ms
+ ✓ src/lib/live-alerts.test.ts (2 tests) 6ms
+ ✓ src/lib/exam-progress.test.ts (3 tests) 6ms
+ ✓ src/lib/live-events.test.ts (2 tests) 6ms
+ ✓ src/lib/api.test.ts (9 tests) 6101ms
+   ✓ errores de la API (4)
+     ✓ traduce el fallo de conexión a la API a un mensaje accionable 2017ms
+   ✓ cuando la API está despertando (3)
+     ✓ reintenta una lectura que no conectó, y la segunda vez funciona 2006ms
+     ✓ la ayuda del mensaje depende de donde esté la API 2005ms
+
+ Test Files  51 passed (51)
+      Tests  390 passed (390)
+   Start at  23:08:31
+   Duration  6.74s (tests 61%, import 20%, transform 10%, worker 9%)
+
+    Isolate  51 workers spawned · ~660ms startup each (spawn + environment, per file)
+             at least ~2.40s faster with isolate: false — reuses workers across files instead of one per file
+
+JUNIT report written to $REPO/docs/evidence/UNIT-WEB/junit.xml

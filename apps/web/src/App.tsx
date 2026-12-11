@@ -21,6 +21,7 @@ import { Curso } from './pages/Curso'
 import { EditorExamen } from './pages/EditorExamen'
 import { Cursos } from './pages/Cursos'
 import { Login } from './pages/Login'
+import { Registro } from './pages/Registro'
 import { NuevaSesion } from './pages/NuevaSesion'
 import { PanelDocente } from './pages/PanelDocente'
 import { PanelEstudiante } from './pages/PanelEstudiante'
@@ -187,7 +188,11 @@ function ScrollAlCambiarDePagina() {
   return null
 }
 
-function RedirigirSeccionExamen({ vista }: { vista: 'contenido' | 'participantes' | 'entregas' | 'actividad' | 'ajustes' }) {
+function RedirigirSeccionExamen({
+  vista
+}: {
+  vista: 'contenido' | 'participantes' | 'entregas' | 'actividad' | 'ajustes'
+}) {
   const { id = '' } = useParams()
   return <Navigate to={`/sesiones/${id}/editar?vista=${vista}`} replace />
 }
@@ -201,6 +206,7 @@ function Aplicacion() {
         {/* Público */}
         <Route path="/" element={<Portada />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/registro" element={<Registro />} />
         <Route path="/privacidad" element={<Privacidad />} />
 
         {/* Docente */}

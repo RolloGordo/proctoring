@@ -38,6 +38,7 @@ export function Curso() {
   const [bancoCreado, setBancoCreado] = useState<QuestionBank>()
   const [eliminandoCurso, setEliminandoCurso] = useState(false)
   const [reintentoMiembros, setReintentoMiembros] = useState(0)
+  const [quitando, setQuitando] = useState<string>()
 
   useEffect(() => {
     let cancelado = false
@@ -87,6 +88,32 @@ export function Curso() {
       setErrorAccion(fallo instanceof Error ? fallo.message : 'No se pudo matricular')
     } finally {
       setMatriculando(false)
+    }
+  }
+
+  /**
+   * Quitar a alguien del curso (AD-04): antes un correo mal escrito dejaba al
+   * estudiante equivocado para siempre y el curso ya no se podía borrar.
+   */
+  async function quitar(miembro: CourseMember): Promise<void> {
+    const nombre = miembro.full_name ?? miembro.email ?? 'este estudiante'
+    if (!confirm(`¿Quitar a ${nombre} del curso? Los exámenes que ya rindió se conservan.`)) return
+    setErrorAccion(undefined)
+    setAviso(undefined)
+    setQuitando(miembro.student_id)
+    try {
+      await api.unenrollStudent(id, miembro.student_id, token)
+      setMiembrosData((previos) => ({
+        courseId: id,
+        miembros: (previos?.courseId === id ? previos.miembros : []).filter(
+          (m) => m.student_id !== miembro.student_id
+        )
+      }))
+      setAviso(`${nombre} ya no está en el curso.`)
+    } catch (fallo) {
+      setErrorAccion(fallo instanceof Error ? fallo.message : 'No se pudo quitar del curso')
+    } finally {
+      setQuitando(undefined)
     }
   }
 
@@ -150,7 +177,8 @@ export function Curso() {
           <button
             type="button"
             className="boton boton-peligro"
-            disabled={eliminandoCurso}
+            disabled={eliminandoCurso || (miembros?.length ?? 0) > 0}
+            title={(miembros?.length ?? 0) > 0 ? 'Primero quita a los estudiantes del curso' : undefined}
             onClick={() => void eliminarCurso()}
           >
             {eliminandoCurso ? 'Eliminando…' : 'Eliminar curso vacío'}
@@ -276,6 +304,9 @@ export function Curso() {
                   <th>Nombre</th>
                   <th>Correo</th>
                   <th>Se unió</th>
+                  <th>
+                    <span className="sr-only">Acciones</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -284,6 +315,17 @@ export function Curso() {
                     <td>{m.full_name ?? <span className="tenue">Sin perfil</span>}</td>
                     <td className="tenue">{m.email ?? '—'}</td>
                     <td className="hora">{fechaLarga(m.enrolled_at)}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="boton boton-texto"
+                        disabled={quitando === m.student_id}
+                        aria-label={`Quitar a ${m.full_name ?? m.email ?? 'este estudiante'} del curso`}
+                        onClick={() => void quitar(m)}
+                      >
+                        {quitando === m.student_id ? 'Quitando…' : 'Quitar'}
+                      </button>
+                    </td>
                   </tr>
                 ))}
               </tbody>

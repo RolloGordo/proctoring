@@ -9,11 +9,13 @@ from fastapi import APIRouter, status
 from proctoring_api.adapters.inbound.http.dependencies import (
     CurrentUserDep,
     EvidenceReadUrlDep,
+    GradeEssayDep,
     ListDecisionsDep,
     ListSessionRiskDep,
     MyDecisionDep,
     RecordDecisionDep,
     ReviewCaseDep,
+    SubmissionAnswersDep,
 )
 from proctoring_api.adapters.inbound.http.schemas import (
     CaseResponse,
@@ -22,7 +24,9 @@ from proctoring_api.adapters.inbound.http.schemas import (
     ErrorResponse,
     EvidenceReadUrlRequest,
     EvidenceReadUrlResponse,
+    GradeAnswerRequest,
     StudentRiskResponse,
+    SubmissionAnswersResponse,
 )
 from proctoring_api.application.use_cases.read_evidence import READ_EXPIRY_SECONDS
 
@@ -52,6 +56,47 @@ def review_case(
     lo mismo: distinguirlos permitiria averiguar que existe.
     """
     return CaseResponse.from_entity(use_case.execute(session_id, student_id, actor=current_user))
+
+
+@router.get(
+    "/sessions/{session_id}/students/{student_id}/answers",
+    response_model=SubmissionAnswersResponse,
+    summary="Respuestas de un estudiante, pregunta por pregunta (solo docente dueño)",
+    responses=AUTH_RESPONSES,
+)
+def submission_answers(
+    session_id: UUID,
+    student_id: UUID,
+    use_case: SubmissionAnswersDep,
+    current_user: CurrentUserDep,
+) -> SubmissionAnswersResponse:
+    """Lo que respondió, la corrección automática y los desarrollos por calificar."""
+    return SubmissionAnswersResponse.from_entity(
+        use_case.execute(session_id, student_id, actor=current_user)
+    )
+
+
+@router.put(
+    "/sessions/{session_id}/students/{student_id}/answers/{question_id}/grade",
+    response_model=SubmissionAnswersResponse,
+    summary="Calificar un desarrollo y recalcular la nota (solo docente dueño)",
+    responses={
+        **AUTH_RESPONSES,
+        400: {"model": ErrorResponse, "description": "Nota fuera de rango o pregunta no válida"},
+    },
+)
+def grade_essay(
+    session_id: UUID,
+    student_id: UUID,
+    question_id: UUID,
+    payload: GradeAnswerRequest,
+    use_case: GradeEssayDep,
+    current_user: CurrentUserDep,
+) -> SubmissionAnswersResponse:
+    """Pone los puntos de un desarrollo (0 hasta lo que vale) y devuelve la nota nueva."""
+    return SubmissionAnswersResponse.from_entity(
+        use_case.execute(session_id, student_id, question_id, payload.points, actor=current_user)
+    )
 
 
 @router.post(

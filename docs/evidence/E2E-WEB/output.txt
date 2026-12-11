@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmpd153Bg/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 15 items
+
+e2e/test_e2e_web.py::test_e2e01_docente_inicia_sesion PASSED             [  6%]
+e2e/test_e2e_web.py::test_e2e02_docente_crea_examen PASSED               [ 13%]
+e2e/test_e2e_web.py::test_e2e03_docente_agrega_preguntas PASSED          [ 20%]
+e2e/test_e2e_web.py::test_e2e03b_resumen_se_actualiza PASSED             [ 26%]
+e2e/test_e2e_web.py::test_e2e04_estudiante_entra_con_codigo PASSED       [ 33%]
+e2e/test_e2e_web.py::test_e2e05_consentimiento PASSED                    [ 40%]
+e2e/test_e2e_web.py::test_e2e06_docente_admite_en_vivo PASSED            [ 46%]
+e2e/test_e2e_web.py::test_e2e07_rinde_y_guarda PASSED                    [ 53%]
+e2e/test_e2e_web.py::test_e2e08_sin_rostro_genera_senal PASSED           [ 60%]
+e2e/test_e2e_web.py::test_e2e09_docente_ve_alertas PASSED                [ 66%]
+e2e/test_e2e_web.py::test_e2e10_entrega PASSED                           [ 73%]
+e2e/test_e2e_web.py::test_e2e11_docente_revisa_y_decide PASSED           [ 80%]
+e2e/test_e2e_web.py::test_e2e12_estudiante_no_entra_al_panel_docente PASSED [ 86%]
+e2e/test_e2e_web.py::test_e2e13_tema_oscuro_persiste PASSED              [ 93%]
+e2e/test_e2e_web.py::test_e2e14_cerrar_sesion PASSED                     [100%]
+
+=============================== warnings summary ===============================
+e2e/test_e2e_web.py::test_e2e01_docente_inicia_sesion
+  e2e/test_e2e_web.py:104: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e01_docente_inicia_sesion(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e02_docente_crea_examen
+  e2e/test_e2e_web.py:113: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e02_docente_crea_examen(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e03_docente_agrega_preguntas
+  e2e/test_e2e_web.py:133: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e03_docente_agrega_preguntas(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e03b_resumen_se_actualiza
+  e2e/test_e2e_web.py:159: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e03b_resumen_se_actualiza(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e04_estudiante_entra_con_codigo
+  e2e/test_e2e_web.py:169: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e04_estudiante_entra_con_codigo(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e05_consentimiento
+  e2e/test_e2e_web.py:183: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e05_consentimiento(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e06_docente_admite_en_vivo
+  e2e/test_e2e_web.py:196: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e06_docente_admite_en_vivo(docente_pg: Page, alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e07_rinde_y_guarda
+  e2e/test_e2e_web.py:211: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e07_rinde_y_guarda(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e08_sin_rostro_genera_senal
+  e2e/test_e2e_web.py:243: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e08_sin_rostro_genera_senal(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e09_docente_ve_alertas
+  e2e/test_e2e_web.py:266: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e09_docente_ve_alertas(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e10_entrega
+  e2e/test_e2e_web.py:275: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e10_entrega(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e11_docente_revisa_y_decide
+  e2e/test_e2e_web.py:294: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e11_docente_revisa_y_decide(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e12_estudiante_no_entra_al_panel_docente
+  e2e/test_e2e_web.py:315: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e12_estudiante_no_entra_al_panel_docente(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e13_tema_oscuro_persiste
+  e2e/test_e2e_web.py:324: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e13_tema_oscuro_persiste(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e14_cerrar_sesion
+  e2e/test_e2e_web.py:335: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e14_cerrar_sesion(docente_pg: Page, record_property: Any) -> None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---- generated xml file: $REPO/docs/evidence/E2E-WEB/junit.xml ----
+================== 15 passed, 15 warnings in 67.43s (0:01:07) ==================

@@ -19,6 +19,7 @@ from proctoring_api.adapters.outbound.memory.exam_session_repository import (
 from proctoring_api.adapters.outbound.memory.participant_repository import (
     InMemoryParticipantRepository,
 )
+from proctoring_api.adapters.outbound.memory.question_repository import InMemoryQuestionRepository
 from proctoring_api.application.use_cases.edit_exam_session import (
     CancelExamSession,
     DeleteExamSession,
@@ -36,6 +37,7 @@ from proctoring_api.domain.exam_session import (
     SupervisionPreset,
 )
 from proctoring_api.domain.participant import SessionParticipant
+from proctoring_api.domain.question import Question, QuestionType
 from proctoring_api.domain.user import AuthenticatedUser, UserRole
 
 from tests.conftest import NOW, FixedClock
@@ -497,3 +499,50 @@ class TestBorrar:
     ) -> None:
         with pytest.raises(AuthorizationError):
             DeleteExamSession(sessions, participants).execute(uuid4(), actor=OTRO_DOCENTE)
+
+
+class TestCuantasPreguntasRecibe:
+    """AD-05: pedir más preguntas de las que hay se guardaba sin aviso."""
+
+    @staticmethod
+    def _con_preguntas(sesion: ExamSession, n: int) -> InMemoryQuestionRepository:
+        return InMemoryQuestionRepository(
+            [
+                Question.create(
+                    position=i,
+                    session_id=sesion.id,
+                    question_type=QuestionType.MULTIPLE_CHOICE,
+                    statement=f"Pregunta {i}",
+                    options=[("A", True), ("B", False)],
+                )
+                for i in range(1, n + 1)
+            ]
+        )
+
+    def test_rechaza_mas_de_las_disponibles(
+        self, sessions: InMemoryExamSessionRepository, sesion: ExamSession
+    ) -> None:
+        caso = UpdateExamSession(sessions, questions=self._con_preguntas(sesion, 7))
+
+        with pytest.raises(InvalidExamSessionError, match="Solo hay 7 preguntas"):
+            caso.execute(sesion.id, ExamSessionChanges(question_pool_size=50), actor=DOCENTE)
+
+    def test_acepta_hasta_las_disponibles(
+        self, sessions: InMemoryExamSessionRepository, sesion: ExamSession
+    ) -> None:
+        caso = UpdateExamSession(sessions, questions=self._con_preguntas(sesion, 7))
+
+        corregida = caso.execute(sesion.id, ExamSessionChanges(question_pool_size=7), actor=DOCENTE)
+
+        assert corregida.question_pool_size == 7
+
+    def test_sin_preguntas_todavia_se_puede_fijar(
+        self, sessions: InMemoryExamSessionRepository, sesion: ExamSession
+    ) -> None:
+        caso = UpdateExamSession(sessions, questions=self._con_preguntas(sesion, 0))
+
+        corregida = caso.execute(
+            sesion.id, ExamSessionChanges(question_pool_size=20), actor=DOCENTE
+        )
+
+        assert corregida.question_pool_size == 20

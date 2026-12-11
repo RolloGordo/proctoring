@@ -1,0 +1,12 @@
+{
+ "AS-H01": "crear examen como estudiante: HTTP 201",
+ "AT-09": "HTTP 201",
+ "AT-11": "insert 201, submit 200, nota 20.0",
+ "AT-13": "API 400, base 200",
+ "AT-14": "base 200",
+ "AT-05": "API 403, base 200",
+ "AS-H07": "falsos [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]; víctima 429",
+ "AT-34": "500, 500",
+ "AS-H03": "HTTP 201",
+ "AD-03": "escrito 3,14 → campo '314' → guardado ['314']"
+}

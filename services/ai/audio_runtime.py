@@ -252,6 +252,28 @@ def asr_local_model() -> str:
     return name
 
 
+def asr_local_threads() -> int:
+    """Hilos de CTranslate2 para faster-whisper.
+
+    ``ASR_LOCAL_THREADS``; si no está, ``OMP_NUM_THREADS``; si tampoco, 4 (el valor
+    de siempre). Antes era siempre 4, también en contenedores limitados a 2 CPU:
+    con la cuota de cgroup, los 4 hilos se frenaban entre sí y un fragmento de 5 s
+    tardaba ~14 s en transcribirse; con 2 hilos, ~9 s (medido el 10/12/2026 en el
+    VPS, ver docs/evidence/STRESS-STEPS).
+    """
+    for nombre in ("ASR_LOCAL_THREADS", "OMP_NUM_THREADS"):
+        valor = os.getenv(nombre, "").strip()
+        if valor:
+            try:
+                hilos = int(valor)
+            except ValueError:
+                raise ValueError(f"{nombre} must be a positive integer") from None
+            if hilos < 1:
+                raise ValueError(f"{nombre} must be a positive integer")
+            return hilos
+    return 4
+
+
 def asr_fallback_provider() -> str:
     """Fallback provider chosen by ``ASR_FALLBACK_PROVIDER``; defaults to ``none``."""
     name = os.getenv("ASR_FALLBACK_PROVIDER", "").strip().lower() or DEFAULT_ASR_FALLBACK_PROVIDER
@@ -622,6 +644,7 @@ def _local_asr_model() -> Any:
     try:
         return Transcriber(
             model_name,
+            threads=asr_local_threads(),
             offline=True,
             vad_filter=vad_filter,
             vad_parameters=vad_params,

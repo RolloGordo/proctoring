@@ -1,0 +1,22 @@
+{
+  "id": "UNIT-DESKTOP",
+  "tipo": "Unitarias",
+  "comando": "npx vitest run --reporter=default --reporter=junit --outputFile.junit=../../docs/evidence/UNIT-DESKTOP/junit.xml",
+  "cwd": "apps/desktop",
+  "requiere": "ninguno",
+  "commit": "58e0379",
+  "rama": "feat/EN-038-hallazgos-agentes",
+  "fecha": "2026-12-11T04:08:42Z",
+  "duracion_s": 3.4,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 65,
+    "pasan": 65,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 0.3
+  }
+}

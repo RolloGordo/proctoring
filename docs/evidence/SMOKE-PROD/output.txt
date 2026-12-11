@@ -1,0 +1,69 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- $HOME\AppData\Local\uv\cache\builds-v0\.tmp33Zlkt\Scripts\python.exe
+rootdir: $REPO\tests
+plugins: anyio-4.16.0
+collecting ... collected 33 items
+
+humo/test_humo.py::test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me] PASSED [  3%]
+humo/test_humo.py::test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app] PASSED [  6%]
+humo/test_humo.py::test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [  9%]
+humo/test_humo.py::test_hu02_assets[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 12%]
+humo/test_humo.py::test_hu02_assets[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 15%]
+humo/test_humo.py::test_hu03_ruta_spa[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 18%]
+humo/test_humo.py::test_hu03_ruta_spa[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 21%]
+humo/test_humo.py::test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 24%]
+humo/test_humo.py::test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 27%]
+humo/test_humo.py::test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [ 30%]
+humo/test_humo.py::test_hu05_cors[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 33%]
+humo/test_humo.py::test_hu05_cors[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 36%]
+humo/test_humo.py::test_hu05_cors[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [ 39%]
+humo/test_humo.py::test_hu06_protegido_sin_token[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 42%]
+humo/test_humo.py::test_hu06_protegido_sin_token[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 45%]
+humo/test_humo.py::test_hu07_certificado[proctoring-upao.me] PASSED      [ 48%]
+humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.me] PASSED  [ 51%]
+humo/test_humo.py::test_hu07_certificado[proctoring-upao.app] PASSED     [ 54%]
+humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.app] PASSED [ 57%]
+humo/test_humo.py::test_hu07_certificado[web.86-48-18-81.sslip.io] PASSED [ 60%]
+humo/test_humo.py::test_hu07_certificado[api.86-48-18-81.sslip.io] PASSED [ 63%]
+humo/test_humo.py::test_hu08_http_a_https_y_hsts[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 66%]
+humo/test_humo.py::test_hu08_http_a_https_y_hsts[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 69%]
+humo/test_humo.py::test_hu09_supabase_auth PASSED                        [ 72%]
+humo/test_humo.py::test_hu10_supabase_rest_rls PASSED                    [ 75%]
+humo/test_humo.py::test_hu11_supabase_realtime PASSED                    [ 78%]
+humo/test_humo.py::test_hu12_replicas PASSED                             [ 81%]
+humo/test_humo.py::test_hu13_autoescalador PASSED                        [ 84%]
+humo/test_humo.py::test_hu14_worker_ia_y_redis PASSED                    [ 87%]
+humo/test_humo.py::test_hu15_recursos PASSED                             [ 90%]
+humo/test_humo.py::test_hu16_puertos_cerrados PASSED                     [ 93%]
+humo/test_humo.py::test_hu17_instalador_publicado PASSED                 [ 96%]
+humo/test_humo.py::test_hu18_navegador_real PASSED                       [100%]
+
+============================== warnings summary ===============================
+humo/test_humo.py::test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me]
+humo/test_humo.py::test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app]
+humo/test_humo.py::test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]
+  humo\test_humo.py:58: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(("web", "api"), DOMINIOS)
+
+humo/test_humo.py::test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me]
+humo/test_humo.py::test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app]
+humo/test_humo.py::test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]
+  humo\test_humo.py:91: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(("web", "api"), DOMINIOS)
+
+humo/test_humo.py::test_hu07_certificado[proctoring-upao.me]
+humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.me]
+humo/test_humo.py::test_hu07_certificado[proctoring-upao.app]
+humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.app]
+humo/test_humo.py::test_hu07_certificado[web.86-48-18-81.sslip.io]
+humo/test_humo.py::test_hu07_certificado[api.86-48-18-81.sslip.io]
+  humo\test_humo.py:121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize("host", [h for par in DOMINIOS for h in par])
+
+humo/test_humo.py::test_hu18_navegador_real
+  humo\test_humo.py:230: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_hu18_navegador_real(record_property: Any) -> None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: $REPO\docs\evidence\SMOKE-PROD\junit.xml -
+================= 33 passed, 13 warnings in 60.56s (0:01:00) ==================

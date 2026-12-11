@@ -35,7 +35,9 @@ export function FormularioCodigo({
     setBuscando(true)
     try {
       const examen = await api.joinExam(codigo, token)
-      navegar(`/examen/${examen.session_id}/sala`, { state: examen })
+      navegar(`/examen/${examen.session_id}/sala`, {
+        state: { ...examen, access_code: codigo.trim() }
+      })
     } catch (fallo) {
       setError(fallo instanceof Error ? fallo.message : 'No se pudo buscar el examen')
     } finally {

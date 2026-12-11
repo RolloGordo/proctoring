@@ -1,0 +1,474 @@
+{
+ "tipo": "Carga",
+ "archivo": "09-pruebas-carga",
+ "fecha": "02/12/2026",
+ "hw_sw": "Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.",
+ "descripcion": "Se mide si la plataforma soporta exámenes reales con muchos estudiantes a la vez sin perder rendimiento: usuarios virtuales que rinden el examen completo, como lo haría una persona, mientras se mide el tiempo de respuesta de cada operación, los errores y el uso de recursos de cada componente. Se evalúa:",
+ "que_se_prueba": [
+  "Tiempo de respuesta (mediana, p95, p99) de cada operación.",
+  "Tasa de errores.",
+  "El pico de entregas del último minuto.",
+  "Uso de CPU y memoria de la API, la base y los demás componentes.",
+  "Cómo cambia todo al pasar de 60 a 300 y a 1.000 estudiantes."
+ ],
+ "entorno_general": "Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.",
+ "escenarios": [
+  {
+   "n": 1,
+   "nombre": "60 estudiantes rindiendo a la vez",
+   "area": "Rendimiento y escalabilidad",
+   "rol": "Estudiantes y docentes simulados",
+   "severidad": 4,
+   "datos_entrada": "1 examen(es) de 60 estudiantes cada uno, con su docente: 61 usuarios virtuales en total.",
+   "entorno": "Cada estudiante virtual hace lo mismo que un estudiante real: entra con el código, se matricula, espera en la sala a que lo admitan, descarga las preguntas, guarda respuestas y manda señales cada 8 a 15 s, y entrega en el último minuto (el pico). Cada docente refresca la sala, admite y mira las alertas cada 5 s.",
+   "parametros": [
+    "Usuarios: 61",
+    "Ingreso: 10 usuarios por segundo",
+    "Duración del examen: 240 s más 60 s de margen de entrega",
+    "Réplicas de la API: 2",
+    "Presupuestos: p95 < 500 ms por operación, entrega < 1500 ms, errores < 1 %"
+   ],
+   "otros_modulos": "Toda la cadena: nginx → 2 réplicas de la API → PostgREST → PostgreSQL, Auth (JWKS) y Redis (límite de peticiones y cola).",
+   "condiciones": [
+    {
+     "condicion": "60 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "obtenido": "0 errores en 1.895 solicitudes (0.00 %)",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "obtenido": "280 ms (mediana 110 ms)",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "obtenido": "370 ms",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "obtenido": "340 ms",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "CPU máxima de las 2 réplicas de la API",
+     "esperado": "Por debajo de su techo (200 %)",
+     "obtenido": "133 % (media 24 %)",
+     "estado": "PASE",
+     "severidad": 2
+    }
+   ],
+   "resumen_resultados": "Se atendieron 1.895 solicitudes con 0 errores. La mediana fue de 110 ms y el p95 de 280 ms. Las operaciones más lentas en p95 fueron: examen: preguntas (380 ms); examen: guardar respuestas (370 ms); entrega (340 ms).",
+   "estado_final": "Todos los estudiantes virtuales entregaron; los exámenes quedan calificados en la base del entorno aislado.",
+   "capturas": [
+    {
+     "ruta": "examen-60-final-charts.png",
+     "titulo": "Locust · gráficos de solicitudes por segundo, tiempos de respuesta y usuarios (60 estudiantes)",
+     "fuente": "Interfaz web de Locust durante la prueba"
+    },
+    {
+     "ruta": "examen-60-final-statistics.png",
+     "titulo": "Locust · estadísticas por operación al terminar (60 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "examen-60-final-failures.png",
+     "titulo": "Locust · pestaña de fallas (60 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "examen-60-durante-charts.png",
+     "titulo": "Locust · gráficos a mitad de la prueba (60 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "examen-60-recursos.png",
+     "titulo": "CPU y memoria de cada contenedor durante la prueba (docker stats)"
+    }
+   ],
+   "metodo": "Prueba de carga con usuarios virtuales que siguen el comportamiento real (Locust), con presupuestos de tiempo y de errores definidos antes de la prueba, y medición de recursos por contenedor.",
+   "modulos": "loadtests/locustfile.py (usuarios Estudiante y Docente), loadtests/preparar.py (siembra), loadtests/recursos.py (docker stats).",
+   "hw_sw": "Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.",
+   "codigo_texto": "Los usuarios virtuales están en loadtests/locustfile.py; se muestran las clases Estudiante y Docente.",
+   "codigo": {
+    "archivo": "loadtests/locustfile.py",
+    "captura": "codigo-estudiante.png"
+   },
+   "procedimiento": "python preparar.py datos --examenes 1 --por-examen 60; locust -f locustfile.py -H http://localhost:8080 -u 61 -r 10 --autostart (interfaz web en el puerto 8089); python recursos.py en paralelo.",
+   "dependencias": [
+    "Entorno aislado arriba con las réplicas indicadas.",
+    "Cuentas y exámenes sembrados por preparar.py."
+   ],
+   "pasos": [
+    {
+     "datos": "60 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "CPU máxima de las 2 réplicas de la API",
+     "esperado": "Por debajo de su techo (200 %)",
+     "resultado": "PASE"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "nombre": "300 estudiantes rindiendo a la vez",
+   "area": "Rendimiento y escalabilidad",
+   "rol": "Estudiantes y docentes simulados",
+   "severidad": 4,
+   "datos_entrada": "5 examen(es) de 60 estudiantes cada uno, con su docente: 305 usuarios virtuales en total.",
+   "entorno": "Cada estudiante virtual hace lo mismo que un estudiante real: entra con el código, se matricula, espera en la sala a que lo admitan, descarga las preguntas, guarda respuestas y manda señales cada 8 a 15 s, y entrega en el último minuto (el pico). Cada docente refresca la sala, admite y mira las alertas cada 5 s.",
+   "parametros": [
+    "Usuarios: 305",
+    "Ingreso: 10 usuarios por segundo",
+    "Duración del examen: 240 s más 60 s de margen de entrega",
+    "Réplicas de la API: 2",
+    "Presupuestos: p95 < 500 ms por operación, entrega < 1500 ms, errores < 1 %"
+   ],
+   "otros_modulos": "Toda la cadena: nginx → 2 réplicas de la API → PostgREST → PostgreSQL, Auth (JWKS) y Redis (límite de peticiones y cola).",
+   "condiciones": [
+    {
+     "condicion": "300 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "obtenido": "0 errores en 9.498 solicitudes (0.00 %)",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "obtenido": "490 ms (mediana 130 ms)",
+     "estado": "PASE",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "obtenido": "680 ms",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "obtenido": "810 ms",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "CPU máxima de las 2 réplicas de la API",
+     "esperado": "Por debajo de su techo (200 %)",
+     "obtenido": "202 % (media 75 %)",
+     "estado": "OBSERVADO",
+     "severidad": 2
+    }
+   ],
+   "resumen_resultados": "Se atendieron 9.498 solicitudes con 0 errores. La mediana fue de 130 ms y el p95 de 490 ms. Las operaciones más lentas en p95 fueron: entrega (810 ms); examen: guardar respuestas (680 ms); examen: preguntas (520 ms).",
+   "estado_final": "Todos los estudiantes virtuales entregaron; los exámenes quedan calificados en la base del entorno aislado.",
+   "capturas": [
+    {
+     "ruta": "simultaneo-300-final-charts.png",
+     "titulo": "Locust · gráficos de solicitudes por segundo, tiempos de respuesta y usuarios (300 estudiantes)",
+     "fuente": "Interfaz web de Locust durante la prueba"
+    },
+    {
+     "ruta": "simultaneo-300-final-statistics.png",
+     "titulo": "Locust · estadísticas por operación al terminar (300 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-300-final-failures.png",
+     "titulo": "Locust · pestaña de fallas (300 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-300-durante-charts.png",
+     "titulo": "Locust · gráficos a mitad de la prueba (300 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-300-recursos.png",
+     "titulo": "CPU y memoria de cada contenedor durante la prueba (docker stats)"
+    }
+   ],
+   "metodo": "Prueba de carga con usuarios virtuales que siguen el comportamiento real (Locust), con presupuestos de tiempo y de errores definidos antes de la prueba, y medición de recursos por contenedor.",
+   "modulos": "loadtests/locustfile.py (usuarios Estudiante y Docente), loadtests/preparar.py (siembra), loadtests/recursos.py (docker stats).",
+   "hw_sw": "Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.",
+   "codigo_texto": "Los usuarios virtuales están en loadtests/locustfile.py; se muestran las clases Estudiante y Docente.",
+   "codigo": {
+    "archivo": "loadtests/locustfile.py",
+    "captura": "codigo-estudiante.png"
+   },
+   "procedimiento": "python preparar.py datos --examenes 5 --por-examen 60; locust -f locustfile.py -H http://localhost:8080 -u 305 -r 10 --autostart (interfaz web en el puerto 8089); python recursos.py en paralelo.",
+   "dependencias": [
+    "Entorno aislado arriba con las réplicas indicadas.",
+    "Cuentas y exámenes sembrados por preparar.py."
+   ],
+   "pasos": [
+    {
+     "datos": "300 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "resultado": "680 ms"
+    },
+    {
+     "datos": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "CPU máxima de las 2 réplicas de la API",
+     "esperado": "Por debajo de su techo (200 %)",
+     "resultado": "202 % (media 75 %)"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "nombre": "1020 estudiantes rindiendo a la vez",
+   "area": "Rendimiento y escalabilidad",
+   "rol": "Estudiantes y docentes simulados",
+   "severidad": 4,
+   "datos_entrada": "17 examen(es) de 60 estudiantes cada uno, con su docente: 1037 usuarios virtuales en total.",
+   "entorno": "Cada estudiante virtual hace lo mismo que un estudiante real: entra con el código, se matricula, espera en la sala a que lo admitan, descarga las preguntas, guarda respuestas y manda señales cada 8 a 15 s, y entrega en el último minuto (el pico). Cada docente refresca la sala, admite y mira las alertas cada 5 s.",
+   "parametros": [
+    "Usuarios: 1037",
+    "Ingreso: 20 usuarios por segundo",
+    "Duración del examen: 240 s más 60 s de margen de entrega",
+    "Réplicas de la API: 4",
+    "Presupuestos: p95 < 500 ms por operación, entrega < 1500 ms, errores < 1 %"
+   ],
+   "otros_modulos": "Toda la cadena: nginx → 4 réplicas de la API → PostgREST → PostgreSQL, Auth (JWKS) y Redis (límite de peticiones y cola).",
+   "condiciones": [
+    {
+     "condicion": "1020 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "obtenido": "4 errores en 25.257 solicitudes (0.02 %)",
+     "estado": "PASE",
+     "severidad": 4
+    },
+    {
+     "condicion": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "obtenido": "8700 ms (mediana 3400 ms)",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "obtenido": "10000 ms",
+     "estado": "OBSERVADO",
+     "severidad": 3
+    },
+    {
+     "condicion": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "obtenido": "9400 ms",
+     "estado": "OBSERVADO",
+     "severidad": 4
+    },
+    {
+     "condicion": "CPU máxima de las 4 réplicas de la API",
+     "esperado": "Por debajo de su techo (400 %)",
+     "obtenido": "301 % (media 150 %)",
+     "estado": "PASE",
+     "severidad": 2
+    }
+   ],
+   "resumen_resultados": "Se atendieron 25.257 solicitudes con 4 errores. La mediana fue de 3400 ms y el p95 de 8700 ms. Las operaciones más lentas en p95 fueron: examen: guardar respuestas (10000 ms); entrega (9400 ms); examen: preguntas (8100 ms).",
+   "estado_final": "Todos los estudiantes virtuales entregaron; los exámenes quedan calificados en la base del entorno aislado.",
+   "capturas": [
+    {
+     "ruta": "simultaneo-1000-final-charts.png",
+     "titulo": "Locust · gráficos de solicitudes por segundo, tiempos de respuesta y usuarios (1020 estudiantes)",
+     "fuente": "Interfaz web de Locust durante la prueba"
+    },
+    {
+     "ruta": "simultaneo-1000-final-statistics.png",
+     "titulo": "Locust · estadísticas por operación al terminar (1020 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-1000-final-failures.png",
+     "titulo": "Locust · pestaña de fallas (1020 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-1000-durante-charts.png",
+     "titulo": "Locust · gráficos a mitad de la prueba (1020 estudiantes)",
+     "fuente": "Interfaz web de Locust"
+    },
+    {
+     "ruta": "simultaneo-1000-recursos.png",
+     "titulo": "CPU y memoria de cada contenedor durante la prueba (docker stats)"
+    }
+   ],
+   "metodo": "Prueba de carga con usuarios virtuales que siguen el comportamiento real (Locust), con presupuestos de tiempo y de errores definidos antes de la prueba, y medición de recursos por contenedor.",
+   "modulos": "loadtests/locustfile.py (usuarios Estudiante y Docente), loadtests/preparar.py (siembra), loadtests/recursos.py (docker stats).",
+   "hw_sw": "Servidor de pruebas: VPS Contabo (6 vCPU, 12 GB RAM, Ubuntu 24.04). Entorno aislado: Supabase local, réplicas de la API (1 CPU y 512 MB cada una; 2 para 60 y 300 estudiantes, 4 para 1.000) detrás de nginx, Redis. Generador de carga: Locust 2 con su interfaz web, en el mismo servidor. Producción siguió en línea durante la prueba, en el mismo VPS.",
+   "codigo_texto": "Los usuarios virtuales están en loadtests/locustfile.py; se muestran las clases Estudiante y Docente.",
+   "codigo": {
+    "archivo": "loadtests/locustfile.py",
+    "captura": "codigo-estudiante.png"
+   },
+   "procedimiento": "python preparar.py datos --examenes 17 --por-examen 60; locust -f locustfile.py -H http://localhost:8080 -u 1037 -r 20 --autostart (interfaz web en el puerto 8089); python recursos.py en paralelo.",
+   "dependencias": [
+    "Entorno aislado arriba con las réplicas indicadas.",
+    "Cuentas y exámenes sembrados por preparar.py."
+   ],
+   "pasos": [
+    {
+     "datos": "1020 estudiantes rinden un examen completo (ingreso, sala de espera, respuestas, señales, entrega) con su docente",
+     "esperado": "Errores < 1 %",
+     "resultado": "PASE"
+    },
+    {
+     "datos": "Percentil 95 de todas las operaciones",
+     "esperado": "< 500 ms",
+     "resultado": "8700 ms (mediana 3400 ms)"
+    },
+    {
+     "datos": "Percentil 95 de guardar una respuesta",
+     "esperado": "< 500 ms",
+     "resultado": "10000 ms"
+    },
+    {
+     "datos": "Percentil 95 de entregar el examen (todos en el último minuto)",
+     "esperado": "< 1500 ms",
+     "resultado": "9400 ms"
+    },
+    {
+     "datos": "CPU máxima de las 4 réplicas de la API",
+     "esperado": "Por debajo de su techo (400 %)",
+     "resultado": "PASE"
+    }
+   ]
+  }
+ ],
+ "listado_tecnico": {
+  "archivos": "loadtests/locustfile.py, loadtests/preparar.py, loadtests/recursos.py, loadtests/docker-compose.carga.yml, loadtests/nginx.conf, pruebas/evidencias/ev_carga.py.",
+  "bibliotecas": [
+   "Locust 2 (usuarios virtuales e interfaz web)",
+   "Docker y docker stats",
+   "nginx (balanceador least_conn)",
+   "Supabase local",
+   "matplotlib (gráficos)"
+  ],
+  "errores": [
+   "300 estudiantes rindiendo a la vez: Percentil 95 de guardar una respuesta → 680 ms",
+   "300 estudiantes rindiendo a la vez: CPU máxima de las 2 réplicas de la API → 202 % (media 75 %)",
+   "1020 estudiantes rindiendo a la vez: Percentil 95 de todas las operaciones → 8700 ms (mediana 3400 ms)",
+   "1020 estudiantes rindiendo a la vez: Percentil 95 de guardar una respuesta → 10000 ms",
+   "1020 estudiantes rindiendo a la vez: Percentil 95 de entregar el examen (todos en el último minuto) → 9400 ms"
+  ],
+  "notas": [
+   "La prueba corre en el mismo VPS que producción; los números son conservadores porque producción y el generador de carga comparten la CPU.",
+   "Para más de unos 300 estudiantes con buen tiempo de respuesta hace falta un segundo nodo, no más réplicas en el mismo servidor (ADR-0011)."
+  ]
+ },
+ "metricas": [
+  {
+   "metrica": "60 estudiantes · errores",
+   "valor": "0 de 1.895",
+   "meta": "< 1 %",
+   "evaluacion": "Cumple"
+  },
+  {
+   "metrica": "60 estudiantes · p95 de todas las operaciones",
+   "valor": "280 ms",
+   "meta": "< 500 ms",
+   "evaluacion": "Cumple"
+  },
+  {
+   "metrica": "60 estudiantes · solicitudes por segundo (media)",
+   "valor": "5,1",
+   "meta": "—",
+   "evaluacion": "—"
+  },
+  {
+   "metrica": "300 estudiantes · errores",
+   "valor": "0 de 9.498",
+   "meta": "< 1 %",
+   "evaluacion": "Cumple"
+  },
+  {
+   "metrica": "300 estudiantes · p95 de todas las operaciones",
+   "valor": "490 ms",
+   "meta": "< 500 ms",
+   "evaluacion": "Cumple"
+  },
+  {
+   "metrica": "300 estudiantes · solicitudes por segundo (media)",
+   "valor": "23,8",
+   "meta": "—",
+   "evaluacion": "—"
+  },
+  {
+   "metrica": "1020 estudiantes · errores",
+   "valor": "4 de 25.257",
+   "meta": "< 1 %",
+   "evaluacion": "Cumple"
+  },
+  {
+   "metrica": "1020 estudiantes · p95 de todas las operaciones",
+   "valor": "8700 ms",
+   "meta": "< 500 ms",
+   "evaluacion": "No cumple"
+  },
+  {
+   "metrica": "1020 estudiantes · solicitudes por segundo (media)",
+   "valor": "60,1",
+   "meta": "—",
+   "evaluacion": "—"
+  }
+ ],
+ "graficos": [
+  {
+   "ruta": "g-escala.png",
+   "titulo": "Tiempo de respuesta según el número de estudiantes"
+  },
+  {
+   "ruta": "g-p95.png",
+   "titulo": "Percentil 95 por operación en cada corrida, frente al presupuesto de 500 ms"
+  },
+  {
+   "ruta": "g-cpu.png",
+   "titulo": "Uso máximo de CPU por componente en cada corrida"
+  }
+ ]
+}

@@ -19,6 +19,7 @@ from proctoring_api.adapters.inbound.http.rate_limit import (
     VentanaRedis,
 )
 from proctoring_api.adapters.inbound.http.routers import (
+    accounts,
     ai,
     answers,
     banks,
@@ -33,6 +34,7 @@ from proctoring_api.adapters.inbound.http.routers import (
 )
 from proctoring_api.adapters.inbound.qti.package import parse_upload
 from proctoring_api.adapters.outbound.clock import SystemClock
+from proctoring_api.adapters.outbound.hmac_attestation import HmacDesktopAttestation
 from proctoring_api.adapters.outbound.memory.alert_repository import InMemoryAlertRepository
 from proctoring_api.adapters.outbound.memory.answer_repository import InMemoryAnswerRepository
 from proctoring_api.adapters.outbound.memory.audio_analysis_repository import (
@@ -77,6 +79,7 @@ from proctoring_api.application.ports.profile_repository import ProfileRepositor
 from proctoring_api.application.ports.question_bank_repository import QuestionBankRepository
 from proctoring_api.application.ports.question_repository import QuestionRepository
 from proctoring_api.application.ports.reference_face_repository import ReferenceFaceRepository
+from proctoring_api.application.ports.risk_score_repository import RiskScoreRepository
 from proctoring_api.application.use_cases.ai_jobs import (
     GetAudioJob,
     GetFaceJob,
@@ -101,6 +104,10 @@ from proctoring_api.application.use_cases.edit_exam_session import (
 from proctoring_api.application.use_cases.edit_questions import (
     DeleteQuestion,
     UpdateQuestion,
+)
+from proctoring_api.application.use_cases.grade_answers import (
+    GradeEssayAnswer,
+    ListSubmissionAnswers,
 )
 from proctoring_api.application.use_cases.identify_user import IdentifyUser
 from proctoring_api.application.use_cases.import_qti import ImportQtiIntoBank
@@ -132,6 +139,7 @@ from proctoring_api.application.use_cases.manage_courses import (
     ListCourseMembers,
     ListMyCourses,
     ListTeacherCourses,
+    UnenrollStudentFromCourse,
 )
 from proctoring_api.application.use_cases.manage_enrollment import (
     EnrollInExam,
@@ -147,6 +155,7 @@ from proctoring_api.application.use_cases.manage_questions import (
     SessionBankQuestionSelection,
 )
 from proctoring_api.application.use_cases.read_evidence import CreateEvidenceReadUrl
+from proctoring_api.application.use_cases.register_account import RegisterAccount
 from proctoring_api.application.use_cases.register_event import RegisterEvent
 from proctoring_api.application.use_cases.review_case import (
     GetMyDecision,
@@ -154,6 +163,10 @@ from proctoring_api.application.use_cases.review_case import (
     ListSessionRisk,
     RecordDecision,
     ReviewStudentCase,
+)
+from proctoring_api.application.use_cases.supervision_heartbeat import (
+    RecordHeartbeat,
+    SupervisionWatch,
 )
 from proctoring_api.config import ENVS_WITHOUT_AUTH, Settings
 from proctoring_api.domain.evidence import EvidenceKind
@@ -233,6 +246,43 @@ def _build_profile_repository(settings: Settings, client: object | None) -> Prof
         return SupabaseProfileRepository(client)
 
     return InMemoryProfileRepository()
+
+
+def _build_account_registry(
+    settings: Settings, client: object | None, profiles: ProfileRepository
+) -> object:
+    """Dónde se crean las cuentas: Supabase Auth, o memoria en desarrollo y pruebas."""
+    if settings.event_repository == "supabase":
+        from supabase import Client
+
+        from proctoring_api.adapters.outbound.supabase.account_registry import (
+            SupabaseAccountRegistry,
+        )
+
+        assert isinstance(client, Client)
+        return SupabaseAccountRegistry(client)
+    from proctoring_api.adapters.outbound.memory.account_registry import InMemoryAccountRegistry
+
+    return InMemoryAccountRegistry(
+        profiles if isinstance(profiles, InMemoryProfileRepository) else None
+    )
+
+
+def _build_risk_score_repository(settings: Settings, client: object | None) -> RiskScoreRepository:
+    if settings.event_repository == "supabase":
+        from supabase import Client
+
+        from proctoring_api.adapters.outbound.supabase.risk_score_repository import (
+            SupabaseRiskScoreRepository,
+        )
+
+        assert isinstance(client, Client)
+        return SupabaseRiskScoreRepository(client)
+    from proctoring_api.adapters.outbound.memory.risk_score_repository import (
+        InMemoryRiskScoreRepository,
+    )
+
+    return InMemoryRiskScoreRepository()
 
 
 def _build_question_repository(settings: Settings, client: object | None) -> QuestionRepository:
@@ -416,6 +466,15 @@ def _build_job_queue(settings: Settings) -> JobQueue:
     return InMemoryJobQueue()
 
 
+def _sujeto_verificado(app: FastAPI, token: str) -> str | None:
+    """El usuario de un token con firma válida, para el límite de peticiones."""
+    identify = getattr(app.state, "identify_user", None)
+    if identify is None:
+        return None
+    sujeto = identify.verified_subject(token)
+    return str(sujeto) if sujeto is not None else None
+
+
 def _build_identify_user(settings: Settings, profiles: ProfileRepository) -> IdentifyUser | None:
     """`None` significa autenticacion desactivada.
 
@@ -506,6 +565,8 @@ def create_app(
             RateLimitMiddleware,
             ventana=_build_rate_limit_window(settings),
             proxies_de_confianza=settings.trusted_proxies.split(","),
+            # Se resuelve al llamar: `identify_user` se arma más abajo.
+            verificar_sujeto=lambda token: _sujeto_verificado(app, token),
         )
 
     app.add_middleware(
@@ -545,8 +606,11 @@ def create_app(
     app.state.alert_repository = alert_repository
     app.state.session_repository = session_repository
     app.state.profile_repository = profile_repository
+    app.state.account_registry = _build_account_registry(settings, client, profile_repository)
+    app.state.register_account = RegisterAccount(app.state.account_registry)
     app.state.job_queue = job_queue
     app.state.identify_user = identify_user or _build_identify_user(settings, profile_repository)
+    risk_score_repository = _build_risk_score_repository(settings, client)
     app.state.register_event = RegisterEvent(
         event_repository,
         job_queue,
@@ -562,11 +626,12 @@ def create_app(
         session_repository,
         # Para exigir que quien reporta este matriculado en ese examen (SEC-07).
         participant_repository,
+        risk_score_repository,
     )
     app.state.list_session_events = ListSessionEvents(event_repository, session_repository)
     app.state.list_session_alerts = ListSessionAlerts(alert_repository, session_repository)
     app.state.create_exam_session = CreateExamSession(
-        session_repository, settings.dev_teacher_id, course_repository
+        session_repository, settings.dev_teacher_id, course_repository, clock
     )
     app.state.course_repository = course_repository
     app.state.decision_repository = decision_repository
@@ -608,6 +673,20 @@ def create_app(
     app.state.request_identity_check = RequestIdentityCheck(
         participant_repository, reference_face_repository, job_queue, settings.dev_student_id
     )
+    app.state.submission_answers = ListSubmissionAnswers(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
+    app.state.grade_essay = GradeEssayAnswer(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
     app.state.review_case = ReviewStudentCase(
         event_repository,
         alert_repository,
@@ -645,6 +724,7 @@ def create_app(
     )
     app.state.set_course_cover = SetCourseCover(course_repository, course_covers)
     app.state.enroll_student = EnrollStudentInCourse(course_repository, profile_repository, clock)
+    app.state.unenroll_student = UnenrollStudentFromCourse(course_repository)
     app.state.list_course_members = ListCourseMembers(course_repository, profile_repository)
     app.state.list_my_courses = ListMyCourses(
         course_repository, session_repository, settings.dev_student_id, course_covers
@@ -679,7 +759,12 @@ def create_app(
     )
     app.state.bank_repository = bank_repository
     app.state.update_session = UpdateExamSession(
-        session_repository, participant_repository, course_repository
+        session_repository,
+        participant_repository,
+        course_repository,
+        clock,
+        question_repository,
+        bank_repository,
     )
     app.state.cancel_session = CancelExamSession(session_repository, clock)
     app.state.delete_session = DeleteExamSession(session_repository, participant_repository)
@@ -705,11 +790,23 @@ def create_app(
     app.state.list_session_banks = ListSessionBanks(bank_repository, session_repository)
     app.state.participant_repository = participant_repository
     app.state.answer_repository = answer_repository
+    app.state.record_heartbeat = RecordHeartbeat(
+        participant_repository,
+        clock,
+        HmacDesktopAttestation(settings.desktop_attestation_key),
+        settings.dev_student_id,
+    )
+    supervision_watch = SupervisionWatch(
+        participant_repository,
+        clock,
+        app.state.register_event,
+        required=settings.supervision_heartbeat_required,
+    )
     app.state.enroll_in_exam = EnrollInExam(
         participant_repository, session_repository, clock, settings.dev_student_id
     )
     app.state.list_participants = ListSessionParticipantsWithNames(
-        participant_repository, session_repository, profile_repository
+        participant_repository, session_repository, profile_repository, supervision_watch
     )
     app.state.review_identity = ReviewParticipantIdentity(
         participant_repository,
@@ -726,6 +823,8 @@ def create_app(
         answer_repository,
         session_repository,
         bank_repository,
+        event_repository,
+        risk_score_repository,
     )
     app.state.list_my_exams = ListMyExams(
         participant_repository,
@@ -733,6 +832,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         question_repository,
+        answer_repository,
     )
     app.state.save_answers = SaveAnswers(
         answer_repository,
@@ -742,6 +842,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         bank_repository,
+        supervision_watch,
     )
     app.state.list_my_answers = ListMyAnswers(
         answer_repository, participant_repository, settings.dev_student_id
@@ -752,7 +853,7 @@ def create_app(
         EvidenceKind.REFERENCE_FACE: settings.supabase_reference_faces_bucket,
     }
     app.state.create_evidence_upload_url = CreateEvidenceUploadUrl(
-        evidence_storage, buckets, session_repository
+        evidence_storage, buckets, session_repository, participant_repository
     )
     app.state.evidence_read_url = CreateEvidenceReadUrl(
         evidence_storage, buckets, session_repository
@@ -760,6 +861,7 @@ def create_app(
 
     register_error_handlers(app)
     app.include_router(health.router)
+    app.include_router(accounts.router)
     app.include_router(events.router)
     app.include_router(evidence.router)
     app.include_router(sessions.router)

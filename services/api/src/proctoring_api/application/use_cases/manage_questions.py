@@ -31,6 +31,7 @@ from proctoring_api.domain.question import (
     Question,
     QuestionType,
 )
+from proctoring_api.domain.question_bank import shuffle_options
 from proctoring_api.domain.user import AuthenticatedUser
 
 #: Tope por sesion. No es arbitrario: cada pregunta y sus opciones viajan al
@@ -326,7 +327,20 @@ class GetExamQuestions:
         # consentido, tener la identidad resuelta y no haber entregado.
         ensure_can_take_exam(self._participants, session_id, actor, self._dev_student_id)
 
-        return [pregunta.for_student() for pregunta in self._para(sesion, actor)]
+        preguntas = [pregunta.for_student() for pregunta in self._para(sesion, actor)]
+        if not sesion.shuffle_options:
+            return preguntas
+        semilla = self._semilla(sesion, actor)
+        return [shuffle_options(p, session_id=sesion.id, participant_id=semilla) for p in preguntas]
+
+    def _semilla(self, sesion: ExamSession, actor: AuthenticatedUser | None) -> UUID:
+        """La matrícula si existe (como el sorteo de preguntas), si no el estudiante."""
+        estudiante = actor.id if actor is not None else self._dev_student_id
+        if self._participants is not None:
+            participante = self._participants.find(sesion.id, estudiante)
+            if participante is not None:
+                return participante.id
+        return estudiante
 
     def _para(self, sesion: ExamSession, actor: AuthenticatedUser | None) -> Sequence[Question]:
         """Las preguntas que le tocan a este estudiante.
@@ -348,9 +362,6 @@ class GetExamQuestions:
         if participante is None:
             # Sin matrícula no se llega aquí (lo impide `ensure_can_take_exam`),
             # salvo en el modo sin autenticación sin repositorio de matrículas.
-            bancos = self._banks.list_session_banks(sesion.id) if self._banks is not None else []
-            if not bancos:
-                return self._questions.list_by_session(sesion.id)
             estudiante_id = actor.id if actor is not None else self._dev_student_id
             return questions_for(sesion, estudiante_id, self._questions, self._banks)
 

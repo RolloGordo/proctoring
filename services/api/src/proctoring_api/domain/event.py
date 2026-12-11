@@ -17,6 +17,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from proctoring_api.domain.errors import InvalidEventError
+from proctoring_api.domain.evidence import path_belongs_to
 
 #: Longitud maxima de la ruta de evidencia (coincide con el contrato compartido).
 MAX_EVIDENCE_PATH_LENGTH = 512
@@ -47,6 +48,14 @@ class EventType(StrEnum):
     PROHIBITED_OBJECT = "prohibited_object"
     FRAMING_LOST = "framing_lost"
     IDENTITY_CHECK = "identity_check"
+    #: La registra la **API**, no un cliente: dejaron de llegar los latidos de la
+    #: app de escritorio (hallazgos AT-19 y AT-20). Ver `SessionParticipant.supervision_gap`.
+    SUPERVISION_LOST = "supervision_lost"
+
+
+#: Tipos que solo registra el servidor. Un cliente que los mande se rechaza:
+#: no tiene sentido que alguien informe de que su propia supervisión se cortó.
+SERVER_ONLY_EVENTS: frozenset[EventType] = frozenset({EventType.SUPERVISION_LOST})
 
 
 #: Eventos que no significan nada sin saber en que pregunta estaba el estudiante.
@@ -120,6 +129,14 @@ class ProctoringEvent:
             if len(evidence_path) > MAX_EVIDENCE_PATH_LENGTH:
                 raise InvalidEventError(
                     f"evidence_path supera los {MAX_EVIDENCE_PATH_LENGTH} caracteres"
+                )
+            # AS-H05: la ruta llega en el cuerpo y el cliente puede escribir cualquiera.
+            # Sin esto, un evento quedaba apuntando a la captura de otro examen u otro
+            # estudiante (la lectura sí se validaba, pero el dato ya estaba guardado).
+            if not path_belongs_to(evidence_path, student_id=student_id, session_id=session_id):
+                raise InvalidEventError(
+                    "evidence_path no pertenece a este examen y estudiante; usa la ruta "
+                    "que devuelve /api/v1/evidence/upload-url"
                 )
 
         return cls(

@@ -213,6 +213,15 @@ export function Participantes() {
                     >
                       {ESTADOS[participante.verification_status].nombre}
                     </span>
+                    {participante.supervision_lost_at && !participante.submitted_at && (
+                      // AT-19/AT-20: la app dejó de latir mientras podía rendir.
+                      <span
+                        className="severidad severidad-high"
+                        title={`Sin señales de la aplicación desde las ${soloHora(participante.supervision_lost_at)}`}
+                      >
+                        Sin señales de la app
+                      </span>
+                    )}
                   </td>
                   <td className="hora">
                     {participante.consent_at ? soloHora(participante.consent_at) : '—'}
@@ -246,6 +255,7 @@ export function Participantes() {
                           className="boton boton-texto"
                           disabled={mirando === participante.student_id}
                           onClick={() => setMirando(participante.student_id)}
+                          aria-label={`Ver la cámara de ${nombreVisible(participante)}`}
                         >
                           {mirando === participante.student_id ? 'Mirando' : 'Ver cámara'}
                         </button>
@@ -259,6 +269,7 @@ export function Participantes() {
                           className="boton boton-secundario"
                           disabled={revisando === participante.student_id}
                           onClick={() => void revisar(participante.student_id, true)}
+                          aria-label={`Admitir a ${nombreVisible(participante)}`}
                         >
                           Admitir
                         </button>
@@ -267,6 +278,7 @@ export function Participantes() {
                           className="boton boton-texto"
                           disabled={revisando === participante.student_id}
                           onClick={() => void revisar(participante.student_id, false)}
+                          aria-label={`Rechazar a ${nombreVisible(participante)}`}
                         >
                           Rechazar
                         </button>
@@ -289,6 +301,15 @@ export function Participantes() {
 }
 
 /** El nombre con el que se rotula la cámara. */
+/**
+ * Cómo se nombra al estudiante en los botones de su fila. Sin esto todos se
+ * anunciaban «Admitir» y «Rechazar», y un lector de pantalla no distinguía de
+ * quién era cada uno fuera del contexto de la fila (hallazgo AD-10).
+ */
+function nombreVisible(participante: Participant): string {
+  return participante.student_name ?? participante.student_email ?? participante.student_id.slice(0, 8)
+}
+
 function nombreDe(participantes: Participant[] | undefined, studentId: string): string | undefined {
   return (participantes ?? []).find((p) => p.student_id === studentId)?.student_name ?? undefined
 }

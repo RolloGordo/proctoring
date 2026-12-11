@@ -46,7 +46,7 @@ def test_demo_uses_manifest_reference_and_preserves_original_result(tmp_path, mo
     original.write_bytes(b"original evidence")
 
     class FakeTranscriber:
-        def __init__(self, model, offline):
+        def __init__(self, model, offline, threads=4, **_):
             assert model == "base"
             assert offline is True
 

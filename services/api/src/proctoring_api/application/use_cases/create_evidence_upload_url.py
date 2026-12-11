@@ -7,6 +7,7 @@ from uuid import UUID
 
 from proctoring_api.application.ports.evidence_storage import EvidenceStorage, SignedUpload
 from proctoring_api.application.ports.exam_session_repository import ExamSessionRepository
+from proctoring_api.application.ports.participant_repository import ParticipantRepository
 from proctoring_api.domain.errors import AuthorizationError
 from proctoring_api.domain.event import EventType
 from proctoring_api.domain.evidence import (
@@ -41,10 +42,12 @@ class CreateEvidenceUploadUrl:
         storage: EvidenceStorage,
         buckets: dict[EvidenceKind, str],
         sessions: ExamSessionRepository | None = None,
+        participants: ParticipantRepository | None = None,
     ) -> None:
         self._storage = storage
         self._buckets = buckets
         self._sessions = sessions
+        self._participants = participants
 
     def execute(
         self, request: EvidenceUploadRequest, *, actor: AuthenticatedUser | None = None
@@ -60,6 +63,14 @@ class CreateEvidenceUploadUrl:
         """
         if actor is not None:
             self._authorize(request, actor)
+            # Solo quien está matriculado en ese examen (hallazgo AS-H03): antes
+            # cualquier estudiante conseguía permiso de escritura en la carpeta
+            # de un examen ajeno, con solo conocer su id.
+            if (
+                self._participants is not None
+                and self._participants.find(request.session_id, actor.id) is None
+            ):
+                raise AuthorizationError("No estas matriculado en este examen")
 
         # La captura de pantalla se toma *antes* de mandar el evento. Si solo se
         # rechazara el evento, la imagen de la pantalla del estudiante quedaria

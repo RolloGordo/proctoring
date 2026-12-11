@@ -1,0 +1,194 @@
+{
+  "fecha": "2026-12-10T18:24:06.407923+00:00",
+  "corridas": [
+    {
+      "escenario": "una-replica-de-la-api",
+      "repeticion": 1,
+      "victimas": [
+        "carga-api-1"
+      ],
+      "recuperacion_s": 0.69,
+      "peticiones": 48,
+      "fallidas": 0,
+      "corte_visible_s": 0.0
+    },
+    {
+      "escenario": "todas-las-replicas",
+      "repeticion": 1,
+      "victimas": [
+        "carga-api-1",
+        "carga-api-2"
+      ],
+      "recuperacion_s": 13.95,
+      "peticiones": 157,
+      "fallidas": 102,
+      "corte_visible_s": 12.88,
+      "codigos": [
+        "502",
+        "ReadTimeout"
+      ]
+    },
+    {
+      "escenario": "redis",
+      "repeticion": 1,
+      "victimas": [
+        "carga-redis-1"
+      ],
+      "recuperacion_s": 1.04,
+      "peticiones": 59,
+      "fallidas": 0,
+      "corte_visible_s": 0.0
+    },
+    {
+      "escenario": "una-replica-de-la-api",
+      "repeticion": 2,
+      "victimas": [
+        "carga-api-1"
+      ],
+      "recuperacion_s": 2.35,
+      "peticiones": 52,
+      "fallidas": 1,
+      "corte_visible_s": 0.1,
+      "codigos": [
+        "ReadTimeout"
+      ]
+    },
+    {
+      "escenario": "todas-las-replicas",
+      "repeticion": 2,
+      "victimas": [
+        "carga-api-1",
+        "carga-api-2"
+      ],
+      "recuperacion_s": 13.61,
+      "peticiones": 161,
+      "fallidas": 106,
+      "corte_visible_s": 12.78,
+      "codigos": [
+        "502",
+        "ReadTimeout"
+      ]
+    },
+    {
+      "escenario": "redis",
+      "repeticion": 2,
+      "victimas": [
+        "carga-redis-1"
+      ],
+      "recuperacion_s": 0.82,
+      "peticiones": 58,
+      "fallidas": 0,
+      "corte_visible_s": 0.0
+    },
+    {
+      "escenario": "una-replica-de-la-api",
+      "repeticion": 3,
+      "victimas": [
+        "carga-api-1"
+      ],
+      "recuperacion_s": 2.07,
+      "peticiones": 47,
+      "fallidas": 1,
+      "corte_visible_s": 0.1,
+      "codigos": [
+        "ReadTimeout"
+      ]
+    },
+    {
+      "escenario": "todas-las-replicas",
+      "repeticion": 3,
+      "victimas": [
+        "carga-api-1",
+        "carga-api-2"
+      ],
+      "recuperacion_s": 12.79,
+      "peticiones": 165,
+      "fallidas": 111,
+      "corte_visible_s": 12.18,
+      "codigos": [
+        "502"
+      ]
+    },
+    {
+      "escenario": "redis",
+      "repeticion": 3,
+      "victimas": [
+        "carga-redis-1"
+      ],
+      "recuperacion_s": 0.89,
+      "peticiones": 59,
+      "fallidas": 0,
+      "corte_visible_s": 0.0
+    }
+  ],
+  "mttr": {
+    "una-replica-de-la-api": {
+      "n": 3,
+      "mttr_s": 1.7,
+      "peor_s": 2.35,
+      "sin_recuperar": 0,
+      "fallidas_media": 0.7,
+      "corte_visible_media_s": 0.07
+    },
+    "todas-las-replicas": {
+      "n": 3,
+      "mttr_s": 13.45,
+      "peor_s": 13.95,
+      "sin_recuperar": 0,
+      "fallidas_media": 106.3,
+      "corte_visible_media_s": 12.61
+    },
+    "redis": {
+      "n": 3,
+      "mttr_s": 0.92,
+      "peor_s": 1.04,
+      "sin_recuperar": 0,
+      "fallidas_media": 0.0,
+      "corte_visible_media_s": 0.0
+    }
+  },
+  "mtbf": {
+    "ai-worker-rrcohr": {
+      "observado_desde": "2026-11-11T05:25:51+00:00",
+      "horas_observadas": 709.0,
+      "tareas_en_historial": 10,
+      "corriendo": 2,
+      "fallos": [
+        {
+          "estado": "Failed 2 weeks ago",
+          "error": "\"task: non-zero exit (1)\""
+        }
+      ],
+      "mtbf_h": 709.0,
+      "mtbf_cota_inferior_h": null
+    },
+    "api-m4kgbc": {
+      "observado_desde": "2026-11-11T05:08:27+00:00",
+      "horas_observadas": 709.3,
+      "tareas_en_historial": 14,
+      "corriendo": 2,
+      "fallos": [],
+      "mtbf_h": null,
+      "mtbf_cota_inferior_h": 709.3
+    },
+    "redis-60aco2": {
+      "observado_desde": "2026-11-11T05:07:03+00:00",
+      "horas_observadas": 709.3,
+      "tareas_en_historial": 5,
+      "corriendo": 1,
+      "fallos": [],
+      "mtbf_h": null,
+      "mtbf_cota_inferior_h": 709.3
+    },
+    "web-5gzl1w": {
+      "observado_desde": "2026-11-15T00:03:24+00:00",
+      "horas_observadas": 618.3,
+      "tareas_en_historial": 10,
+      "corriendo": 2,
+      "fallos": [],
+      "mtbf_h": null,
+      "mtbf_cota_inferior_h": 618.3
+    }
+  },
+  "disponibilidad_estimada": "99.9995 %"
+}

@@ -83,7 +83,8 @@ class TestConLaOpcion:
         empezado = crear(
             authed_client,
             reveal_code_at_start=True,
-            starts_at=(NOW - timedelta(minutes=30)).isoformat(),
+            # Dentro del margen de 5 min que se da para programar un examen «para ya».
+            starts_at=(NOW - timedelta(minutes=3)).isoformat(),
         )
 
         assert empezado["access_code"]

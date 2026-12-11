@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,señal: prohibited_object,HTTPError('502 Server Error: Bad Gateway for url: señal: prohibited_object'),1,2026-12-11T00:33:21Z,2026-12-11T00:33:21Z
+GET,docente: sala de espera,HTTPError('500 Server Error: Internal Server Error for url: docente: sala de espera'),36,2026-12-11T00:32:02Z,2026-12-11T00:34:13Z

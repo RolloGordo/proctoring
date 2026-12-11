@@ -9,6 +9,7 @@ import {
   sinCorrectaHuerfana,
   type OpcionEditable
 } from '../lib/preguntas'
+import { cantidad, puntos } from '../lib/formato'
 
 /**
  * El editor de una pregunta y la lista de las que ya hay.
@@ -238,9 +239,9 @@ export function ListaPreguntas({
 
       <p className="preguntas-conteo" aria-live="polite">
         {filtradas.length === preguntas.length
-          ? `${preguntas.length} preguntas`
-          : `${filtradas.length} de ${preguntas.length} preguntas`}
-        {filtradas.length > 0 && ` · mostrando ${inicio + 1}–${inicio + visibles.length}`}
+          ? cantidad(preguntas.length, 'pregunta')
+          : `${filtradas.length} de ${cantidad(preguntas.length, 'pregunta')}`}
+        {filtradas.length > visibles.length && ` · mostrando ${inicio + 1}–${inicio + visibles.length}`}
       </p>
 
       {filtradas.length === 0 ? (
@@ -266,7 +267,7 @@ export function ListaPreguntas({
                       <h4>{nombreDeTipo(pregunta.question_type)}</h4>
                       <p>{pregunta.statement}</p>
                     </div>
-                    <span className="pregunta-puntos">{pregunta.points} pts</span>
+                    <span className="pregunta-puntos">{puntos(pregunta.points)}</span>
                   </summary>
                   <div className="tarjeta-cuerpo pregunta-detalle">
                     {pregunta.options.length > 0 && (

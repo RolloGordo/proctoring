@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="65" failures="0" errors="0" time="0.3251923">
+    <testsuite name="src/main/actualizaciones.test.ts" timestamp="2026-12-11T04:08:42.155Z" hostname="DESKTOP-28P7FLC" tests="12" failures="0" errors="0" skipped="0" time="0.008984">
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; reconoce una posterior" time="0.0025951">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; la misma versión no es más nueva" time="0.0002427">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; una anterior no es más nueva" time="0.000216">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; compara números, no texto" time="0.0002321">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; acepta la v de la etiqueta y las versiones cortas" time="0.0002245">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="comparar versiones &gt; una versión que no se entiende no avisa" time="0.0002712">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="consultar la última publicación &gt; lee la etiqueta y la página" time="0.0011552">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="consultar la última publicación &gt; sin publicaciones devuelve null en vez de fallar" time="0.0003296">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="consultar la última publicación &gt; si GitHub no responde, tampoco falla" time="0.0004161">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="decidir si avisar &gt; avisa cuando la publicada es posterior" time="0.0004831">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="decidir si avisar &gt; no avisa con la misma versión instalada" time="0.0002429">
+        </testcase>
+        <testcase classname="src/main/actualizaciones.test.ts" name="decidir si avisar &gt; no avisa si la instalada es más nueva que la publicada" time="0.0001588">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/capturas.test.ts" timestamp="2026-12-11T04:08:42.159Z" hostname="DESKTOP-28P7FLC" tests="1" failures="0" errors="0" skipped="0" time="0.0103334">
+        <testcase classname="src/main/capturas.test.ts" name="captureEvidenceForEvent &gt; captures only relevant events and applies the cooldown and per-exam cap" time="0.0083034">
+            <system-err>
+[capturas] se alcanzo el limite de capturas para el examen
+
+            </system-err>
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/context.test.ts" timestamp="2026-12-11T04:08:42.160Z" hostname="DESKTOP-28P7FLC" tests="11" failures="0" errors="0" skipped="0" time="0.008424">
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; reconoce el examen en curso" time="0.0024863">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; la sala NO cuenta: ahi todavia no hay consentimiento" time="0.0003443">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; la pantalla del codigo y el login tampoco" time="0.000282">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; no distingue mayusculas del UUID ni la barra final" time="0.000237">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; un identificador que no es un UUID no sirve" time="0.0002231">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="liveExamSessionId &gt; otro origen no se toca: ni examen ni nada" time="0.0004035">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="setStudentFromToken &gt; toma al estudiante del sub del token" time="0.0005225">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="setStudentFromToken &gt; un token ilegible no inventa un estudiante" time="0.0003119">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="setStudentFromToken &gt; un sub que no es un UUID se descarta" time="0.0003603">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="setStudentFromToken &gt; al cerrar sesion vuelve al respaldo del entorno" time="0.0003847">
+        </testcase>
+        <testcase classname="src/main/context.test.ts" name="setExamSession &gt; avisa solo cuando cambia algo" time="0.000314">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/events.test.ts" timestamp="2026-12-11T04:08:42.163Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0087593">
+        <testcase classname="src/main/events.test.ts" name="findSuspicious &gt; normalizes process names and returns only one match per process name" time="0.0034868">
+        </testcase>
+        <testcase classname="src/main/events.test.ts" name="buildFocusLostEvent &gt; never creates a negative duration" time="0.0020441">
+        </testcase>
+        <testcase classname="src/main/events.test.ts" name="buildExtraDisplayEvent &gt; matches the shared extra_display contract example" time="0.0010321">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/latido.test.ts" timestamp="2026-12-11T04:08:42.165Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0367896">
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; firma igual que la API: HMAC-SHA256 de sesión.estudiante.segundos" time="0.0032171">
+        </testcase>
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; arma la URL del latido a partir de la de eventos" time="0.0003583">
+        </testcase>
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; manda el token y la firma" time="0.0277654">
+        </testcase>
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; sin examen o sin sesión no manda nada" time="0.000836">
+        </testcase>
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; sin red no rompe: el siguiente latido lo vuelve a intentar" time="0.0004431">
+        </testcase>
+        <testcase classname="src/main/latido.test.ts" name="latido de supervisión (AT-19/AT-20) &gt; con el token vencido renueva la sesión y reintenta una vez" time="0.0006662">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/permisos.test.ts" timestamp="2026-12-11T04:08:42.166Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0108829">
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; concede camara y microfono al examen" time="0.0040563">
+        </testcase>
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; NO se los concede a otro origen" time="0.0025228">
+            <system-err>
+[permisos] denegado media a https://otro.example/x
+[permisos] denegado media a file:///C:/algo.html
+[permisos] denegado media a (sin url)
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; un origen que solo se le parece tampoco" time="0.0006697">
+            <system-err>
+[permisos] denegado media a http://localhost:5173.evil.example/x
+[permisos] denegado media a https://localhost:5173/x
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; deniega lo que un examen no necesita" time="0.0007847">
+            <system-err>
+[permisos] denegado geolocation a http://localhost:5173/examen/abc/rendir
+[permisos] denegado notifications a http://localhost:5173/examen/abc/rendir
+[permisos] denegado clipboard-read a http://localhost:5173/examen/abc/rendir
+[permisos] denegado midi a http://localhost:5173/examen/abc/rendir
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; la comprobacion sincrona sigue la misma regla" time="0.0004135">
+        </testcase>
+        <testcase classname="src/main/permisos.test.ts" name="permisos de la ventana del examen &gt; no deja enumerar los dispositivos del estudiante" time="0.0002637">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/protection.test.ts" timestamp="2026-12-11T04:08:42.168Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.008813">
+        <testcase classname="src/main/protection.test.ts" name="applyWindowProtection &gt; bloquea Ctrl+C y reporta un intento de copia" time="0.0047312">
+        </testcase>
+        <testcase classname="src/main/protection.test.ts" name="applyWindowProtection &gt; bloquea pegar sin registrarlo como intento de copiar" time="0.0010357">
+        </testcase>
+        <testcase classname="src/main/protection.test.ts" name="applyWindowProtection &gt; ignora repeticiones de tecla para no duplicar la infracción" time="0.0005485">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/protocol.test.ts" timestamp="2026-12-11T04:08:42.169Z" hostname="DESKTOP-28P7FLC" tests="13" failures="0" errors="0" skipped="0" time="0.0080377">
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; accepts a proctoring link for an exam UUID" time="0.0025558">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; accepts UUIDs case-insensitively" time="0.00035">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: not a URL" time="0.0002923">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: https://examen/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60" time="0.0001806">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://other/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60" time="0.0002019">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://examen/not-a-uuid" time="0.0001797">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://examen/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60/extra" time="0.0001684">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://user@examen/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60" time="0.0001817">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://examen:8000/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60" time="0.0002162">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://examen/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60?redirect=https://example.com" time="0.0002972">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromProtocolUrl &gt; rejects an invalid or unexpected link: proctoring://examen/3f1a7c20-9b4e-4d2a-8f6c-1e2d3a4b5c60#section" time="0.0001371">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromArguments &gt; finds the protocol URL among process arguments" time="0.0003343">
+        </testcase>
+        <testcase classname="src/main/protocol.test.ts" name="examSessionFromArguments &gt; returns null if there is no valid protocol URL" time="0.0001654">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/sender.test.ts" timestamp="2026-12-11T04:08:42.172Z" hostname="DESKTOP-28P7FLC" tests="2" failures="0" errors="0" skipped="0" time="0.2157148">
+        <testcase classname="src/main/sender.test.ts" name="event sender authentication &gt; refreshes the Supabase session after a 401 and retries the event" time="0.1503561">
+        </testcase>
+        <testcase classname="src/main/sender.test.ts" name="event sender authentication &gt; uploads evidence directly to Storage and returns its path" time="0.0633119">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/main/web.test.ts" timestamp="2026-12-11T04:08:42.173Z" hostname="DESKTOP-28P7FLC" tests="8" failures="0" errors="0" skipped="0" time="0.0084536">
+        <testcase classname="src/main/web.test.ts" name="webBaseUrl &gt; usa la horneada al construir cuando no hay variable de entorno" time="0.0028342">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="webBaseUrl &gt; la variable de entorno manda sobre la horneada" time="0.0004043">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="webBaseUrl &gt; una horneada vacia no cuenta como configurada" time="0.0003597">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="webBaseUrl &gt; usa el servidor de desarrollo por defecto" time="0.0004178">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="webBaseUrl &gt; quita la barra final para no construir rutas con doble barra" time="0.0004453">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="examUrl &gt; sin examen configurado abre la pantalla del codigo de acceso" time="0.000334">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="examUrl &gt; con un examen configurado abre su sala, no el examen en curso" time="0.0003705">
+        </testcase>
+        <testcase classname="src/main/web.test.ts" name="examUrl &gt; un enlace de protocolo abre la sala del examen indicado" time="0.0002707">
+        </testcase>
+    </testsuite>
+</testsuites>

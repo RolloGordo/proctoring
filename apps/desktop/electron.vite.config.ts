@@ -54,7 +54,14 @@ export default defineConfig(({ mode }) => ({
     define: {
       __PROCTORING_WEB_URL__: JSON.stringify(urlDeLaWeb(mode)),
       __PROCTORING_STUDENT_ID__: JSON.stringify(idEstudianteDePrueba(mode)),
-      __PROCTORING_API_URL__: JSON.stringify(urlDeLaApi(mode))
+      __PROCTORING_API_URL__: JSON.stringify(urlDeLaApi(mode)),
+      // Firma del latido de supervisión (AT-20). La pone el CI desde un secreto;
+      // sin ella la API acepta el latido como `desktop_unverified`.
+      __PROCTORING_DESKTOP_KEY__: JSON.stringify(
+        process.env.PROCTORING_DESKTOP_KEY ??
+          loadEnv(mode, __dirname, '')['PROCTORING_DESKTOP_KEY'] ??
+          ''
+      )
     }
   },
   preload: {},

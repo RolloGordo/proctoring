@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api, type NewQuestion } from '../lib/api'
 import { dividirEnLotes, parsearArchivoPreguntas, parsearTextoPdf } from '../lib/importar-preguntas'
 import { VistaPreviaImportacion } from './VistaPreviaImportacion'
+import { cantidad } from '../lib/formato'
 
 const MAX_PREGUNTAS = 50
 const MAX_ARCHIVO = 1_000_000
@@ -196,7 +197,7 @@ export function ImportarPreguntasExamen({
       {trabajando && <p className="ayuda" role="status">Procesando…</p>}
       {archivos.length > 0 && preguntas.length > 0 && (
         <div className="importacion-archivos-resumen">
-          <strong>{archivos.length} archivo(s) · {preguntas.length} preguntas listas</strong>
+          <strong>{cantidad(archivos.length, 'archivo')} · {cantidad(preguntas.length, 'pregunta lista', 'preguntas listas')}</strong>
           <VistaPreviaImportacion
             grupos={archivos.map((archivoPreparado) => ({
               id: `${archivoPreparado.nombre}:${archivoPreparado.tamano}:${archivoPreparado.ultimaModificacion}`,

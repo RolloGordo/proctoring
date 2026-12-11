@@ -1,0 +1,22 @@
+{
+  "id": "INTEGRATION",
+  "tipo": "Integración",
+  "comando": "uv run -q --project carga --with pytest --with websockets==15.0.1 python -m pytest integracion -v -p no:cacheprovider -o addopts= --junitxml=../docs/evidence/INTEGRATION/junit.xml",
+  "cwd": "tests",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA",
+  "commit": "543fad1",
+  "rama": "feat/EN-037-registro-y-validaciones",
+  "fecha": "2026-12-11T01:03:14Z",
+  "duracion_s": 66.6,
+  "codigo_salida": 0,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {
+    "total": 18,
+    "pasan": 18,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 65.43
+  }
+}

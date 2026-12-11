@@ -11,7 +11,7 @@ import {
 } from '../lib/api'
 import { FiltroCorreo, SinCoincidencias, VerMas } from '../components/ControlesLista'
 import { useAuth } from '../lib/auth-context'
-import { fechaLarga, formatearNota, nombreDecision, nombreEvento, soloHora } from '../lib/formato'
+import { cantidad, fechaLarga, formatearNota, nombreDecision, nombreEvento, soloHora } from '../lib/formato'
 import { useListaAcotada } from '../lib/lista-acotada'
 import { latestDecisionByStudent, summarizeResults } from '../lib/resultados'
 
@@ -241,7 +241,7 @@ function nivelDe(riesgo: StudentRisk | undefined): RiskLevel {
 function Semaforo({ riesgo }: { riesgo: StudentRisk | undefined }) {
   const nivel = nivelDe(riesgo)
   const detalle = riesgo?.top_signal
-    ? `${riesgo.signal_count} señales · sobre todo ${nombreEvento(riesgo.top_signal).toLowerCase()}`
+    ? `${cantidad(riesgo.signal_count, 'señal', 'señales')} · sobre todo ${nombreEvento(riesgo.top_signal).toLowerCase()}`
     : 'Sin señales'
   return (
     <span className="semaforo-celda">

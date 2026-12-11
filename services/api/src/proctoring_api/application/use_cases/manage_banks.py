@@ -254,6 +254,22 @@ class AddQuestionsToBank:
         InvalidQuestionError: si no se envía ninguna, si alguna viola una regla
             o si se pasa del tope del banco.
         """
+        construidas = self.build(bank_id, nuevas, actor=actor)
+        self._questions.save_many(construidas)
+        return construidas
+
+    def build(
+        self,
+        bank_id: UUID,
+        nuevas: Sequence[NewQuestion],
+        *,
+        actor: AuthenticatedUser | None = None,
+    ) -> list[Question]:
+        """Las preguntas validadas como quedarían, **sin guardarlas**.
+
+        La usa la vista previa de la importación QTI (antes devolvía 0
+        preguntas: hallazgo F-03) y `execute` antes de guardar.
+        """
         ensure_teacher_owns_bank(self._banks, bank_id, actor)
 
         if not nuevas:
@@ -282,8 +298,6 @@ class AddQuestionsToBank:
             )
             for indice, nueva in enumerate(nuevas, start=1)
         ]
-
-        self._questions.save_many(construidas)
         return construidas
 
 

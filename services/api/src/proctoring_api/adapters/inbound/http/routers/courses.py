@@ -17,6 +17,7 @@ from proctoring_api.adapters.inbound.http.dependencies import (
     ListTeacherCoursesDep,
     RequestCourseCoverUploadDep,
     SetCourseCoverDep,
+    UnenrollStudentDep,
 )
 from proctoring_api.adapters.inbound.http.schemas import (
     CourseCoverUploadRequest,
@@ -203,6 +204,26 @@ def enroll_student(
         student=CourseMemberResponse.from_entity(resultado.member),
         already_enrolled=resultado.already_enrolled,
     )
+
+
+@router.delete(
+    "/courses/{course_id}/students/{student_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Quitar a un estudiante del curso (solo su docente)",
+    responses=AUTH_RESPONSES,
+)
+def unenroll_student(
+    course_id: UUID,
+    student_id: UUID,
+    use_case: UnenrollStudentDep,
+    current_user: CurrentUserDep,
+) -> Response:
+    """Quita la matrícula. Los exámenes que ya rindió se conservan con su evidencia.
+
+    Quitar a alguien que no estaba también responde 204: el resultado es el mismo.
+    """
+    use_case.execute(course_id, student_id, actor=current_user)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get(

@@ -55,7 +55,7 @@ def cliente() -> Iterator[TestClient]:
 
 class TestLimiteGeneral:
     def test_corta_al_pasarse(self, cliente: TestClient) -> None:
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
 
         codigos = [cliente.post("/api/v1/sessions", json=cuerpo).status_code for _ in range(5)]
 
@@ -63,7 +63,7 @@ class TestLimiteGeneral:
         assert codigos[3:] == [429, 429]
 
     def test_el_429_dice_cuanto_esperar(self, cliente: TestClient) -> None:
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         for _ in range(3):
             cliente.post("/api/v1/sessions", json=cuerpo)
 
@@ -121,7 +121,7 @@ class TestIdentificacionDelCliente:
 
         Limitar por IP castigaría a todos los estudiantes por culpa de uno.
         """
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         with app_limitada(Limite(peticiones=2, ventana_segundos=60)) as cliente:
             ana = {"Authorization": "Bearer " + jwt_de("ana")}
             luis = {"Authorization": "Bearer " + jwt_de("luis")}
@@ -158,7 +158,7 @@ class TestIdentificacionDelCliente:
 
     def test_tokens_basura_distintos_comparten_la_ventana_de_la_ip(self) -> None:
         """Sin `sub` legible no hay persona: cuenta como anónimo, por IP."""
-        cuerpo = {"title": "Examen", "starts_at": "2026-10-03T10:00:00Z", "duration_minutes": 60}
+        cuerpo = {"title": "Examen", "starts_at": "2026-10-04T10:00:00Z", "duration_minutes": 60}
         with app_limitada(Limite(peticiones=2, ventana_segundos=60)) as cliente:
             codigos = [
                 cliente.post(
@@ -199,3 +199,46 @@ class TestVentanaDeslizante:
 def test_el_limite_viene_activado_por_defecto() -> None:
     # Si la variable falta en un despliegue, se protege.
     assert Settings(_env_file=None).rate_limit_enabled is True  # type: ignore[call-arg]
+
+
+class TestTokensFalsos:
+    """AS-H07: un token con firma falsa no gasta el cupo de la persona del `sub`."""
+
+    def test_tokens_falsos_no_bloquean_a_la_victima(self) -> None:
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient as Cliente
+
+        from proctoring_api.adapters.inbound.http.rate_limit import RateLimitMiddleware
+
+        autentico = jwt_de("victima", firma="firma-buena")
+
+        def verificar(token: str) -> str | None:
+            return "victima" if token == autentico else None
+
+        app = FastAPI()
+
+        @app.post("/api/v1/sessions/join")
+        def unirse() -> dict[str, str]:
+            return {"ok": "si"}
+
+        app.add_middleware(
+            RateLimitMiddleware,
+            general=Limite(peticiones=100, ventana_segundos=60),
+            estrictas={"/api/v1/sessions/join": Limite(peticiones=3, ventana_segundos=60)},
+            verificar_sujeto=verificar,
+        )
+        with Cliente(app) as atacante:
+            falsos = [
+                atacante.post(
+                    "/api/v1/sessions/join",
+                    headers={"Authorization": "Bearer " + jwt_de("victima", firma=f"falsa{i}")},
+                ).status_code
+                for i in range(5)
+            ]
+            # El atacante agota su propia ventana (la de su IP)...
+            assert falsos[-1] == 429
+            # ...pero la víctima, con su token auténtico, sigue entrando.
+            victima = atacante.post(
+                "/api/v1/sessions/join", headers={"Authorization": "Bearer " + autentico}
+            )
+        assert victima.status_code == 200

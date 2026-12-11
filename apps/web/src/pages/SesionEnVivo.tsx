@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../lib/auth-context'
 import { supabase } from '../lib/supabase'
 import {
+  cantidad,
   detalleEvento,
   duracion,
   fechaLarga,
@@ -280,6 +281,7 @@ export function SesionEnVivo({ enLienzo = false }: { enLienzo?: boolean } = {}) 
     )
   }
 
+  const sinSenales = participantesActivos.filter((p) => p.supervision_lost_at).length
   const totalPaginasCamaras = Math.ceil(participantesActivos.length / CAMARAS_POR_PAGINA)
   const indicePagina = paginaCamaras.sessionId === id ? paginaCamaras.indice : 0
   const paginaVisible = Math.min(indicePagina, Math.max(0, totalPaginasCamaras - 1))
@@ -401,7 +403,13 @@ export function SesionEnVivo({ enLienzo = false }: { enLienzo?: boolean } = {}) 
         <section className="bloque">
           <div className="encabezado-seccion">
             <h2>Cámaras en vivo</h2>
-            <span className="tenue">{participantesActivos.length} estudiantes rindiendo</span>
+            <span className="tenue">{cantidad(participantesActivos.length, 'estudiante rindiendo', 'estudiantes rindiendo')}</span>
+            {sinSenales > 0 && (
+              // AT-19/AT-20: la app de escritorio de estos estudiantes dejó de latir.
+              <span className="severidad severidad-high" role="status">
+                {cantidad(sinSenales, 'estudiante sin señales de la app', 'estudiantes sin señales de la app')}
+              </span>
+            )}
           </div>
           <div className="tarjeta">
             <div className="tarjeta-cuerpo">

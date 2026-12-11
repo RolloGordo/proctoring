@@ -57,6 +57,13 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM deps-completo AS builder-completo
 RUN /app/.venv/bin/python -c "from faster_whisper import WhisperModel; WhisperModel('small', device='cpu', compute_type='int8', download_root='/app/models', local_files_only=False)"
+# La similitud (torch) y el motor facial (insightface) también van dentro de la
+# imagen: el worker los carga sin red. Antes solo se bajaba Whisper, y con este
+# perfil la similitud quedaba «no disponible» y el rostro se bajaba al arrancar.
+# La revisión tiene que ser la de SIM_REVISION en audio_runtime.py (lo comprueba
+# tests/test_dockerfile.py).
+RUN /app/.venv/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', revision='e8f8c211226b894fcb81acc59f3b34ba3efd5f42', device='cpu', cache_folder='/app/models')" \
+    && /app/.venv/bin/python -c "from insightface.app import FaceAnalysis; FaceAnalysis(name='buffalo_sc', root='/app/models', providers=['CPUExecutionProvider'])"
 
 # ---------------------------------------------------------------------------
 # Exportador: genera el MiniLM ONNX int8 con vocabulario es/en

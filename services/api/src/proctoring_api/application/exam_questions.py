@@ -20,6 +20,25 @@ from proctoring_api.domain.question import Question
 from proctoring_api.domain.question_bank import draw_questions
 
 
+def available_questions(
+    session: ExamSession,
+    questions: QuestionRepository,
+    banks: QuestionBankRepository | None = None,
+) -> Sequence[Question]:
+    """Todas las preguntas de las que se sortea en ese examen, antes del sorteo."""
+    atados = banks.list_session_banks(session.id) if banks is not None else []
+    if banks is None or not atados:
+        return questions.list_by_session(session.id)
+    disponibles = questions.list_by_banks([banco.id for banco in atados])
+    excluidas = banks.list_excluded_questions(session.id)
+    disponibles = [pregunta for pregunta in disponibles if pregunta.id not in excluidas]
+    puntajes = banks.list_question_points(session.id)
+    return [
+        replace(pregunta, points=puntajes[pregunta.id]) if pregunta.id in puntajes else pregunta
+        for pregunta in disponibles
+    ]
+
+
 def questions_for(
     session: ExamSession,
     participant_id: UUID,
@@ -28,26 +47,16 @@ def questions_for(
 ) -> Sequence[Question]:
     """Las preguntas de ese estudiante en ese examen.
 
-    Sin bancos atados, las del propio examen y en su orden: es como funcionaba
-    antes de que existieran los bancos, y los exámenes ya creados siguen igual.
+    Sin bancos atados, las del propio examen; con bancos, las de los bancos. En
+    los dos casos se aplican `question_pool_size` y `shuffle_questions`.
 
-    Con bancos, se sortean. La semilla es la **matrícula**, no el estudiante, así
+    La semilla es la **matrícula**, no el estudiante, así
     que un segundo intento del mismo examen trae otras preguntas.
     """
-    atados = banks.list_session_banks(session.id) if banks is not None else []
-    if banks is None or not atados:
-        return questions.list_by_session(session.id)
-
-    disponibles = questions.list_by_banks([banco.id for banco in atados])
-    excluidas = banks.list_excluded_questions(session.id)
-    disponibles = [pregunta for pregunta in disponibles if pregunta.id not in excluidas]
-    puntajes = banks.list_question_points(session.id)
-    disponibles = [
-        replace(pregunta, points=puntajes[pregunta.id]) if pregunta.id in puntajes else pregunta
-        for pregunta in disponibles
-    ]
+    # Las preguntas propias también respetan «mezclar» y «cuántas recibe»: antes
+    # solo lo hacían las de banco (hallazgos F-01 y F-02 de las pruebas funcionales).
     return draw_questions(
-        disponibles,
+        available_questions(session, questions, banks),
         session_id=session.id,
         participant_id=participant_id,
         pool_size=session.question_pool_size,

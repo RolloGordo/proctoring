@@ -2,7 +2,7 @@
 
 Prueba pedida en la revisión del 07/11: cuánto aguanta **el servidor que pagamos** (Contabo Cloud VPS 6:
 6 vCPU compartidos, 12 GB), no el PC de desarrollo. Misma herramienta y mismos usuarios virtuales que
-el ADR-0011 (`loadtests/`, Locust).
+el ADR-0011 (`tests/carga/`, Locust).
 
 ## Cómo se montó
 

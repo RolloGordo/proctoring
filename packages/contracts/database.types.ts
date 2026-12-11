@@ -670,6 +670,7 @@ export type Database = {
           id: string
           requested_in_person: boolean
           score: number | null
+          supervision_lost_at: string | null
           session_id: string
           started_at: string | null
           student_id: string
@@ -684,6 +685,7 @@ export type Database = {
           id?: string
           requested_in_person?: boolean
           score?: number | null
+          supervision_lost_at?: string | null
           session_id: string
           started_at?: string | null
           student_id: string
@@ -698,6 +700,7 @@ export type Database = {
           id?: string
           requested_in_person?: boolean
           score?: number | null
+          supervision_lost_at?: string | null
           session_id?: string
           started_at?: string | null
           student_id?: string
@@ -753,6 +756,7 @@ export type Database = {
         | "identity_check"
         | "prohibited_object"
         | "framing_lost"
+        | "supervision_lost"
       question_type:
         | "multiple_choice"
         | "true_false"
@@ -923,6 +927,7 @@ export const Constants = {
         "identity_check",
         "prohibited_object",
         "framing_lost",
+        "supervision_lost",
       ],
       question_type: [
         "multiple_choice",

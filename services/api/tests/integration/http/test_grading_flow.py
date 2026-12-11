@@ -15,7 +15,13 @@ from proctoring_api.domain.exam_session import ExamSession
 from proctoring_api.domain.participant import SessionParticipant
 from proctoring_api.domain.question import QuestionType
 
-from tests.conftest import NOW, TEACHER_ID
+from tests.conftest import (
+    CONTRACT_STUDENT_ID,
+    NOW,
+    STUDENT_TOKEN,
+    TEACHER_ID,
+    TEACHER_TOKEN,
+)
 
 pytestmark = pytest.mark.integration
 
@@ -144,3 +150,172 @@ def test_el_estudiante_no_ve_el_acierto_hasta_entregar(client: TestClient, app: 
 
     assert "is_correct" not in respuesta.text
     assert "score" not in respuesta.text
+
+
+class TestElDocenteCalificaElDesarrollo:
+    """AD-01: el docente no veía las respuestas ni podía calificar un desarrollo."""
+
+    def entregado(self, client: TestClient, app: Any) -> tuple[str, list[Any]]:
+        sid, preguntas = examen_con_tres_preguntas(app)
+        responder(client, sid, preguntas, acertar=True)
+        assert client.post(f"/api/v1/exam/{sid}/submit").status_code == 200
+        return sid, preguntas
+
+    def url(self, sid: str) -> str:
+        return f"/api/v1/sessions/{sid}/students/{DEFAULT_DEV_STUDENT_ID}"
+
+    def test_ve_cada_respuesta_con_su_correccion(self, client: TestClient, app: Any) -> None:
+        sid, preguntas = self.entregado(client, app)
+
+        datos = client.get(f"{self.url(sid)}/answers")
+
+        assert datos.status_code == 200, datos.text
+        cuerpo = datos.json()
+        assert cuerpo["pending_manual"] is True
+        assert cuerpo["score"] == 10.0
+        por_id = {item["question"]["id"]: item for item in cuerpo["items"]}
+        assert por_id[str(preguntas[0].id)]["answer"]["is_correct"] is True
+        desarrollo = por_id[str(preguntas[2].id)]
+        assert desarrollo["answer"]["text_answer"] == "Mi desarrollo"
+        assert desarrollo["answer"]["points_awarded"] is None
+
+    def test_calificarlo_completa_la_nota(self, client: TestClient, app: Any) -> None:
+        sid, preguntas = self.entregado(client, app)
+
+        respuesta = client.put(
+            f"{self.url(sid)}/answers/{preguntas[2].id}/grade", json={"points": "4"}
+        )
+
+        assert respuesta.status_code == 200, respuesta.text
+        # 2 + 3 + 4 de 10 puntos → 18/20, y ya no es parcial.
+        assert respuesta.json()["score"] == 18.0
+        assert respuesta.json()["pending_manual"] is False
+        [examen] = client.get("/api/v1/me/exams").json()
+        assert examen["score"] == 18.0
+        assert examen["pending_manual_review"] is False
+
+    def test_volver_a_calificar_reemplaza_la_nota(self, client: TestClient, app: Any) -> None:
+        sid, preguntas = self.entregado(client, app)
+        url = f"{self.url(sid)}/answers/{preguntas[2].id}/grade"
+        client.put(url, json={"points": "5"})
+
+        respuesta = client.put(url, json={"points": "0"})
+
+        assert respuesta.json()["score"] == 10.0
+
+    @pytest.mark.parametrize("puntos", ["-1", "5.5"])
+    def test_rechaza_una_nota_fuera_de_rango(
+        self, client: TestClient, app: Any, puntos: str
+    ) -> None:
+        sid, preguntas = self.entregado(client, app)
+
+        respuesta = client.put(
+            f"{self.url(sid)}/answers/{preguntas[2].id}/grade", json={"points": puntos}
+        )
+
+        assert respuesta.status_code in (400, 422)
+
+    def test_no_se_califica_a_mano_una_que_se_corrige_sola(
+        self, client: TestClient, app: Any
+    ) -> None:
+        sid, preguntas = self.entregado(client, app)
+
+        respuesta = client.put(
+            f"{self.url(sid)}/answers/{preguntas[0].id}/grade", json={"points": "0"}
+        )
+
+        assert respuesta.status_code == 400
+        assert "solo los desarrollos" in respuesta.json()["detail"]
+
+    def test_no_se_califica_antes_de_la_entrega(self, client: TestClient, app: Any) -> None:
+        sid, preguntas = examen_con_tres_preguntas(app)
+        responder(client, sid, preguntas, acertar=True)
+
+        respuesta = client.put(
+            f"{self.url(sid)}/answers/{preguntas[2].id}/grade", json={"points": "3"}
+        )
+
+        assert respuesta.status_code == 400
+        assert "todavía no entrega" in respuesta.json()["detail"]
+
+
+class TestSoloElDocenteDuenoVeLasRespuestas:
+    def sesion(self, app: Any) -> ExamSession:
+        sesion = ExamSession.create(
+            teacher_id=TEACHER_ID, title="Parcial", starts_at=NOW, duration_minutes=60
+        )
+        app.state.session_repository.save(sesion)
+        app.state.participant_repository.save(
+            SessionParticipant.enroll(
+                session_id=sesion.id, student_id=CONTRACT_STUDENT_ID, consented_at=NOW
+            )
+        )
+        return sesion
+
+    def test_un_estudiante_recibe_403(self, authed_client: TestClient, authed_app: Any) -> None:
+        sesion = self.sesion(authed_app)
+
+        respuesta = authed_client.get(
+            f"/api/v1/sessions/{sesion.id}/students/{CONTRACT_STUDENT_ID}/answers",
+            headers={"Authorization": f"Bearer {STUDENT_TOKEN}"},
+        )
+
+        assert respuesta.status_code == 403
+
+    def test_el_docente_dueno_las_ve(self, authed_client: TestClient, authed_app: Any) -> None:
+        sesion = self.sesion(authed_app)
+
+        respuesta = authed_client.get(
+            f"/api/v1/sessions/{sesion.id}/students/{CONTRACT_STUDENT_ID}/answers",
+            headers={"Authorization": f"Bearer {TEACHER_TOKEN}"},
+        )
+
+        assert respuesta.status_code == 200, respuesta.text
+
+
+class TestUmbralesQueVeElEstudiante:
+    """AT-32: los umbrales que decide el servidor no viajan al estudiante."""
+
+    def test_mis_examenes_no_trae_los_umbrales_del_servidor(
+        self, client: TestClient, app: Any
+    ) -> None:
+        from proctoring_api.domain.exam_session import SupervisionModule, SupervisionPreset
+
+        sesion = ExamSession.create(
+            teacher_id=TEACHER_ID,
+            title="Parcial con voz",
+            starts_at=NOW - timedelta(minutes=5),
+            duration_minutes=60,
+            preset=SupervisionPreset.STRICT,
+        )
+        app.state.session_repository.save(sesion)
+        app.state.participant_repository.save(
+            SessionParticipant.enroll(
+                session_id=sesion.id, student_id=DEFAULT_DEV_STUDENT_ID, consented_at=NOW
+            )
+        )
+        assert "similarity_threshold" in sesion.modules[SupervisionModule.AI_VOICE]
+
+        [examen] = client.get("/api/v1/me/exams").json()
+
+        assert "similarity_threshold" not in examen["modules"]["ai_voice"]
+        assert "synthetic_threshold" not in examen["modules"]["ai_voice"]
+        assert "similarity_threshold" not in examen["modules"]["face_verification"]
+        # Los de la cámara siguen: la detección corre en su equipo.
+        assert examen["modules"]["gaze"]["yaw_degrees"] == 25
+
+    def test_el_docente_sigue_viendo_todos(self, client: TestClient, app: Any) -> None:
+        from proctoring_api.domain.exam_session import SupervisionPreset
+
+        sesion = ExamSession.create(
+            teacher_id=TEACHER_ID,
+            title="Parcial con voz",
+            starts_at=NOW + timedelta(days=1),
+            duration_minutes=60,
+            preset=SupervisionPreset.STRICT,
+        )
+        app.state.session_repository.save(sesion)
+
+        datos = client.get(f"/api/v1/sessions/{sesion.id}").json()
+
+        assert "similarity_threshold" in datos["modules"]["ai_voice"]

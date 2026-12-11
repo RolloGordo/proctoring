@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { Burbuja } from '../components/Burbuja'
 import { CapaPublica } from '../components/Capas'
 import { revisarAcceso, type ErroresAcceso } from '../lib/acceso'
@@ -85,7 +85,7 @@ export function Login() {
         <div className="pub-acceso-portada">
           <Tecleado texto="Entra" />
           <p className="pub-intro" data-burbuja-refracta>
-            Docentes y estudiantes, con su correo institucional.
+            Docentes y estudiantes, con su correo.
           </p>
           <Burbuja fotos={[FOTOS.escribe]} ancla sigue />
         </div>
@@ -197,6 +197,9 @@ export function Login() {
               </form>
 
               <p className="pub-acceso-ayuda">
+                ¿No tienes cuenta? <Link to="/registro">Crea una</Link>.
+              </p>
+              <p className="pub-acceso-ayuda pub-acceso-ayuda-junta">
                 ¿No puedes entrar? Escribe a <a href={`mailto:${CONTACTO}`}>{CONTACTO}</a>.
               </p>
             </>
@@ -220,7 +223,7 @@ const ANTES_MS = 450
  * lo que se teclea va oculto para él, que si no lo leería letra a letra. Con el
  * movimiento reducido sale entero y el punto no parpadea.
  */
-function Tecleado({ texto }: { texto: string }) {
+export function Tecleado({ texto }: { texto: string }) {
   const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [escritas, setEscritas] = useState(quieto ? texto.length : 0)
 
