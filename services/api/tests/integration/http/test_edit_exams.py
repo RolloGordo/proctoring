@@ -516,7 +516,7 @@ class TestPersonalizado:
 
     def test_no_se_da_permiso_para_subir_la_captura(self, authed_client: TestClient) -> None:
         examen = crear_examen(authed_client, preset="custom", modules={"focus_loss": {}})
-        matricular(authed_client.app, examen["id"])
+        matricular(cast(FastAPI, authed_client.app), examen["id"])
 
         respuesta = authed_client.post(
             "/api/v1/evidence/upload-url",

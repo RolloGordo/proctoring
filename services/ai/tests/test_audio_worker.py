@@ -799,7 +799,10 @@ def test_invalid_similarity_backend_fails_without_echoing_secret(asr_env):
 
 
 def test_asr_threads_follow_the_configuration(monkeypatch):
-    """Los hilos de faster-whisper salen de ASR_LOCAL_THREADS u OMP_NUM_THREADS (antes, siempre 4)."""
+    """Los hilos de faster-whisper salen de ASR_LOCAL_THREADS u OMP_NUM_THREADS.
+
+    Antes eran siempre 4.
+    """
     import audio_runtime as ar
 
     monkeypatch.delenv("ASR_LOCAL_THREADS", raising=False)
