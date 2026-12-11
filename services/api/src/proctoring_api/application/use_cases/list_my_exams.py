@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 from uuid import UUID
 
+from proctoring_api.application.ports.answer_repository import AnswerRepository
 from proctoring_api.application.ports.clock import Clock
 from proctoring_api.application.ports.exam_session_repository import ExamSessionRepository
 from proctoring_api.application.ports.participant_repository import ParticipantRepository
@@ -52,12 +54,14 @@ class ListMyExams:
         clock: Clock,
         dev_student_id: UUID = DEFAULT_DEV_STUDENT_ID,
         questions: QuestionRepository | None = None,
+        answers: AnswerRepository | None = None,
     ) -> None:
         self._participants = participants
         self._sessions = sessions
         self._clock = clock
         self._dev_student_id = dev_student_id
         self._questions = questions
+        self._answers = answers
 
     def execute(self, *, actor: AuthenticatedUser | None = None) -> Sequence[MyExam]:
         """Devuelve los examenes del estudiante, del mas reciente al mas antiguo.
@@ -96,9 +100,7 @@ class ListMyExams:
                 participant=p,
                 can_enter_now=_can_continue(sesiones[p.session_id], p, ahora),
                 max_score=float(sesiones[p.session_id].max_score),
-                pending_manual_review=(
-                    resumen[p.session_id].has_manual_questions if p.session_id in resumen else False
-                ),
+                pending_manual_review=self._pending_review(p, resumen),
                 cancelled=sesiones[p.session_id].is_cancelled,
             )
             # Una matricula cuya sesion ya no existe se omite en vez de romper el panel.
@@ -106,6 +108,26 @@ class ListMyExams:
             if p.session_id in sesiones
         ]
         return sorted(resultado, key=lambda e: e.session.starts_at, reverse=True)
+
+    def _pending_review(
+        self, participacion: SessionParticipant, resumen: Mapping[UUID, Any]
+    ) -> bool:
+        """¿Falta que el docente califique algún desarrollo de esta entrega?
+
+        Al entregar, todo lo que se corrige solo queda con puntos; solo un
+        desarrollo respondido queda con `points_awarded` vacío, hasta que el
+        docente lo califica (AD-01). Antes bastaba con que el examen tuviera un
+        desarrollo para mostrarse «parcial» para siempre, aun ya calificado.
+        """
+        if participacion.submitted_at is None:
+            return False
+        if self._answers is not None:
+            return any(
+                a.points_awarded is None
+                for a in self._answers.list_by_participant(participacion.id)
+            )
+        info = resumen.get(participacion.session_id)
+        return bool(info.has_manual_questions) if info is not None else False
 
 
 def _can_continue(session: ExamSession, participant: SessionParticipant, now: datetime) -> bool:

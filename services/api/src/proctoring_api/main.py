@@ -104,6 +104,10 @@ from proctoring_api.application.use_cases.edit_questions import (
     DeleteQuestion,
     UpdateQuestion,
 )
+from proctoring_api.application.use_cases.grade_answers import (
+    GradeEssayAnswer,
+    ListSubmissionAnswers,
+)
 from proctoring_api.application.use_cases.identify_user import IdentifyUser
 from proctoring_api.application.use_cases.import_qti import ImportQtiIntoBank
 from proctoring_api.application.use_cases.join_exam_session import JoinExamSession
@@ -664,6 +668,20 @@ def create_app(
     app.state.request_identity_check = RequestIdentityCheck(
         participant_repository, reference_face_repository, job_queue, settings.dev_student_id
     )
+    app.state.submission_answers = ListSubmissionAnswers(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
+    app.state.grade_essay = GradeEssayAnswer(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
     app.state.review_case = ReviewStudentCase(
         event_repository,
         alert_repository,
@@ -797,6 +815,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         question_repository,
+        answer_repository,
     )
     app.state.save_answers = SaveAnswers(
         answer_repository,

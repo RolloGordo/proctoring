@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from proctoring_api.application.use_cases.ai_jobs import AudioJob, FaceJob
 from proctoring_api.application.use_cases.edit_exam_session import ExamSessionChanges
+from proctoring_api.application.use_cases.grade_answers import SubmissionAnswers
 from proctoring_api.application.use_cases.import_qti import QtiImportResult
 from proctoring_api.application.use_cases.list_my_exams import MyExam
 from proctoring_api.application.use_cases.manage_banks import BankSummary
@@ -1353,3 +1354,75 @@ class RegisteredAccountResponse(BaseModel):
     email: str
     full_name: str
     role: Literal["teacher", "student"]
+
+
+class StudentAnswerResponse(BaseModel):
+    """Lo que respondió el estudiante a una pregunta, con su corrección."""
+
+    selected_option_id: UUID | None
+    selected_option_ids: list[UUID]
+    text_answer: str | None
+    numeric_answer: Decimal | None
+    is_correct: bool | None
+    #: `None` en un desarrollo que el docente todavía no califica.
+    points_awarded: Decimal | None
+    answered_at: datetime
+
+    @classmethod
+    def from_entity(cls, answer: Answer) -> StudentAnswerResponse:
+        return cls(
+            selected_option_id=answer.selected_option_id,
+            selected_option_ids=list(answer.selected_option_ids),
+            text_answer=answer.text_answer,
+            numeric_answer=answer.numeric_answer,
+            is_correct=answer.is_correct,
+            points_awarded=answer.points_awarded,
+            answered_at=answer.answered_at,
+        )
+
+
+class ReviewedAnswerResponse(BaseModel):
+    question: QuestionResponse
+    #: `None`: la dejó en blanco.
+    answer: StudentAnswerResponse | None
+
+
+class SubmissionAnswersResponse(BaseModel):
+    """Las respuestas de un estudiante para el docente (hallazgo AD-01)."""
+
+    student_id: UUID
+    submitted_at: datetime | None
+    score: float | None
+    max_score: Decimal
+    #: Quedan desarrollos respondidos sin calificar: la nota es parcial.
+    pending_manual: bool
+    items: list[ReviewedAnswerResponse]
+
+    @classmethod
+    def from_entity(cls, data: SubmissionAnswers) -> SubmissionAnswersResponse:
+        return cls(
+            student_id=data.participant.student_id,
+            submitted_at=data.participant.submitted_at,
+            score=data.participant.score,
+            max_score=data.max_score,
+            pending_manual=data.pending_manual,
+            items=[
+                ReviewedAnswerResponse(
+                    question=QuestionResponse.from_entity(item.question),
+                    answer=(
+                        StudentAnswerResponse.from_entity(item.answer)
+                        if item.answer is not None
+                        else None
+                    ),
+                )
+                for item in data.items
+            ],
+        )
+
+
+class GradeAnswerRequest(BaseModel):
+    """Puntos que el docente le pone a un desarrollo."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    points: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)

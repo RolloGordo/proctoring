@@ -39,6 +39,10 @@ from proctoring_api.application.use_cases.edit_questions import (
     DeleteQuestion,
     UpdateQuestion,
 )
+from proctoring_api.application.use_cases.grade_answers import (
+    GradeEssayAnswer,
+    ListSubmissionAnswers,
+)
 from proctoring_api.application.use_cases.identify_user import IdentifyUser
 from proctoring_api.application.use_cases.import_qti import ImportQtiIntoBank
 from proctoring_api.application.use_cases.join_exam_session import JoinExamSession
@@ -267,6 +271,16 @@ def get_list_my_courses(request: Request) -> ListMyCourses:
     return use_case
 
 
+def get_submission_answers(request: Request) -> ListSubmissionAnswers:
+    use_case: ListSubmissionAnswers = request.app.state.submission_answers
+    return use_case
+
+
+def get_grade_essay(request: Request) -> GradeEssayAnswer:
+    use_case: GradeEssayAnswer = request.app.state.grade_essay
+    return use_case
+
+
 def get_review_case(request: Request) -> ReviewStudentCase:
     use_case: ReviewStudentCase = request.app.state.review_case
     return use_case
@@ -471,6 +485,8 @@ UnenrollStudentDep = Annotated[UnenrollStudentFromCourse, Depends(get_unenroll_s
 ListCourseMembersDep = Annotated[ListCourseMembers, Depends(get_list_course_members)]
 ListMyCoursesDep = Annotated[ListMyCourses, Depends(get_list_my_courses)]
 ReviewCaseDep = Annotated[ReviewStudentCase, Depends(get_review_case)]
+SubmissionAnswersDep = Annotated[ListSubmissionAnswers, Depends(get_submission_answers)]
+GradeEssayDep = Annotated[GradeEssayAnswer, Depends(get_grade_essay)]
 RecordDecisionDep = Annotated[RecordDecision, Depends(get_record_decision)]
 ListDecisionsDep = Annotated[ListSessionDecisions, Depends(get_list_decisions)]
 ListSessionRiskDep = Annotated[ListSessionRisk, Depends(get_list_session_risk)]

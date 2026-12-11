@@ -1313,3 +1313,54 @@ input[type='file']::file-selector-button:hover {
   gap: var(--e4);
   margin-top: var(--e5);
 }
+
+/* Respuestas del estudiante en la revisión del caso (AD-01). */
+.respuestas-estudiante {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--e4);
+}
+.respuesta-item {
+  display: grid;
+  gap: var(--e2);
+  padding-bottom: var(--e4);
+  border-bottom: 1px solid var(--linea);
+}
+.respuesta-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.respuesta-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e2);
+}
+.respuesta-opciones {
+  margin: 0;
+  padding-left: var(--e2);
+  list-style: none;
+}
+.respuesta-texto {
+  margin: 0;
+  padding: var(--e3);
+  background: var(--papel-hundido);
+  border-radius: var(--radio);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.respuesta-texto footer {
+  margin-top: var(--e2);
+}
+.texto-bien {
+  color: var(--exito);
+}
+.texto-mal {
+  color: var(--alta);
+}
+.calificar-desarrollo {
+  align-items: center;
+  flex-wrap: wrap;
+}

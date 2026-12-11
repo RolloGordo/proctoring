@@ -9,7 +9,13 @@ from uuid import uuid4
 import pytest
 
 from proctoring_api.domain.answer import Answer
-from proctoring_api.domain.grading import grade_answer, normalize_text, score_exam
+from proctoring_api.domain.grading import (
+    InvalidGradeError,
+    grade_answer,
+    manual_grade,
+    normalize_text,
+    score_exam,
+)
 from proctoring_api.domain.question import Question, QuestionType
 
 NOW = datetime(2026, 10, 5, 15, 0, tzinfo=UTC)
@@ -215,10 +221,50 @@ class TestDesarrollo:
         assert resultado.is_correct is None
         assert resultado.points is None
 
-    def test_tampoco_si_no_lo_respondio(self) -> None:
+    def test_sin_responder_vale_cero_y_no_queda_pendiente(self) -> None:
+        """No hay nada que el docente pueda calificar: antes quedaba «pendiente» para siempre."""
         q = pregunta(QuestionType.ESSAY, puntos=5)
 
-        assert grade_answer(q, None).points is None
+        assert grade_answer(q, None).points == Decimal(0)
+
+    def test_conserva_la_nota_que_puso_el_docente(self) -> None:
+        q = pregunta(QuestionType.ESSAY, puntos=5)
+        calificada = respuesta(q, text_answer="Mi respuesta").graded(None, Decimal("3.5"))
+
+        assert grade_answer(q, calificada).points == Decimal("3.5")
+
+    def test_con_la_nota_del_docente_el_examen_deja_de_ser_parcial(self) -> None:
+        """AD-01: calificar el desarrollo completa la nota."""
+        a = opcion_multiple()
+        q = pregunta(QuestionType.ESSAY, puntos=3)
+        marcada = respuesta(a, selected_option_id=a.options[0].id)
+
+        antes = score_exam([a, q], [marcada, respuesta(q, text_answer="Texto")])
+        despues = score_exam(
+            [a, q], [marcada, respuesta(q, text_answer="Texto").graded(None, Decimal(2))]
+        )
+
+        assert antes.pending_manual is True
+        assert despues.pending_manual is False
+        assert despues.earned == antes.earned + Decimal(2)
+
+
+class TestNotaManual:
+    def test_acepta_entre_cero_y_lo_que_vale(self) -> None:
+        q = pregunta(QuestionType.ESSAY, puntos=4)
+
+        assert manual_grade(q, Decimal(0)) == Decimal(0)
+        assert manual_grade(q, Decimal("2.555")) == Decimal("2.56")
+        assert manual_grade(q, Decimal(4)) == Decimal(4)
+
+    @pytest.mark.parametrize("nota", [Decimal(-1), Decimal("4.01"), Decimal("NaN")])
+    def test_rechaza_fuera_de_rango(self, nota: Decimal) -> None:
+        with pytest.raises(InvalidGradeError):
+            manual_grade(pregunta(QuestionType.ESSAY, puntos=4), nota)
+
+    def test_no_se_califica_a_mano_una_que_se_corrige_sola(self) -> None:
+        with pytest.raises(InvalidGradeError, match="solo los desarrollos"):
+            manual_grade(opcion_multiple(), Decimal(1))
 
 
 def test_una_pregunta_sin_responder_vale_cero() -> None:

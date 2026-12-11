@@ -194,6 +194,26 @@ export interface Question extends Omit<ExamQuestion, 'options'> {
   correct_text_answer: string | null
 }
 
+export interface StudentAnswer {
+  selected_option_id: string | null
+  selected_option_ids: string[]
+  text_answer: string | null
+  numeric_answer: string | null
+  is_correct: boolean | null
+  /** `null` en un desarrollo que todavía no se califica. */
+  points_awarded: string | null
+  answered_at: string
+}
+
+export interface SubmissionAnswers {
+  student_id: string
+  submitted_at: string | null
+  score: number | null
+  max_score: string
+  pending_manual: boolean
+  items: Array<{ question: Question; answer: StudentAnswer | null }>
+}
+
 export interface NewQuestion {
   question_type: QuestionType
   statement: string
@@ -707,6 +727,24 @@ export const api = {
     request(
       '/api/v1/sessions/join',
       { method: 'POST', body: JSON.stringify({ access_code: accessCode }) },
+      token
+    ),
+
+  /** Lo que respondió el estudiante, pregunta por pregunta (AD-01). */
+  submissionAnswers: (sessionId: string, studentId: string, token?: string): Promise<SubmissionAnswers> =>
+    request(`/api/v1/sessions/${sessionId}/students/${studentId}/answers`, undefined, token),
+
+  /** Pone los puntos de un desarrollo y devuelve la nota recalculada. */
+  gradeEssay: (
+    sessionId: string,
+    studentId: string,
+    questionId: string,
+    points: string,
+    token?: string
+  ): Promise<SubmissionAnswers> =>
+    request(
+      `/api/v1/sessions/${sessionId}/students/${studentId}/answers/${questionId}/grade`,
+      { method: 'PUT', body: JSON.stringify({ points }) },
       token
     ),
 
