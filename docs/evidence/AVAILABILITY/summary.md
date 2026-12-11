@@ -2,6 +2,11 @@
 
 **Tipo:** Disponibilidad · **Resultado:** medición completa (metas en report.md) · **Fecha:** 2026-12-10T18:24:06Z · **Commit:** `8d19000` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

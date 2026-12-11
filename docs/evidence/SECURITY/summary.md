@@ -2,6 +2,11 @@
 
 **Tipo:** Seguridad · **Resultado:** PASA · **Fecha:** 2026-12-10T18:13:44Z · **Commit:** `5147e95` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

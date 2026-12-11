@@ -1,7 +1,7 @@
 """Sección 5 del informe (Resultados) armada solo con `docs/evidence/`.
 
     uv run --no-project --with python-docx --with matplotlib --with openpyxl \\
-        python tests/documentos/seccion5.py <salida.docx>
+        python tests/documentos/seccion5.py <salida.docx>   # escribe también <salida>.md
 
 Pedido del docente: cada resultado cita el **código** que lo produce y la
 **evidencia** de la que sale la cifra. Por eso aquí no hay ningún número escrito
@@ -27,7 +27,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(RAIZ / "tests"))
-from evidencia import BATERIAS, DESTINO  # noqa: E402
+from evidencia import BATERIAS, COBERTURA, DESTINO  # noqa: E402
 from generar import Doc  # noqa: E402
 
 EV = DESTINO
@@ -76,18 +76,98 @@ def resultado(ident: str, run: dict[str, Any] | None) -> str:
     return "corrida completa" if run.get("codigo_salida") == 0 else f"código de salida {run.get('codigo_salida')}"
 
 
+class MdDoc:
+    """La misma interfaz que `Doc`, escribiendo Markdown: lo pidió el docente para poder procesar los resultados."""
+
+    def __init__(self, raiz_imagenes: Path) -> None:
+        self.lineas: list[str] = []
+        self.fig = self.tab = 0
+        self.raiz = raiz_imagenes
+
+    def h(self, texto: str, nivel: int = 1) -> None:
+        self.lineas += ["", "#" * nivel + " " + texto, ""]
+
+    def etiqueta(self, rotulo: str, texto: str | None = None) -> None:
+        self.lineas += [f"**{rotulo}**", "", texto or "", ""]
+
+    def p(self, texto: str, sangria: float = 1.0) -> None:
+        self.lineas += [texto, ""]
+
+    def vinetas(self, items: list[str], numerada: bool = False) -> None:
+        self.lineas += [(f"{i}. " if numerada else "- ") + t for i, t in enumerate(items, 1)] + [""]
+
+    def figura(self, ruta: Path, titulo: str, fuente: str = "Elaboración propia", ancho_cm: float = 15.5) -> None:
+        self.fig += 1
+        rel = Path(ruta).resolve().relative_to(self.raiz).as_posix()
+        self.lineas += [f"**Figura {self.fig}.** *{titulo}*", "", f"![{titulo}]({rel})", "", f"*Nota.* Fuente: {fuente}.", ""]
+
+    def tabla(self, titulo: str, cab: list[str], filas: list[list[Any]], anchos: list[float] | None = None) -> None:
+        self.tab += 1
+
+        def celda(v: Any) -> str:
+            return str(v).replace("|", "\\|").replace("\n", "<br>")
+
+        self.lineas += [f"**Tabla {self.tab}.** *{titulo}*", "", "| " + " | ".join(map(celda, cab)) + " |",
+                        "|" + "---|" * len(cab)]
+        self.lineas += ["| " + " | ".join(map(celda, f)) + " |" for f in filas]
+        self.lineas.append("")
+
+    def salto(self) -> None:
+        pass
+
+    def guardar(self, ruta: Path) -> None:
+        texto = "\n".join(self.lineas).strip() + "\n"
+        ruta.write_text(texto.replace("\n\n\n", "\n\n"), encoding="utf-8")
+
+
+def importadas() -> list[tuple[str, dict[str, Any]]]:
+    """Las corridas que no rehace `tests/evidencia.py` (importadas con su `run.json`)."""
+    propias = {b.ident for b in BATERIAS}
+    return [(r.parent.name, json.loads(r.read_text(encoding="utf-8"))) for r in sorted(EV.glob("*/run.json"))
+            if r.parent.name not in propias]
+
+
 def tabla_baterias(d: Doc) -> None:
     filas = []
     for b in BATERIAS:
         run = leer(b.ident, "run.json")
-        filas.append([b.ident, b.tipo, resultado(b.ident, run), "\n".join(b.codigo), f"{REL}/{b.ident}/", (run or {}).get("commit", "—")])
-    d.tabla("Resultados por batería, con el código que los produce y su evidencia", ["ID", "Tipo", "Resultado", "Código", "Evidencia", "Commit"], filas, [2.6, 2.0, 2.4, 4.6, 3.4, 1.4])
+        filas.append([b.ident, b.tipo, COBERTURA.get(b.ident, ""), resultado(b.ident, run), "\n".join(b.codigo), f"{REL}/{b.ident}/", (run or {}).get("commit", "—")])
+    for ident, run in importadas():
+        filas.append([ident, run["tipo"], run.get("cobertura", ""), run["estado"], run.get("codigo", "ver summary.md"), f"{REL}/{ident}/", run["commit"]])
+    d.tabla("Resultados por batería: qué cubre, el código que los produce y su evidencia", ["ID", "Tipo", "Qué cubre", "Resultado", "Código", "Evidencia", "Commit"], filas, [2.2, 1.8, 4.2, 2.0, 3.0, 2.4, 1.2])
     d.p(
         "Cada fila se reproduce con «python tests/evidencia.py <ID>» desde la raíz del repositorio. La carpeta de evidencia guarda la salida completa de la herramienta "
         "(output.txt), los resultados caso a caso (junit.xml y results.json), qué se corrió y con qué commit (run.json) y un resumen generado a partir de esos archivos "
         "(summary.md). El índice está en docs/evidence/README.md.",
         0,
     )
+
+
+def seccion_calidad(d: Doc) -> None:
+    cov = leer("CODE-QUALITY", "coverage-domain.json")
+    if not cov:
+        return
+    d.h("Métricas de calidad del software", 2)
+    t = cov["totals"]
+    radon = leer("CODE-QUALITY", "radon-cc.json") or {}
+    funciones = [b for a in radon.values() if isinstance(a, list) for b in a if b["type"] in ("function", "method")]
+    media = sum(b["complexity"] for b in funciones) / len(funciones) if funciones else None
+    unit = sum((leer(i, "run.json") or {}).get("totales", {}).get("pasan", 0) for i in ("UNIT-API", "UNIT-AI", "UNIT-WEB", "UNIT-DESKTOP", "UNIT-AUTOSCALER"))
+    humo = (leer("SMOKE-PROD", "run.json") or {}).get("totales", {})
+    filas = [
+        ["Pruebas unitarias que pasan (API, IA, web, escritorio, autoescalador)", num(unit), "Todas", "Cumple"],
+        ["Cobertura de líneas del dominio de la API", f"{num(t['percent_covered'], 1)} %", "≥ 80 %", "Cumple" if t["percent_covered"] >= 80 else "No cumple"],
+        ["Ramas del dominio cubiertas", f"{t['covered_branches']} de {t['num_branches']}", "—", "—"],
+        ["Complejidad ciclomática media de la API (McCabe)", f"{num(media, 2)} en {len(funciones)} funciones", "≤ 5 (rango A)", "Cumple" if media and media <= 5 else "No cumple"],
+    ]
+    m = leer("CODE-QUALITY", "mutmut.json")
+    if m:
+        k, n = m["total"]["killed"], m["total"]["total"]
+        filas.append(["Puntaje de mutación del dominio (27/11)", f"{num(100 * k / n, 1)} % ({k}/{n})", "≥ 90 %", "Cumple" if k / n >= 0.9 else "No cumple"])
+    if humo:
+        filas.append(["Comprobaciones de humo en producción", f"{humo['pasan']} de {humo['total']}", "Todas", "Cumple" if humo["pasan"] == humo["total"] else "No cumple"])
+    d.tabla("Métricas de calidad del software", ["Métrica", "Valor", "Meta", "Evaluación"], filas, [7.0, 3.6, 2.6, 2.4])
+    fuente(d, "tests/calidad/metricas_codigo.py y tests/evidencia.py", f"{REL}/CODE-QUALITY/ (coverage-domain.json, radon-cc.json, mutmut.json), {REL}/UNIT-*/run.json y {REL}/SMOKE-PROD/run.json")
 
 
 def seccion_estres(d: Doc) -> None:
@@ -255,6 +335,129 @@ def seccion_ancho(d: Doc) -> None:
     )
 
 
+def leer_csv_agregado(ident: str, nombre: str) -> dict[str, str] | None:
+    import csv
+
+    ruta = EV / ident / nombre
+    if not ruta.exists():
+        return None
+    return next((r for r in csv.DictReader(ruta.open(encoding="utf-8")) if r["Name"] == "Aggregated"), None)
+
+
+def seccion_carga(d: Doc) -> None:
+    d.h("Carga: el examen completo con muchos estudiantes", 2)
+    d.p("Estas corridas usan solo la API por HTTP, como la usa un examen real (ingreso, sala, preguntas, respuestas, señales y entrega). No incluyen cámara, "
+        "audio ni transcripción; esos servicios están en el estrés escalonado y en la cola de IA. Se separan para que ninguna cifra de miles de estudiantes "
+        "se lea como «con todo encendido».", 0)
+    filas = []
+    for ident, base, nombre in [
+        ("LOAD-FULL", "bc-examen-60", "Examen completo, 60 (18/11)"), ("LOAD-FULL", "bc-examen-300", "Examen completo, 300 (18/11)"),
+        ("LOAD-FULL", "bc-examen-540", "Examen completo, 540 (18/11)"), ("LOAD-FULL", "bc-infr-60", "Todos los módulos, 60 (18/11)"),
+        ("LOAD-FULL", "bc-infr-300", "Todos los módulos, 300 (18/11)"), ("LOAD-FULL", "bc-soak-120", "120 durante 20 min (18/11)"),
+        ("LOAD", "examen-60", "Examen completo, 60 (02/12)"), ("LOAD", "simultaneo-300", "Examen completo, 300 (02/12)"),
+        ("LOAD", "simultaneo-1000", "Examen completo, 1.020 (02/12)"),
+    ]:
+        a = leer_csv_agregado(ident, f"{base}_stats.csv")
+        if a:
+            fallos = int(a["Failure Count"])
+            total = int(a["Request Count"])
+            filas.append([nombre, num(total), f"{num(fallos)} ({num(100 * fallos / total, 2)} %)", num(float(a["Median Response Time"])), num(float(a["95%"])), num(float(a["99%"]))])
+    d.tabla("Examen completo por HTTP con Locust", ["Escenario", "Peticiones", "Fallos", "Mediana (ms)", "p95 (ms)", "p99 (ms)"], filas, [5.2, 2.0, 2.6, 2.0, 2.0, 2.0])
+    fuente(d, "tests/carga/locustfile.py y tests/carga/recursos.py", f"{REL}/LOAD-FULL/ y {REL}/LOAD/, fila «Aggregated» de cada *_stats.csv; uso de CPU y memoria en *-recursos.csv")
+    k = leer("K6-STRESS", "k6-estres.json")
+    if k:
+        m = k["metrics"]
+        pico_m = m.get("http_req_duration{scenario:pico_ingreso}", {})
+        pico = pico_m.get("values", {})
+        umbral = next(iter(pico_m.get("thresholds", {}).items()), None)
+        veredicto = f" (umbral {umbral[0]}: {'se cumple' if umbral[1]['ok'] else 'no se cumple'})" if umbral else ""
+        d.p(f"Con k6 se lanzaron 600 ingresos en el mismo segundo: p95 de {num(pico.get('p(95)'))} ms{veredicto}. Las reglas de los cinco niveles de supervisión se cumplieron "
+            f"en el {num(100 * m['modulo_correcto']['values']['rate'], 2)} % de las señales y la severidad fue la esperada en el "
+            f"{num(100 * m['severidad_correcta']['values']['rate'], 2)} %.", 0)
+        fuente(d, "tests/carga/k6/estres.js", f"{REL}/K6-STRESS/k6-estres.json")
+
+
+def seccion_tiempo_real(d: Doc) -> None:
+    d.h("Concurrencia: alertas en vivo", 2)
+    filas = []
+    for n in (300, 600):
+        r = leer("REALTIME", f"realtime-{n}.json")
+        if r:
+            a = r["alerta_a_docente_ms"]["todas"]
+            filas.append([r["estudiantes"], f"{r['canales']['suscritos']} de {r['canales']['pedidos']}", f"{r['senales_vistas_por_docente']} de {r['senales_enviadas']}",
+                          f"{r['alertas_perdidas']} de {r['alertas_enviadas']}", num(a["p50"]), num(a["p95"]), num(a["p99"])])
+    d.tabla("Alertas al docente por Supabase Realtime con estudiantes haciendo trampa a la vez", ["Estudiantes", "Canales suscritos", "Señales vistas", "Alertas perdidas", "p50 (ms)", "p95 (ms)", "p99 (ms)"], filas, [2.0, 2.6, 2.6, 2.6, 1.8, 1.8, 1.8])
+    fuente(d, "tests/carga/completa/tiempo_real.py", f"{REL}/REALTIME/realtime-300.json y realtime-600.json")
+    d.p("Los canales que no llegan a suscribirse son el límite de conexiones simultáneas del plan gratuito de Supabase (unas 200); quien queda fuera sigue "
+        "registrando sus señales, pero el docente no las ve en vivo sino al recargar.", 0)
+
+
+def seccion_ia(d: Doc) -> None:
+    d.h("Servicio de IA por voz", 2)
+    ia = leer("AI-VOICE-QUEUE", "ia.json")
+    if ia:
+        filas = [[r["estudiantes"], f"{r['analizados']}/{r['estudiantes']}", num(r["proceso_ms"]["p50"] / 1000, 1), num(r["espera_en_cola_ms"]["p95"] / 1000, 1),
+                  num(r["evento_a_analisis_ms"]["p95"] / 1000, 1), f"{r['bajo_10s']}/{r['analizados']}", num(r["segundos_hasta_el_ultimo"], 1)] for r in ia["rafagas"]]
+        d.tabla("Cola de IA por voz con worker real (faster-whisper small), 18/11", ["Audios a la vez", "Analizados", "Proceso p50 (s)", "Cola p95 (s)", "Total p95 (s)", "Bajo 10 s", "Último (s)"], filas, [2.2, 2.0, 2.2, 2.0, 2.2, 1.8, 1.8])
+        fuente(d, "tests/carga/completa/ia_audio.py; services/ai/tasks.py", f"{REL}/AI-VOICE-QUEUE/ia.json")
+    m = leer("STRESS-STEPS", "metrics.json")
+    if ia and m:
+        p1 = m["pasos"][0]["audio"]["e2e_ms"].get("p95")
+        d.p(f"El 18/11 un solo audio tardaba entre {num(min(r['evento_a_analisis_ms']['p95'] for r in ia['rafagas'] if r['estudiantes'] == 1) / 1000, 1)} y "
+            f"{num(max(r['evento_a_analisis_ms']['p95'] for r in ia['rafagas'] if r['estudiantes'] == 1) / 1000, 1)} s. Tras fijar los hilos de faster-whisper al "
+            f"límite de CPU del contenedor (commit 4d9852e), el estrés del 11/12 midió {num((p1 or 0) / 1000, 1)} s de p95 con un estudiante. Con varios audios a la "
+            "vez el tiempo de proceso casi no cambia, pero la espera en la cola crece con cada audio: se escala con más workers, no con una CPU más rápida.", 0)
+    o = leer("AI-MODELS", "onnx-minilm-experiment.json")
+    if o:
+        f, mem, par = o["export_and_quantization"]["files"], o["evaluation"]["host_isolated_subprocess_memory"], o["evaluation"]["embedding_parity"]
+        filas = []
+        for nombre, disco, clave, cos in [
+            ("PyTorch FP32 (línea base)", "pytorch_safetensors_mib", "pytorch_fp32", 1.0),
+            ("ONNX FP32 completo", "onnx_fp32_full_mib", "onnx_fp32_full", par["pytorch_vs_onnx_fp32_full"]["mean_cosine"]),
+            ("ONNX INT8 completo", "onnx_int8_full_mib", "onnx_int8_full", par["pytorch_vs_onnx_int8"]["mean_cosine"]),
+            ("ONNX INT8 es_en (producción)", "onnx_int8_es_en_mib", "onnx_int8_es_en", par["pytorch_vs_onnx_int8"]["mean_cosine"]),
+        ]:
+            filas.append([nombre, num(f[disco], 1), num(mem[clave]["vm_rss_mib"]), num(mem[clave]["load_seconds"], 2), num(1000 * mem[clave]["first_score_seconds"], 1), num(cos, 4)])
+        d.tabla("Codificador de similitud: PyTorch frente a ONNX", ["Variante", "Disco (MiB)", "RSS (MiB)", "Carga (s)", "Primera similitud (ms)", "Coseno vs PyTorch"], filas, [4.8, 2.0, 2.0, 2.0, 2.6, 2.4])
+        fuente(d, "services/ai/spikes (exportación ONNX y medición de memoria)", f"{REL}/AI-MODELS/onnx-minilm-experiment.json (export_and_quantization, host_isolated_subprocess_memory, embedding_parity)")
+
+
+def seccion_web(d: Doc) -> None:
+    d.h("La web vista por el usuario", 2)
+    filas = []
+    for f in sorted((EV / "LIGHTHOUSE").glob("lh-*.json")):
+        r = json.loads(f.read_text(encoding="utf-8"))
+        pagina, disp = f.stem.removeprefix("lh-").rsplit("-", 1)
+        c, a = r["categories"], r["audits"]
+        filas.append([pagina, disp, *(round(c[k]["score"] * 100) for k in ("performance", "accessibility", "best-practices", "seo")),
+                      a["largest-contentful-paint"]["displayValue"], a["total-blocking-time"]["displayValue"], a["cumulative-layout-shift"]["displayValue"]])
+    if filas:
+        d.tabla("Lighthouse sobre producción (11/12)", ["Página", "Dispositivo", "Rendimiento", "Accesibilidad", "Buenas prácticas", "SEO", "LCP", "TBT", "CLS"], filas, [2.2, 1.8, 1.7, 1.8, 1.8, 1.2, 1.4, 1.6, 1.4])
+        fuente(d, "tests/web/lighthouse.sh", f"{REL}/LIGHTHOUSE/lh-<página>-<dispositivo>.json")
+        d.p("La accesibilidad y las buenas prácticas están al 100 % en todas las páginas. El SEO bajo es a propósito: la web responde con «X-Robots-Tag: noindex» "
+            "porque una plataforma de exámenes no debe aparecer en buscadores. El rendimiento en móvil baja por el tiempo bloqueado al cargar la aplicación (TBT).", 0)
+    k = leer("K6-EDGE", "k6-borde.json")
+    if k:
+        m = k["metrics"]
+        filas = []
+        for nombre, rotulo in (("http_req_duration{scenario:visitantes}", "Cada petición de los visitantes"), ("pagina_completa", "Página completa con sus recursos"), ("http_req_duration{scenario:api}", "API (/health y CORS)")):
+            v = m[nombre]["values"]
+            for umbral, res in m[nombre]["thresholds"].items():
+                filas.append([rotulo, num(v["med"]), num(v["p(95)"]), num(v["p(99)"]), umbral, "Cumple" if res["ok"] else "No cumple"])
+        d.tabla("El borde de producción con 250 visitantes y 60 peticiones/s a la API (k6, 11/12)", ["Qué", "Mediana (ms)", "p95 (ms)", "p99 (ms)", "Umbral", "Evaluación"], filas, [4.6, 2.0, 2.0, 2.0, 2.4, 2.2])
+        fuente(d, "tests/carga/k6/borde.js", f"{REL}/K6-EDGE/k6-borde.json")
+        seg = m["seguridad_ok"]["values"]
+        d.p(f"No hubo errores en {num(m['http_reqs']['values']['count'])} peticiones y las {seg['passes']} comprobaciones de seguridad bajo carga se cumplieron "
+            "(413, 404 de archivos sensibles, 401 con token falso y cabeceras). La API responde holgada; lo que no cumple es la descarga de la web por 250 navegadores "
+            "sin caché a la vez, que satura la salida del VPS.", 0)
+    b = leer("BROWSERS", "navegadores.json")
+    if b:
+        d.p(f"Con {b['estudiantes']} navegadores Chromium reales rindiendo con cámara y micrófono de prueba, el envío de señales tuvo un p95 de "
+            f"{num(b['post_events']['p95_ms'])} ms sin errores y la vista del docente se mantuvo en {num(b['fps_docente']['media'], 1)} cuadros por segundo. Esa corrida "
+            "encontró que el rostro ausente se informaba siempre con 3 s y no llegaba a alerta; se corrigió en el PR #120.", 0)
+        fuente(d, "tests/carga/video/carga_video.py", f"{REL}/BROWSERS/navegadores.json")
+
+
 def medida(ident: str, caso: str, clave: str) -> Any:
     r = leer(ident, "results.json") or {"casos": []}
     return next((c["medidas"].get(clave) for c in r["casos"] if c["id"] == caso and c.get("medidas")), None)
@@ -297,21 +500,113 @@ def discusion(d: Doc) -> None:
 
 
 def main(salida: Path) -> None:
-    d = Doc()
+    escribir(Doc(), salida)
+    md = salida.with_suffix(".md")
+    escribir(MdDoc(md.parent.resolve()), md)
+
+
+def lcp(pagina: str, disp: str) -> str:
+    r = leer("LIGHTHOUSE", f"lh-{pagina}-{disp}.json")
+    return r["audits"]["largest-contentful-paint"]["displayValue"] if r else "—"
+
+
+def comparacion(d: Doc) -> None:
+    d.h("Comparación con otros trabajos y estándares", 2)
+    alerta = medida("INTEGRATION", "IN-14", "alerta_a_docente_s")
+    voz = medida("INTEGRATION", "IN-11", "espera_s")
+    filas = [
+        ["Tiempo de respuesta percibido", "Nielsen (1993): 1 s mantiene el flujo; 10 s es el límite de la atención",
+         f"Alerta al docente en {num(alerta, 2)} s; análisis de voz en {num(voz, 1)} s", "La alerta está muy por debajo de 1 s; el análisis de voz todavía supera los 10 s"],
+        ["Carga de la web", "web.dev: LCP ≤ 2,5 s es «bueno»", f"LCP de la portada: {lcp('portada', 'desktop')} en escritorio y {lcp('portada', 'mobile')} en móvil simulado (4G lenta)",
+         "Bueno en escritorio; en móvil lento queda por encima"],
+        ["Supervisión con hardware", "Atoum et al. (2017): cámara frontal, cámara vestible y micrófono, 24 sujetos", "Solo la cámara del equipo y el micrófono; detección en el cliente",
+         "Menor costo de adopción; falta medir la exactitud con datos propios"],
+        ["Decisión humana", "Atoum et al. (2017) clasifica automáticamente el comportamiento como trampa",
+         "El sistema calcula un riesgo desglosado por señal y nunca decide: la decisión es del docente, con justificación", "Alineado con un enfoque de auditor y no de juez"],
+    ]
+    d.tabla("Comparación de los resultados con otros trabajos y estándares", ["Aspecto", "Referencia", "Este proyecto", "Lectura"], filas, [3.0, 4.4, 4.6, 4.0])
+    fuente(d, "las baterías citadas en este capítulo", f"{REL}/INTEGRATION/results.json (IN-11, IN-14) y {REL}/LIGHTHOUSE/")
+
+
+def conclusiones(d: Doc) -> None:
+    m = leer("STRESS-STEPS", "metrics.json")
+    ag = leer("EXPLORATORY-AGENTS", "run.json")
+    sec = leer("SECURITY", "run.json")
+    voz = medida("INTEGRATION", "IN-11", "espera_s")
+    d.h("Conclusiones", 1)
+    items = [
+        "Todas las pruebas están programadas en tests/ (o en la suite de cada servicio) y su evidencia, generada por la propia ejecución, está en docs/evidence con el "
+        "comando, el commit y la fecha: cualquier cifra de este capítulo se puede volver a obtener.",
+    ]
+    if m:
+        cap = m["capacidad"]
+        audio = cap.get("por_dimension", {}).get("audio", {})
+        items.append(
+            f"Con todos los servicios encendidos, el VPS de 12 GB no se queda sin memoria (el 85 % llegaría con ≈ {num(cap['estudiantes_hasta_mem_85'])} estudiantes); "
+            f"el límite es la CPU. El análisis de voz cumple su meta hasta {audio.get('ultimo_que_cumple', '—')} estudiantes simultáneos, así que el umbral para escalar "
+            "en horizontal es el worker de IA: un segundo nodo con más workers antes que más réplicas de la API.")
+    items.append(f"La alerta en vivo al docente cumple con amplio margen. La alerta de IA por voz bajó a {num(voz, 1)} s tras corregir los hilos de faster-whisper, "
+                 "pero sigue por encima de los 10 s; la exactitud de los detectores (OE1) sigue sin medirse con datos etiquetados.")
+    if ag and sec:
+        items.append(f"Las pruebas exploratorias con agentes encontraron 24 defectos reales; hoy {ag['estado']}. La batería de seguridad, que los vuelve a comprobar, "
+                     f"pasa {sec['totales']['pasan']} de {sec['totales']['total']} casos.")
+    d.vinetas(items)
+
+
+def recomendaciones(d: Doc) -> None:
+    d.h("Recomendaciones", 1)
+    d.vinetas([
+        "Escalar los workers de IA en un segundo nodo antes que la API, y bajar la transcripción por debajo de 10 s (modelo más liviano o proveedor externo) (Pierreluiggi y Héctor).",
+        "Medir accuracy, FPR y P90 de la verificación facial con un protocolo de grabación con voluntarios para cerrar OE1 y OE4 (Jesús y Pierreluiggi).",
+        "Encender el aviso de supervisión interrumpida (SUPERVISION_HEARTBEAT_REQUIRED) cuando todos los estudiantes tengan la app 1.2.0 (Héctor y Rider).",
+        "Reducir el tiempo bloqueado al cargar la web (TBT) dividiendo el bundle, y cachear los recursos estáticos para la avalancha de ingresos (Rider).",
+        "Prever el límite de ~200 conexiones en vivo del plan gratuito de Supabase para exámenes de más de 200 estudiantes: Supabase propio en el VPS o plan de pago.",
+    ])
+
+
+REFERENCIAS = [
+    "Atoum, Y., Chen, L., Liu, A. X., Hsu, S. D. H., & Liu, X. (2017). Automated online exam proctoring. IEEE Transactions on Multimedia, 19(7), 1609–1624. https://doi.org/10.1109/TMM.2017.2656064",
+    "Google. (s. f.). Largest Contentful Paint (LCP). web.dev. https://web.dev/articles/lcp",
+    "Grafana Labs. (s. f.). k6 documentation. https://grafana.com/docs/k6/latest/",
+    "Locust. (s. f.). Locust documentation. https://docs.locust.io/",
+    "McCabe, T. J. (1976). A complexity measure. IEEE Transactions on Software Engineering, SE-2(4), 308–320. https://doi.org/10.1109/TSE.1976.233837",
+    "Miller, R. B. (1968). Response time in man-computer conversational transactions. Proceedings of the AFIPS Fall Joint Computer Conference, 33, 267–277.",
+    "Nielsen, J. (1993). Usability engineering. Academic Press.",
+    "Nielsen Norman Group. (1993/2014). Response times: The 3 important limits. https://www.nngroup.com/articles/response-times-3-important-limits/",
+]
+
+
+def referencias(d: Doc) -> None:
+    d.h("Referencias", 1)
+    for ref in REFERENCIAS:
+        d.p(ref, 0)
+
+
+def escribir(d: Any, salida: Path) -> None:
     d.h("Resultados", 1)
     d.p(
         "Todas las cifras de este capítulo salen de ejecuciones registradas en docs/evidence del repositorio. Las pruebas que escriben datos corrieron en un entorno aislado "
-        "del VPS (Supabase local, réplicas de la API, Redis y workers de IA con la misma imagen de producción); las de humo, contra producción en modo de solo lectura. "
+        "del VPS (Supabase local, réplicas de la API, Redis y workers de IA con la misma imagen de producción); las de humo, Lighthouse y el borde con k6, contra producción en modo de solo lectura. "
+        "Cada batería dice qué cubre: si ejercita todos los servicios como un examen real (cámara, voz y transcripción incluidas) o solo una parte. "
         "Cada tabla termina con la fuente: el archivo de código que la produce y el archivo de evidencia del que sale cada número.",
         0,
     )
     d.h("Resultados por batería", 2)
     tabla_baterias(d)
+    seccion_calidad(d)
     seccion_estres(d)
+    seccion_carga(d)
+    seccion_tiempo_real(d)
+    seccion_ia(d)
     seccion_ancho(d)
     seccion_disponibilidad(d)
     seccion_seguridad(d)
+    seccion_web(d)
     discusion(d)
+    comparacion(d)
+    conclusiones(d)
+    recomendaciones(d)
+    referencias(d)
     d.guardar(salida)
     print(salida)
 

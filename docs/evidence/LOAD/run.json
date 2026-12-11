@@ -5,5 +5,6 @@
   "fecha": "2026-12-02T00:00:00",
   "commit": "2d424f5",
   "comando": "python tests/evidencias/importar_previas.py pruebas-out/ev  (corrida original: tests/carga/locustfile.py, tests/carga/preparar.py, tests/carga/recursos.py, tests/carga/docker-compose.carga.yml, tests/carga/nginx.conf, tests/evidencias/ev_carga.py.)",
-  "estado": "medición completa (metas en summary.md)"
+  "estado": "medición completa (metas en summary.md)",
+  "cobertura": "Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz)."
 }

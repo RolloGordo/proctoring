@@ -1,0 +1,11 @@
+{
+  "id": "K6-EDGE",
+  "tipo": "Carga sobre producción (solo lectura)",
+  "titulo": "El borde de producción con 250 visitantes, 60 peticiones/s a la API y las defensas bajo carga (k6)",
+  "fecha": "2026-12-11T00:00:00",
+  "commit": "f1e45a3",
+  "comando": "docker run --rm --network host grafana/k6:0.57.0 run -e WEB=https://proctoring-upao.me -e API=https://api.proctoring-upao.me /k6/borde.js",
+  "estado": "40.668 peticiones, 0 errores; 2 de 5 umbrales de latencia no se cumplen",
+  "cobertura": "Solo lectura de producción: la página con todos sus recursos, `/health` de la API, el preflight de CORS y las defensas (413, 404 de archivos sensibles, 401 con token falso, cabeceras). No crea cuentas ni datos y no entra al examen.",
+  "codigo": "tests/carga/k6/borde.js"
+}

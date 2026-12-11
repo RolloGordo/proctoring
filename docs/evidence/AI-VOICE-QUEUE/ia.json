@@ -1,0 +1,243 @@
+{
+  "audios": {
+    "ajeno": 245744,
+    "enunciado-largo": 483108,
+    "enunciado": 163248
+  },
+  "rafagas": [
+    {
+      "estudiantes": 1,
+      "analizados": 1,
+      "segundos_hasta_el_ultimo": 37.7,
+      "subida_ms": {
+        "n": 1,
+        "p50": 453,
+        "p95": 453,
+        "max": 453,
+        "media": 453
+      },
+      "evento_a_analisis_ms": {
+        "n": 1,
+        "p50": 36755,
+        "p95": 36755,
+        "max": 36755,
+        "media": 36755
+      },
+      "proceso_ms": {
+        "n": 1,
+        "p50": 36369,
+        "p95": 36369,
+        "max": 36369,
+        "media": 36369
+      },
+      "espera_en_cola_ms": {
+        "n": 1,
+        "p50": 386,
+        "p95": 386,
+        "max": 386,
+        "media": 386
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382
+      },
+      "ejemplo_transcripcion": "Mamá, ya voy a bajar al morzar. Dame cinco minutos que estoy terminando un trabajo de la universidad."
+    },
+    {
+      "estudiantes": 1,
+      "analizados": 1,
+      "segundos_hasta_el_ultimo": 25.1,
+      "subida_ms": {
+        "n": 1,
+        "p50": 699,
+        "p95": 699,
+        "max": 699,
+        "media": 699
+      },
+      "evento_a_analisis_ms": {
+        "n": 1,
+        "p50": 23892,
+        "p95": 23892,
+        "max": 23892,
+        "media": 23892
+      },
+      "proceso_ms": {
+        "n": 1,
+        "p50": 23518,
+        "p95": 23518,
+        "max": 23518,
+        "media": 23518
+      },
+      "espera_en_cola_ms": {
+        "n": 1,
+        "p50": 374,
+        "p95": 374,
+        "max": 374,
+        "media": 374
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382
+      },
+      "ejemplo_transcripcion": "Mamá, ya voy a bajar al morzar. Dame cinco minutos que estoy terminando un trabajo de la universidad."
+    },
+    {
+      "estudiantes": 1,
+      "analizados": 1,
+      "segundos_hasta_el_ultimo": 20.8,
+      "subida_ms": {
+        "n": 1,
+        "p50": 281,
+        "p95": 281,
+        "max": 281,
+        "media": 281
+      },
+      "evento_a_analisis_ms": {
+        "n": 1,
+        "p50": 20150,
+        "p95": 20150,
+        "max": 20150,
+        "media": 20150
+      },
+      "proceso_ms": {
+        "n": 1,
+        "p50": 18819,
+        "p95": 18819,
+        "max": 18819,
+        "media": 18819
+      },
+      "espera_en_cola_ms": {
+        "n": 1,
+        "p50": 1331,
+        "p95": 1331,
+        "max": 1331,
+        "media": 1331
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382
+      },
+      "ejemplo_transcripcion": "Mamá, ya voy a bajar al morzar. Dame cinco minutos que estoy terminando un trabajo de la universidad."
+    },
+    {
+      "estudiantes": 5,
+      "analizados": 5,
+      "segundos_hasta_el_ultimo": 65.2,
+      "subida_ms": {
+        "n": 5,
+        "p50": 665,
+        "p95": 738,
+        "max": 738,
+        "media": 632
+      },
+      "evento_a_analisis_ms": {
+        "n": 5,
+        "p50": 40655,
+        "p95": 64172,
+        "max": 64172,
+        "media": 38861
+      },
+      "proceso_ms": {
+        "n": 5,
+        "p50": 22638,
+        "p95": 29803,
+        "max": 29803,
+        "media": 22728
+      },
+      "espera_en_cola_ms": {
+        "n": 5,
+        "p50": 18017,
+        "p95": 40930,
+        "max": 40930,
+        "media": 16133
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382,
+        "enunciado-largo": 0.698,
+        "enunciado": 0.817
+      },
+      "ejemplo_transcripcion": "¿Cuántos segundos como máximo puede dar la alerta de la por vos?"
+    },
+    {
+      "estudiantes": 10,
+      "analizados": 10,
+      "segundos_hasta_el_ultimo": 124.3,
+      "subida_ms": {
+        "n": 10,
+        "p50": 1565,
+        "p95": 1750,
+        "max": 1750,
+        "media": 1576
+      },
+      "evento_a_analisis_ms": {
+        "n": 10,
+        "p50": 74501,
+        "p95": 122210,
+        "max": 122210,
+        "media": 72970
+      },
+      "proceso_ms": {
+        "n": 10,
+        "p50": 22667,
+        "p95": 29649,
+        "max": 29649,
+        "media": 23204
+      },
+      "espera_en_cola_ms": {
+        "n": 10,
+        "p50": 52143,
+        "p95": 96512,
+        "max": 96512,
+        "media": 49766
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382,
+        "enunciado-largo": 0.698,
+        "enunciado": 0.817
+      },
+      "ejemplo_transcripcion": "Mamá, ya voy a bajar al morzar. Dame cinco minutos que estoy terminando un trabajo de la universidad."
+    },
+    {
+      "estudiantes": 30,
+      "analizados": 30,
+      "segundos_hasta_el_ultimo": 405.9,
+      "subida_ms": {
+        "n": 30,
+        "p50": 2388,
+        "p95": 2612,
+        "max": 2699,
+        "media": 2373
+      },
+      "evento_a_analisis_ms": {
+        "n": 30,
+        "p50": 196544,
+        "p95": 376713,
+        "max": 402234,
+        "media": 197035
+      },
+      "proceso_ms": {
+        "n": 30,
+        "p50": 25018,
+        "p95": 34634,
+        "max": 34914,
+        "media": 25720
+      },
+      "espera_en_cola_ms": {
+        "n": 30,
+        "p50": 166526,
+        "p95": 342079,
+        "max": 368404,
+        "media": 171315
+      },
+      "bajo_10s": 0,
+      "similitud_media_por_audio": {
+        "ajeno": 0.382,
+        "enunciado-largo": 0.698,
+        "enunciado": 0.817
+      },
+      "ejemplo_transcripcion": "¿Cuántos segundos como máximo puede dar la alerta de la por vos?"
+    }
+  ]
+}

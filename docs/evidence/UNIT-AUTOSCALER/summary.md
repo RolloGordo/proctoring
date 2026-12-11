@@ -2,6 +2,11 @@
 
 **Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-10T23:47:56Z · **Commit:** `bd1aedb` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** El autoescalador aislado, con Docker simulado.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

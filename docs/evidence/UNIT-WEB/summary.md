@@ -2,6 +2,11 @@
 
 **Tipo:** Unitarias · **Resultado:** PASA · **Fecha:** 2026-12-11T04:08:38Z · **Commit:** `58e0379` (`feat/EN-038-hallazgos-agentes`)
 
+**Qué cubre:** Lógica y componentes de la web aislados (vitest); sin navegador real ni API.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

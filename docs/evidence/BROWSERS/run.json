@@ -1,0 +1,11 @@
+{
+  "id": "BROWSERS",
+  "tipo": "Extremo a extremo bajo carga",
+  "titulo": "8 navegadores Chromium reales rindiendo con la supervisión encendida",
+  "fecha": "2026-11-18T00:00:00",
+  "commit": "c5861ba",
+  "comando": "uv run python video/carga_video.py (paso navegadores)",
+  "estado": "medición completa; defecto encontrado (corregido en #120)",
+  "cobertura": "La web real del examen en Chromium con la supervisión encendida: cámara (video de prueba de Chromium), micrófono (un WAV), detectores de MediaPipe en el navegador, envío de señales y la vista en vivo del docente. Sin la app de escritorio.",
+  "codigo": "tests/carga/video/carga_video.py"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "AI-MODELS",
+  "tipo": "Rendimiento de los modelos de IA",
+  "titulo": "Codificador de similitud (PyTorch frente a ONNX FP32/INT8 y vocabulario es_en) y cola con worker real",
+  "fecha": "2026-11-06T00:00:00",
+  "commit": "b2dd8de",
+  "comando": "scripts de services/ai/spikes; resultados originales en services/ai/results/",
+  "estado": "medición completa",
+  "cobertura": "Los modelos de IA aislados del resto del sistema: carga, memoria, latencia y fidelidad del codificador de similitud, y el worker real de la cola bajo distintos límites de CPU y memoria. No pasa por la API ni por la web.",
+  "codigo": "services/ai/spikes/ (export_onnx_minilm, measure_queue_worker.py, stage0_docker_limits.py)"
+}

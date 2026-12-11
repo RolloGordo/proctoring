@@ -1,0 +1,11 @@
+{
+  "id": "CODE-QUALITY",
+  "tipo": "Calidad del código",
+  "fecha": "2026-12-11T22:02:33+00:00",
+  "commit": "f1e45a3",
+  "titulo": "Cobertura del dominio, complejidad ciclomática y mutación de la API",
+  "comando": "python tests/calidad/metricas_codigo.py pruebas-out/mutmut.json",
+  "codigo": "tests/calidad/metricas_codigo.py",
+  "estado": "medición completa",
+  "cobertura": "El código de la API: toda su suite de pruebas para la cobertura del dominio y el análisis estático para la complejidad."
+}

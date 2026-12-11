@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-11-18T22:42:49.549235+00:00",
+  "estudiantes": 8,
+  "entraron": 8,
+  "minutos": 3.0,
+  "video": "cámara de prueba de Chromium",
+  "audio": ".datos\\voz.wav",
+  "senales_por_tipo": {
+    "face_absent": 8
+  },
+  "senales": 8,
+  "alertas": 0,
+  "post_events": {
+    "n": 8,
+    "errores": 0,
+    "p50_ms": 265.99999999962165,
+    "p95_ms": 327.9999999977008
+  },
+  "deteccion_a_alerta_ms": {
+    "n": 0,
+    "p50": NaN,
+    "p95": NaN,
+    "max": null
+  },
+  "fps_docente": {
+    "muestras": 112,
+    "media": 2.091964285714286,
+    "min": 1.5
+  },
+  "errores_navegador": [
+    "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+    "[supervisión] no se pudo preparar habla: No arrancó en 90000 ms. [etapa=abriendo_la_pista_de_audio isolated=true sab=function cores=12 pistas=1 rate=48000 canales=1 estado=live oidas=0 enviadas=0 desc"
+  ]
+}

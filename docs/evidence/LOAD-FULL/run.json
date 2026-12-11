@@ -1,0 +1,11 @@
+{
+  "id": "LOAD-FULL",
+  "tipo": "Carga y resistencia",
+  "titulo": "Examen completo de 60 a 540 estudiantes, todos los módulos y 20 minutos seguidos (Locust)",
+  "fecha": "2026-11-18T00:00:00",
+  "commit": "c5861ba",
+  "comando": "~/bateria.sh en el VPS (pasos bc-*); informe: uv run python completa/informe_completo.py resultados/",
+  "estado": "medición completa (metas en informe.html)",
+  "cobertura": "La API por HTTP como la usa un examen real (ingreso con código, sala de espera, preguntas, respuestas, señales JSON de todos los módulos y entrega) y el docente refrescando la sala y las alertas. **No** incluye cámara, audio ni transcripción: eso lo miden STRESS-STEPS y AI-VOICE-QUEUE.",
+  "codigo": "tests/carga/locustfile.py, tests/carga/recursos.py, tests/carga/completa/informe_completo.py"
+}

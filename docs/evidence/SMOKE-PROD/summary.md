@@ -2,6 +2,11 @@
 
 **Tipo:** Humo · **Resultado:** PASA · **Fecha:** 2026-12-10T23:49:39Z · **Commit:** `bd1aedb` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

@@ -2,6 +2,11 @@
 
 **Tipo:** Estrés · **Resultado:** medición completa (metas en report.md) · **Fecha:** 2026-12-11T00:51:59Z · **Commit:** `543fad1` (`feat/EN-037-registro-y-validaciones`)
 
+**Qué cubre:** Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA.
+
+
+
+
 ## Cómo se reproduce
 
 ```bash
