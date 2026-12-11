@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../lib/auth-context'
 import { MODULOS_DE_PRESET, comoModulosElegidos, modulo } from '../lib/modulos'
 import { SelectorModulos } from '../components/SelectorModulos'
+import { cantidad } from '../lib/formato'
 
 const PRESETS: Array<{ valor: SupervisionPreset; nombre: string }> = [
   { valor: 'basic', nombre: 'Básica' },
@@ -65,6 +66,8 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
   const [cantidadPreguntas, setCantidadPreguntas] = useState('')
   const [tope, setTope] = useState('')
   const [cantidadBancos, setCantidadBancos] = useState(0)
+  /** De cuántas preguntas se sortea: las incluidas de los bancos, o las propias. */
+  const [disponibles, setDisponibles] = useState<number>()
   const [descripcion, setDescripcion] = useState('')
   const [guardarCodigo, setGuardarCodigo] = useState(false)
   const [mostrarRespuestasCorrectas, setMostrarRespuestasCorrectas] = useState(false)
@@ -109,11 +112,20 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
   }, [id, token])
 
   useEffect(() => {
-    api
-      .listSessionBanks(id, token)
-      .then((bancos) => setCantidadBancos(bancos.length))
+    // La misma regla que el sorteo de la API: con bancos atados cuentan las
+    // incluidas de esos bancos; sin bancos, las preguntas propias del examen.
+    Promise.all([api.listSessionBanks(id, token), api.listSessionBankQuestions(id, token), api.listQuestions(id, token)])
+      .then(([bancos, deBanco, propias]) => {
+        setCantidadBancos(bancos.length)
+        setDisponibles(bancos.length > 0 ? deBanco.filter((item) => item.included).length : propias.length)
+      })
       .catch(() => setCantidadBancos(0))
   }, [id, token])
+
+  const cantidadPedida = cantidadPreguntas.trim() === '' ? undefined : Number(cantidadPreguntas)
+  // AD-05: pedir 50 cuando hay 7 se guardaba y cada estudiante recibía 7 sin aviso.
+  const demasiadasPreguntas =
+    cantidadPedida !== undefined && disponibles !== undefined && disponibles > 0 && cantidadPedida > disponibles
 
   async function guardar(evento: FormEvent): Promise<void> {
     evento.preventDefault()
@@ -121,6 +133,10 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
     setAviso(undefined)
     if (preset === 'custom' && modulos.size === 0) {
       setError('Elige al menos un módulo de supervisión, o un nivel ya armado.')
+      return
+    }
+    if (demasiadasPreguntas) {
+      setError(`Solo hay ${disponibles} preguntas disponibles: cada estudiante no puede recibir ${cantidadPedida}.`)
       return
     }
     // La fecha pasada solo cuenta si se cambió: corregir el título de un examen
@@ -345,16 +361,25 @@ export function EditarSesion({ enPanel = false }: { enPanel?: boolean }) {
                   <input
                     type="number"
                     min={1}
-                    max={500}
+                    max={disponibles ? Math.min(disponibles, 500) : 500}
                     value={cantidadPreguntas}
+                    aria-invalid={demasiadasPreguntas}
                     disabled={hayEstudiantes}
                     onChange={(e) => setCantidadPreguntas(e.target.value)}
                     placeholder="Todas las preguntas disponibles"
                   />
                   <span className="ayuda">
-                    Se sortean de los {cantidadBancos} banco{cantidadBancos === 1 ? '' : 's'}{' '}
-                    asociados en conjunto. Déjalo vacío para usar todas. Máximo 500.
+                    {cantidadBancos === 1
+                      ? 'Se sortean del banco asociado.'
+                      : `Se sortean de los ${cantidadBancos} bancos asociados en conjunto.`}{' '}
+                    {disponibles ? `Hay ${cantidad(disponibles, 'pregunta disponible', 'preguntas disponibles')}. ` : ''}
+                    Déjalo vacío para usar todas. Máximo 500.
                   </span>
+                  {demasiadasPreguntas && (
+                    <p className="aviso" role="alert">
+                      Solo hay {disponibles} preguntas disponibles. Pon {disponibles} o menos, o deja el campo vacío.
+                    </p>
+                  )}
                 </label>
               )}
 

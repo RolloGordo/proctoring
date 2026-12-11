@@ -4,6 +4,7 @@ import { ImportarPreguntas } from '../components/ImportarPreguntas'
 import { api, type Course, type QuestionBank } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
 import { BANCOS_SIN_CURSO, filtrarBancosPorCurso, TODOS_LOS_CURSOS } from '../lib/bank-list'
+import { cantidad } from '../lib/formato'
 
 /**
  * Los bancos del docente.
@@ -282,8 +283,7 @@ export function Bancos() {
                 {tieneBancosSinCurso && <option value={BANCOS_SIN_CURSO}>Sin curso</option>}
               </select>
               <span className="ayuda">
-                {bancosVisibles.length} de {bancos.length} banco
-                {bancos.length === 1 ? '' : 's'}
+                {bancosVisibles.length} de {cantidad(bancos.length, 'banco')}
               </span>
             </label>
           )}

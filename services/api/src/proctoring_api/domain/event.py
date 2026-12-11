@@ -17,6 +17,7 @@ from typing import Any
 from uuid import UUID, uuid4
 
 from proctoring_api.domain.errors import InvalidEventError
+from proctoring_api.domain.evidence import path_belongs_to
 
 #: Longitud maxima de la ruta de evidencia (coincide con el contrato compartido).
 MAX_EVIDENCE_PATH_LENGTH = 512
@@ -120,6 +121,14 @@ class ProctoringEvent:
             if len(evidence_path) > MAX_EVIDENCE_PATH_LENGTH:
                 raise InvalidEventError(
                     f"evidence_path supera los {MAX_EVIDENCE_PATH_LENGTH} caracteres"
+                )
+            # AS-H05: la ruta llega en el cuerpo y el cliente puede escribir cualquiera.
+            # Sin esto, un evento quedaba apuntando a la captura de otro examen u otro
+            # estudiante (la lectura sí se validaba, pero el dato ya estaba guardado).
+            if not path_belongs_to(evidence_path, student_id=student_id, session_id=session_id):
+                raise InvalidEventError(
+                    "evidence_path no pertenece a este examen y estudiante; usa la ruta "
+                    "que devuelve /api/v1/evidence/upload-url"
                 )
 
         return cls(

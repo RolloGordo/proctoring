@@ -23,10 +23,13 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
+from proctoring_api.application.exam_questions import available_questions
 from proctoring_api.application.ports.clock import Clock
 from proctoring_api.application.ports.course_repository import CourseRepository
 from proctoring_api.application.ports.exam_session_repository import ExamSessionRepository
 from proctoring_api.application.ports.participant_repository import ParticipantRepository
+from proctoring_api.application.ports.question_bank_repository import QuestionBankRepository
+from proctoring_api.application.ports.question_repository import QuestionRepository
 from proctoring_api.application.session_access import ensure_teacher_owns_session
 from proctoring_api.domain.errors import AuthorizationError, DomainError
 from proctoring_api.domain.exam_session import (
@@ -146,11 +149,15 @@ class UpdateExamSession:
         participants: ParticipantRepository | None = None,
         courses: CourseRepository | None = None,
         clock: Clock | None = None,
+        questions: QuestionRepository | None = None,
+        banks: QuestionBankRepository | None = None,
     ) -> None:
         self._sessions = sessions
         self._participants = participants
         self._courses = courses
         self._clock = clock
+        self._questions = questions
+        self._banks = banks
 
     def execute(
         self,
@@ -208,6 +215,8 @@ class UpdateExamSession:
             clear_pool_size=changes.clear_pool_size,
             clear_suspicious_activity_limit=changes.clear_suspicious_activity_limit,
         )
+        if changes.question_pool_size is not None:
+            self._check_pool_size(corregida, changes.question_pool_size)
         # Solo si se cambia la hora: corregir el titulo de un examen ya rendido sigue valiendo.
         if changes.starts_at is not None and self._clock is not None:
             ensure_starts_in_future(corregida.starts_at, self._clock.now())
@@ -225,6 +234,22 @@ class UpdateExamSession:
         if sesion is None:
             raise AuthorizationError("No tienes acceso a esta sesion de examen")
         return sesion
+
+    def _check_pool_size(self, sesion: ExamSession, pool_size: int) -> None:
+        """AD-05: pedir más preguntas de las que hay se guardaba sin aviso.
+
+        El sorteo lo trata como «todas», así que el docente creía que cada
+        estudiante recibía 50 cuando había 7. Sin preguntas todavía no hay con
+        qué comparar: el docente puede fijar la cantidad antes de cargarlas.
+        """
+        if self._questions is None:
+            return
+        disponibles = len(available_questions(sesion, self._questions, self._banks))
+        if 0 < disponibles < pool_size:
+            raise InvalidExamSessionError(
+                f"Solo hay {disponibles} preguntas disponibles: cada estudiante no puede "
+                f"recibir {pool_size}. Deja el campo vacío para usar todas."
+            )
 
     def _anyone_inside(self, session_id: UUID) -> bool:
         if self._participants is None:

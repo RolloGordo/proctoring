@@ -246,6 +246,7 @@ export function Participantes() {
                           className="boton boton-texto"
                           disabled={mirando === participante.student_id}
                           onClick={() => setMirando(participante.student_id)}
+                          aria-label={`Ver la cámara de ${nombreVisible(participante)}`}
                         >
                           {mirando === participante.student_id ? 'Mirando' : 'Ver cámara'}
                         </button>
@@ -259,6 +260,7 @@ export function Participantes() {
                           className="boton boton-secundario"
                           disabled={revisando === participante.student_id}
                           onClick={() => void revisar(participante.student_id, true)}
+                          aria-label={`Admitir a ${nombreVisible(participante)}`}
                         >
                           Admitir
                         </button>
@@ -267,6 +269,7 @@ export function Participantes() {
                           className="boton boton-texto"
                           disabled={revisando === participante.student_id}
                           onClick={() => void revisar(participante.student_id, false)}
+                          aria-label={`Rechazar a ${nombreVisible(participante)}`}
                         >
                           Rechazar
                         </button>
@@ -289,6 +292,15 @@ export function Participantes() {
 }
 
 /** El nombre con el que se rotula la cámara. */
+/**
+ * Cómo se nombra al estudiante en los botones de su fila. Sin esto todos se
+ * anunciaban «Admitir» y «Rechazar», y un lector de pantalla no distinguía de
+ * quién era cada uno fuera del contexto de la fila (hallazgo AD-10).
+ */
+function nombreVisible(participante: Participant): string {
+  return participante.student_name ?? participante.student_email ?? participante.student_id.slice(0, 8)
+}
+
 function nombreDe(participantes: Participant[] | undefined, studentId: string): string | undefined {
   return (participantes ?? []).find((p) => p.student_id === studentId)?.student_name ?? undefined
 }

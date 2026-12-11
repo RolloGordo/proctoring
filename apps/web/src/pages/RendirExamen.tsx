@@ -14,7 +14,7 @@ import {
 import { useAuth } from '../lib/auth-context'
 import { formatRemainingTime, unansweredCount } from '../lib/exam-progress'
 import { ColaDeGuardado } from '../lib/cola-de-guardado'
-import { soloHora } from '../lib/formato'
+import { puntos, soloHora } from '../lib/formato'
 import { detectoresDe, necesitaAudio } from '../supervision/detectores'
 import { loadCalibration } from '../supervision/calibration'
 import type { AjustesMonitoreo } from '../supervision/monitoreo'
@@ -591,7 +591,7 @@ export function RendirExamen() {
                 <h4>
                   Pregunta {enCurso + 1} de {total}
                 </h4>
-                <span className="tenue">{actual?.points} pts</span>
+                <span className="tenue">{puntos(actual?.points)}</span>
               </div>
               {actual && (
                 <>

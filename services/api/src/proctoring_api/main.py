@@ -734,7 +734,12 @@ def create_app(
     )
     app.state.bank_repository = bank_repository
     app.state.update_session = UpdateExamSession(
-        session_repository, participant_repository, course_repository, clock
+        session_repository,
+        participant_repository,
+        course_repository,
+        clock,
+        question_repository,
+        bank_repository,
     )
     app.state.cancel_session = CancelExamSession(session_repository, clock)
     app.state.delete_session = DeleteExamSession(session_repository, participant_repository)

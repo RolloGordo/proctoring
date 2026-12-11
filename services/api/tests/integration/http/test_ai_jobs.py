@@ -73,7 +73,7 @@ def examen_con_habla(app: Any, *, student_id: UUID = DEFAULT_DEV_STUDENT_ID) -> 
         event_type=EventType.SPEECH_DETECTED,
         started_at=NOW,
         duration_ms=8_000,
-        evidence_path="audio/fragmento.webm",
+        evidence_path=f"{sesion.id}/{student_id}/fragmento.webm",
     )
     app.state.event_repository.save(evento)
     return {"sesion": sesion, "pregunta": pregunta, "evento": evento}
@@ -89,7 +89,7 @@ class TestElTrabajoDeAudio:
         cuerpo = respuesta.json()
         # Sin el enunciado el worker no tiene con que comparar la transcripcion.
         assert cuerpo["question_statement"] == ENUNCIADO
-        assert cuerpo["audio_path"] == "audio/fragmento.webm"
+        assert cuerpo["audio_path"] == datos["evento"].evidence_path
         assert cuerpo["similarity_threshold"] == 0.6
         assert cuerpo["synthetic_threshold"] == 0.5
 
@@ -131,7 +131,7 @@ class TestElTrabajoDeAudio:
             event_type=EventType.FOCUS_LOST,
             started_at=NOW,
             duration_ms=3000,
-            evidence_path="img/x.jpg",
+            evidence_path=f"{sesion.id}/{DEFAULT_DEV_STUDENT_ID}/x.jpg",
         )
         app.state.event_repository.save(evento)
 
@@ -230,7 +230,7 @@ class TestLaApiDecideSiAlerta:
             event_type=EventType.SPEECH_DETECTED,
             started_at=NOW,
             duration_ms=5000,
-            evidence_path="audio/otro.webm",
+            evidence_path=f"{exigente.id}/{DEFAULT_DEV_STUDENT_ID}/otro.webm",
         )
         app.state.event_repository.save(evento)
 
@@ -657,7 +657,7 @@ class TestElWorkerNoNecesitaLaClaveDeServicio:
 
         cuerpo = client.get(f"/api/v1/internal/audio-jobs/{datos['evento'].id}").json()
 
-        assert cuerpo["audio_path"] == "audio/fragmento.webm"
+        assert cuerpo["audio_path"] == datos["evento"].evidence_path
         assert cuerpo["audio_bucket"]
 
     def test_sin_almacenamiento_el_trabajo_sigue_sirviendo(self, app: Any) -> None:
@@ -676,7 +676,7 @@ class TestElWorkerNoNecesitaLaClaveDeServicio:
         trabajo = sin_storage.execute(datos["evento"].id)
 
         assert trabajo.audio_url is None
-        assert trabajo.audio_path == "audio/fragmento.webm"
+        assert trabajo.audio_path == datos["evento"].evidence_path
 
 
 class TestPreguntaDeBanco:
@@ -705,7 +705,7 @@ class TestPreguntaDeBanco:
             event_type=EventType.SPEECH_DETECTED,
             started_at=NOW,
             duration_ms=8_000,
-            evidence_path="audio/de-banco.webm",
+            evidence_path=f"{datos['sesion'].id}/{datos['evento'].student_id}/de-banco.webm",
         )
         app.state.event_repository.save(evento)
 

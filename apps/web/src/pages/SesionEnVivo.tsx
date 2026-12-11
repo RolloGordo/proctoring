@@ -12,6 +12,7 @@ import {
 import { useAuth } from '../lib/auth-context'
 import { supabase } from '../lib/supabase'
 import {
+  cantidad,
   detalleEvento,
   duracion,
   fechaLarga,
@@ -401,7 +402,7 @@ export function SesionEnVivo({ enLienzo = false }: { enLienzo?: boolean } = {}) 
         <section className="bloque">
           <div className="encabezado-seccion">
             <h2>Cámaras en vivo</h2>
-            <span className="tenue">{participantesActivos.length} estudiantes rindiendo</span>
+            <span className="tenue">{cantidad(participantesActivos.length, 'estudiante rindiendo', 'estudiantes rindiendo')}</span>
           </div>
           <div className="tarjeta">
             <div className="tarjeta-cuerpo">

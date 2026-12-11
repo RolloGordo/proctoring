@@ -172,8 +172,34 @@ export const DECISIONES: Record<DecisionType, { nombre: string; detalle: string 
   }
 }
 
+/**
+ * La decisión como **estado** («Descartado»), para tablas e historial. Los
+ * nombres de `DECISIONES` son verbos porque se eligen («Descartar»); mostrados
+ * como estado en Entregas parecían un botón (hallazgo AD-09).
+ */
+const ESTADOS_DECISION: Record<DecisionType, string> = {
+  confirmed: 'Confirmado',
+  dismissed: 'Descartado',
+  retake: 'Repetirá el examen'
+}
+
 export function nombreDecision(decision: DecisionType): string {
-  return DECISIONES[decision].nombre
+  return ESTADOS_DECISION[decision]
+}
+
+/**
+ * «1 pregunta», «2 preguntas», «0 preguntas». Antes se pegaba la «s» a mano y
+ * aparecía «1 preguntas» o «los 1 banco» (hallazgo AD-08).
+ */
+export function cantidad(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n.toLocaleString('es-PE')} ${n === 1 ? singular : plural}`
+}
+
+/** Puntaje corto: «1 pt», «0 pts», «2.5 pts» (nunca «0.0 pts» ni «1 pts»). */
+export function puntos(n: number | string | null | undefined): string {
+  const valor = Number(n ?? 0)
+  const texto = (Number.isFinite(valor) ? valor : 0).toLocaleString('es-PE', { maximumFractionDigits: 2 })
+  return `${texto} ${valor === 1 ? 'pt' : 'pts'}`
 }
 
 const NIVELES: Record<RiskLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto' }

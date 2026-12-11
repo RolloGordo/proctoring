@@ -14,6 +14,7 @@ import { useAuth } from '../lib/auth-context'
 import { supabase } from '../lib/supabase'
 import {
   DECISIONES,
+  cantidad,
   detalleEvento,
   duracion,
   fechaLarga,
@@ -366,7 +367,7 @@ export function RevisionCaso() {
       <section className="bloque">
         <div className="encabezado-seccion">
           <h2>Línea de tiempo</h2>
-          <span className="tenue">{events.length} señales</span>
+          <span className="tenue">{cantidad(events.length, 'señal', 'señales')}</span>
         </div>
         <div className="tarjeta">
           {events.length === 0 ? (

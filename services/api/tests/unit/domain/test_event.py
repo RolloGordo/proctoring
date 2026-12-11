@@ -87,7 +87,22 @@ class TestEvidencePath:
             make(evidence_path="a" * 513)
 
     def test_strips_whitespace(self) -> None:
-        assert make(evidence_path="  s/e/f.jpg  ").evidence_path == "s/e/f.jpg"
+        ruta = f"{SESSION}/{STUDENT}/f.jpg"
+        assert make(evidence_path=f"  {ruta}  ").evidence_path == ruta
+
+    @pytest.mark.parametrize(
+        "ruta",
+        [
+            f"{uuid4()}/{STUDENT}/f.jpg",  # otro examen
+            f"{SESSION}/{uuid4()}/f.jpg",  # otro estudiante
+            "audio/f.webm",  # sin la forma examen/estudiante/archivo
+            f"{SESSION}/{STUDENT}/../f.jpg",
+        ],
+    )
+    def test_rejects_a_path_of_another_exam_or_student(self, ruta: str) -> None:
+        """AS-H05: la ruta de la evidencia tiene que ser de este examen y estudiante."""
+        with pytest.raises(InvalidEventError, match="no pertenece"):
+            make(evidence_path=ruta)
 
 
 class TestImmutability:
@@ -114,7 +129,7 @@ class TestNeedsAudioAnalysis:
         speech = make(
             event_type=EventType.SPEECH_DETECTED,
             question_id=QUESTION,
-            evidence_path="session/student/audio.webm",
+            evidence_path=f"{SESSION}/{STUDENT}/audio.webm",
         )
         assert speech.needs_audio_analysis is True
 

@@ -79,7 +79,7 @@ class TestAudioAnalysisQueue:
             an_input(
                 event_type=EventType.SPEECH_DETECTED,
                 question_id=QUESTION,
-                evidence_path="session/student/audio.webm",
+                evidence_path=f"{SESSION}/{STUDENT}/audio.webm",
             )
         )
 
