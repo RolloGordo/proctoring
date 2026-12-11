@@ -34,6 +34,7 @@ from proctoring_api.adapters.inbound.http.routers import (
 )
 from proctoring_api.adapters.inbound.qti.package import parse_upload
 from proctoring_api.adapters.outbound.clock import SystemClock
+from proctoring_api.adapters.outbound.hmac_attestation import HmacDesktopAttestation
 from proctoring_api.adapters.outbound.memory.alert_repository import InMemoryAlertRepository
 from proctoring_api.adapters.outbound.memory.answer_repository import InMemoryAnswerRepository
 from proctoring_api.adapters.outbound.memory.audio_analysis_repository import (
@@ -104,6 +105,10 @@ from proctoring_api.application.use_cases.edit_questions import (
     DeleteQuestion,
     UpdateQuestion,
 )
+from proctoring_api.application.use_cases.grade_answers import (
+    GradeEssayAnswer,
+    ListSubmissionAnswers,
+)
 from proctoring_api.application.use_cases.identify_user import IdentifyUser
 from proctoring_api.application.use_cases.import_qti import ImportQtiIntoBank
 from proctoring_api.application.use_cases.join_exam_session import JoinExamSession
@@ -134,6 +139,7 @@ from proctoring_api.application.use_cases.manage_courses import (
     ListCourseMembers,
     ListMyCourses,
     ListTeacherCourses,
+    UnenrollStudentFromCourse,
 )
 from proctoring_api.application.use_cases.manage_enrollment import (
     EnrollInExam,
@@ -157,6 +163,10 @@ from proctoring_api.application.use_cases.review_case import (
     ListSessionRisk,
     RecordDecision,
     ReviewStudentCase,
+)
+from proctoring_api.application.use_cases.supervision_heartbeat import (
+    RecordHeartbeat,
+    SupervisionWatch,
 )
 from proctoring_api.config import ENVS_WITHOUT_AUTH, Settings
 from proctoring_api.domain.evidence import EvidenceKind
@@ -663,6 +673,20 @@ def create_app(
     app.state.request_identity_check = RequestIdentityCheck(
         participant_repository, reference_face_repository, job_queue, settings.dev_student_id
     )
+    app.state.submission_answers = ListSubmissionAnswers(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
+    app.state.grade_essay = GradeEssayAnswer(
+        session_repository,
+        participant_repository,
+        question_repository,
+        answer_repository,
+        bank_repository,
+    )
     app.state.review_case = ReviewStudentCase(
         event_repository,
         alert_repository,
@@ -700,6 +724,7 @@ def create_app(
     )
     app.state.set_course_cover = SetCourseCover(course_repository, course_covers)
     app.state.enroll_student = EnrollStudentInCourse(course_repository, profile_repository, clock)
+    app.state.unenroll_student = UnenrollStudentFromCourse(course_repository)
     app.state.list_course_members = ListCourseMembers(course_repository, profile_repository)
     app.state.list_my_courses = ListMyCourses(
         course_repository, session_repository, settings.dev_student_id, course_covers
@@ -734,7 +759,12 @@ def create_app(
     )
     app.state.bank_repository = bank_repository
     app.state.update_session = UpdateExamSession(
-        session_repository, participant_repository, course_repository, clock
+        session_repository,
+        participant_repository,
+        course_repository,
+        clock,
+        question_repository,
+        bank_repository,
     )
     app.state.cancel_session = CancelExamSession(session_repository, clock)
     app.state.delete_session = DeleteExamSession(session_repository, participant_repository)
@@ -760,11 +790,23 @@ def create_app(
     app.state.list_session_banks = ListSessionBanks(bank_repository, session_repository)
     app.state.participant_repository = participant_repository
     app.state.answer_repository = answer_repository
+    app.state.record_heartbeat = RecordHeartbeat(
+        participant_repository,
+        clock,
+        HmacDesktopAttestation(settings.desktop_attestation_key),
+        settings.dev_student_id,
+    )
+    supervision_watch = SupervisionWatch(
+        participant_repository,
+        clock,
+        app.state.register_event,
+        required=settings.supervision_heartbeat_required,
+    )
     app.state.enroll_in_exam = EnrollInExam(
         participant_repository, session_repository, clock, settings.dev_student_id
     )
     app.state.list_participants = ListSessionParticipantsWithNames(
-        participant_repository, session_repository, profile_repository
+        participant_repository, session_repository, profile_repository, supervision_watch
     )
     app.state.review_identity = ReviewParticipantIdentity(
         participant_repository,
@@ -790,6 +832,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         question_repository,
+        answer_repository,
     )
     app.state.save_answers = SaveAnswers(
         answer_repository,
@@ -799,6 +842,7 @@ def create_app(
         clock,
         settings.dev_student_id,
         bank_repository,
+        supervision_watch,
     )
     app.state.list_my_answers = ListMyAnswers(
         answer_repository, participant_repository, settings.dev_student_id

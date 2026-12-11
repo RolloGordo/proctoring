@@ -46,6 +46,8 @@ from proctoring_api.domain.question_bank import QuestionBank
 from proctoring_api.domain.severity import Severity
 
 NOW = datetime(2026, 10, 5, 15, 0, tzinfo=UTC)
+EVENT_SESSION = uuid4()
+EVENT_STUDENT = uuid4()
 
 #: El examen sale aparte porque dos pruebas lo miran de cerca, y con el tipo
 #: puesto en vez de `object`.
@@ -99,14 +101,14 @@ EJEMPLOS: dict[ModuleType, object] = {
         created_at=NOW,
     ),
     event_repository: ProctoringEvent.create(
-        session_id=uuid4(),
-        student_id=uuid4(),
+        session_id=EVENT_SESSION,
+        student_id=EVENT_STUDENT,
         event_type=EventType.FOCUS_LOST,
         started_at=NOW,
         question_id=uuid4(),
         duration_ms=1200,
         metadata={"veces": 2},
-        evidence_path="evidences/una.jpg",
+        evidence_path=f"{EVENT_SESSION}/{EVENT_STUDENT}/una.jpg",
     ),
     audio_analysis_repository: AudioAnalysis(
         id=uuid4(),

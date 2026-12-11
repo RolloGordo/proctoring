@@ -45,6 +45,10 @@ class CourseRepository(Protocol):
         """
         ...
 
+    def unenroll(self, course_id: UUID, student_id: UUID) -> bool:
+        """Quita al estudiante del curso. Devuelve `False` si no estaba matriculado."""
+        ...
+
     def list_enrollments(self, course_id: UUID) -> Sequence[CourseEnrollment]:
         """Los matriculados de un curso, por orden de llegada."""
         ...

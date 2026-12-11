@@ -59,6 +59,7 @@ carga la ventana, escribe su código de acceso y el examen sale de ahí:
 | `PROCTORING_STUDENT_ID`                 | Respaldo para el panel local y para desarrollar **sin** login.                   | UUID nulo                             |
 | `PROCTORING_WEB_URL`                    | Dónde vive la web del examen. En producción, la URL del despliegue.              | `http://localhost:5173`               |
 | `PROCTORING_API_URL`                    | A dónde van los eventos.                                                         | `http://localhost:8000/api/v1/events` |
+| `PROCTORING_DESKTOP_KEY`                | Clave con la que se firma el latido de supervisión (AT-20). Se hornea al construir el instalador y tiene que ser la misma que `DESKTOP_ATTESTATION_KEY` de la API. Sin ella el latido sale sin firma. | vacía |
 | `PROCTORING_KIOSK`                      | `1` fuerza el modo kiosco en desarrollo.                                         | apagado en dev                        |
 | `PROCTORING_DISABLE_CONTENT_PROTECTION` | `1` deja que la ventana salga en capturas, para grabar evidencia.                | apagado                               |
 

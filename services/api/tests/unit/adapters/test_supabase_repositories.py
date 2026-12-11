@@ -68,7 +68,7 @@ class TestEventRepository:
             started_at=STARTED_AT,
             duration_ms=4_200,
             metadata={"yaw_deg": -31.4},
-            evidence_path="a/b/c.jpg",
+            evidence_path=f"{SESSION}/{STUDENT}/c.jpg",
         )
 
         repository.save(event)
@@ -117,7 +117,7 @@ class TestEventRepository:
             started_at=STARTED_AT,
             duration_ms=5_600,
             metadata={"source": "silero_vad"},
-            evidence_path="a/b/c.webm",
+            evidence_path=f"{SESSION}/{STUDENT}/c.webm",
         )
         repository.save(original)
 

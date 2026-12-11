@@ -62,6 +62,10 @@ class InMemoryCourseRepository:
             )
             return True
 
+    def unenroll(self, course_id: UUID, student_id: UUID) -> bool:
+        with self._lock:
+            return self._enrollments.pop((course_id, student_id), None) is not None
+
     def list_enrollments(self, course_id: UUID) -> Sequence[CourseEnrollment]:
         with self._lock:
             found = [e for e in self._enrollments.values() if e.course_id == course_id]

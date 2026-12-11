@@ -27,6 +27,7 @@ from proctoring_api.adapters.inbound.http.schemas import (
     UpdateExamSessionRequest,
 )
 from proctoring_api.application.use_cases.create_exam_session import CreateExamSessionInput
+from proctoring_api.domain.exam_session import client_module_settings
 
 router = APIRouter(prefix="/api/v1/sessions", tags=["sessions"])
 
@@ -162,7 +163,8 @@ def join_exam_session(
         duration_minutes=sesion.duration_minutes,
         entry_tolerance_minutes=sesion.entry_tolerance_minutes,
         can_enter_now=resultado.can_enter_now,
-        modules=sesion.modules,
+        # AT-32: el estudiante no recibe los umbrales que solo usa el servidor.
+        modules=client_module_settings(sesion.modules),
         watched_modules=sorted(sesion.watched_modules),
     )
 

@@ -39,6 +39,10 @@ from proctoring_api.application.use_cases.edit_questions import (
     DeleteQuestion,
     UpdateQuestion,
 )
+from proctoring_api.application.use_cases.grade_answers import (
+    GradeEssayAnswer,
+    ListSubmissionAnswers,
+)
 from proctoring_api.application.use_cases.identify_user import IdentifyUser
 from proctoring_api.application.use_cases.import_qti import ImportQtiIntoBank
 from proctoring_api.application.use_cases.join_exam_session import JoinExamSession
@@ -69,6 +73,7 @@ from proctoring_api.application.use_cases.manage_courses import (
     ListCourseMembers,
     ListMyCourses,
     ListTeacherCourses,
+    UnenrollStudentFromCourse,
 )
 from proctoring_api.application.use_cases.manage_enrollment import (
     EnrollInExam,
@@ -93,6 +98,7 @@ from proctoring_api.application.use_cases.review_case import (
     RecordDecision,
     ReviewStudentCase,
 )
+from proctoring_api.application.use_cases.supervision_heartbeat import RecordHeartbeat
 from proctoring_api.config import Settings
 from proctoring_api.domain.errors import AuthenticationError
 from proctoring_api.domain.user import AuthenticatedUser
@@ -246,6 +252,11 @@ def get_set_course_cover(request: Request) -> SetCourseCover:
     return use_case
 
 
+def get_unenroll_student(request: Request) -> UnenrollStudentFromCourse:
+    use_case: UnenrollStudentFromCourse = request.app.state.unenroll_student
+    return use_case
+
+
 def get_enroll_student(request: Request) -> EnrollStudentInCourse:
     use_case: EnrollStudentInCourse = request.app.state.enroll_student
     return use_case
@@ -258,6 +269,21 @@ def get_list_course_members(request: Request) -> ListCourseMembers:
 
 def get_list_my_courses(request: Request) -> ListMyCourses:
     use_case: ListMyCourses = request.app.state.list_my_courses
+    return use_case
+
+
+def get_record_heartbeat(request: Request) -> RecordHeartbeat:
+    use_case: RecordHeartbeat = request.app.state.record_heartbeat
+    return use_case
+
+
+def get_submission_answers(request: Request) -> ListSubmissionAnswers:
+    use_case: ListSubmissionAnswers = request.app.state.submission_answers
+    return use_case
+
+
+def get_grade_essay(request: Request) -> GradeEssayAnswer:
+    use_case: GradeEssayAnswer = request.app.state.grade_essay
     return use_case
 
 
@@ -461,9 +487,13 @@ RequestCourseCoverUploadDep = Annotated[
 ]
 SetCourseCoverDep = Annotated[SetCourseCover, Depends(get_set_course_cover)]
 EnrollStudentDep = Annotated[EnrollStudentInCourse, Depends(get_enroll_student)]
+UnenrollStudentDep = Annotated[UnenrollStudentFromCourse, Depends(get_unenroll_student)]
 ListCourseMembersDep = Annotated[ListCourseMembers, Depends(get_list_course_members)]
 ListMyCoursesDep = Annotated[ListMyCourses, Depends(get_list_my_courses)]
 ReviewCaseDep = Annotated[ReviewStudentCase, Depends(get_review_case)]
+RecordHeartbeatDep = Annotated[RecordHeartbeat, Depends(get_record_heartbeat)]
+SubmissionAnswersDep = Annotated[ListSubmissionAnswers, Depends(get_submission_answers)]
+GradeEssayDep = Annotated[GradeEssayAnswer, Depends(get_grade_essay)]
 RecordDecisionDep = Annotated[RecordDecision, Depends(get_record_decision)]
 ListDecisionsDep = Annotated[ListSessionDecisions, Depends(get_list_decisions)]
 ListSessionRiskDep = Annotated[ListSessionRisk, Depends(get_list_session_risk)]

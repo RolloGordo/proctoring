@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { NewQuestion } from '../lib/api'
+import { cantidad, puntos } from '../lib/formato'
 
 export interface GrupoPreguntasImportadas {
   id: string
@@ -67,7 +68,7 @@ export function VistaPreviaImportacion({
             <select value={grupo.id} onChange={(evento) => elegirGrupo(evento.target.value)}>
               {grupos.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.nombre} ({item.preguntas.length} preguntas)
+                  {item.nombre} ({cantidad(item.preguntas.length, 'pregunta')})
                 </option>
               ))}
             </select>
@@ -124,7 +125,7 @@ export function VistaPreviaImportacion({
               <span className="importacion-pregunta-tipo">Vista del estudiante</span>
               <h4>Pregunta {indice + 1} de {grupo.preguntas.length}</h4>
             </div>
-            <span className="importacion-simulacion-puntos">{pregunta.points ?? '1'} pts</span>
+            <span className="importacion-simulacion-puntos">{puntos(pregunta.points ?? 1)}</span>
           </div>
           {seleccionable && (
             <label className="vista-previa-incluir">

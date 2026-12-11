@@ -13,7 +13,7 @@ acepte antes de empezar es la diferencia entre supervisar y espiar.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import datetime
+from datetime import datetime, timedelta
 from enum import StrEnum
 from uuid import UUID, uuid4
 
@@ -37,6 +37,21 @@ class VerificationStatus(StrEnum):
     REJECTED = "rejected"
 
 
+class SupervisionClient(StrEnum):
+    """Quién manda el latido de supervisión (hallazgos AT-19 y AT-20)."""
+
+    #: La app de escritorio, con su firma verificada por la API.
+    DESKTOP = "desktop"
+    #: Algo que dice ser la app de escritorio pero sin firma válida (o la API no
+    #: tiene la clave para comprobarla).
+    DESKTOP_UNVERIFIED = "desktop_unverified"
+
+
+#: Sin latido durante este tiempo, la supervisión se da por interrumpida. La app
+#: late cada 30 s: tres latidos perdidos seguidos no son un corte de red de paso.
+HEARTBEAT_TIMEOUT = timedelta(seconds=90)
+
+
 #: Estados que permiten rendir el examen.
 CAN_TAKE_EXAM = frozenset({VerificationStatus.VERIFIED, VerificationStatus.MANUALLY_APPROVED})
 
@@ -57,6 +72,12 @@ class SessionParticipant:
     started_at: datetime | None = None
     submitted_at: datetime | None = None
     score: float | None = None
+    #: Último latido de la app de escritorio (AT-19). `None`: nunca llegó uno.
+    last_heartbeat_at: datetime | None = None
+    heartbeat_client: SupervisionClient | None = None
+    #: Cuándo se avisó al docente de que se cortó la supervisión. Se limpia al
+    #: volver el latido, así que cada corte avisa una sola vez.
+    supervision_lost_at: datetime | None = None
 
     @classmethod
     def enroll(
@@ -147,6 +168,36 @@ class SessionParticipant:
             verification_status=VerificationStatus.REJECTED,
             verification_reviewed_by=teacher_id,
         )
+
+    def heartbeat(self, moment: datetime, client: SupervisionClient) -> SessionParticipant:
+        """La app de escritorio sigue viva y vigilando."""
+        return self._replace(
+            last_heartbeat_at=moment, heartbeat_client=client, supervision_lost_at=None
+        )
+
+    def supervision_lost(self, moment: datetime) -> SessionParticipant:
+        return self._replace(supervision_lost_at=moment)
+
+    def supervision_gap(self, now: datetime) -> str | None:
+        """Por qué la supervisión de este estudiante no está llegando, o `None`.
+
+        Solo cuenta mientras puede rendir (admitido y sin entregar), y solo una
+        vez por corte. Un cliente que bloquea lo que manda la app (AT-19) o que
+        rinde en un navegador fingiendo ser la app (AT-20) deja de latir: antes
+        era indistinguible de un estudiante limpio, que simplemente no tiene
+        señales.
+
+        - `no_heartbeat`: nunca latió desde que fue admitido.
+        - `heartbeat_stopped`: latía y dejó de hacerlo.
+        """
+        if not self.can_take_exam or self.supervision_lost_at is not None:
+            return None
+        if self.last_heartbeat_at is not None:
+            return "heartbeat_stopped" if now - self.last_heartbeat_at > HEARTBEAT_TIMEOUT else None
+        desde = self.verified_at or self.consent_at
+        if desde is not None and now - desde > HEARTBEAT_TIMEOUT:
+            return "no_heartbeat"
+        return None
 
     def started(self, moment: datetime) -> SessionParticipant:
         if self.started_at is not None:

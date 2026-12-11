@@ -20,6 +20,7 @@ viejo pasa a estado `Sustituida por ADR-XXXX`. El historial es el valor.
 | [0009](0009-monorepo-github-actions-despliegue-gratuito.md) | Monorepo con GitHub Actions; Vercel, Render y Hugging Face Spaces | Aceptada |
 | [0010](0010-autenticacion-en-la-api-no-en-rls.md) | La autorización del estudiante vive en la API, no en RLS | Aceptada |
 | [0011](0011-escalabilidad-horizontal.md) | La API escala en horizontal: réplicas sin estado detrás de un balanceador | Aceptada |
+| [0012](0012-limites-de-confiar-en-el-cliente.md) | Lo que corre en el equipo del estudiante se puede manipular: qué se protege y qué se acepta | Aceptada |
 
 ## Las dos restricciones que explican casi todo
 

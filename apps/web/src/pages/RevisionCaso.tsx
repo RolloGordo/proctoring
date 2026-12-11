@@ -1,19 +1,22 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   api,
   type CaseFile,
   type DecisionType,
   type EventType,
-  type ProctoringEvent
+  type ProctoringEvent,
+  type SubmissionAnswers
 } from '../lib/api'
 import { PorPasos } from '../components/ControlesLista'
 import { descargar, nombreSeguro, senalesACsv } from '../lib/exportar'
 import { NotaDestacada } from '../components/NotaDestacada'
+import { RespuestasEstudiante } from '../components/RespuestasEstudiante'
 import { useAuth } from '../lib/auth-context'
 import { supabase } from '../lib/supabase'
 import {
   DECISIONES,
+  cantidad,
   detalleEvento,
   duracion,
   fechaLarga,
@@ -104,6 +107,12 @@ export function RevisionCaso() {
 
   const [caso, setCaso] = useState<CaseFile>()
   const [escala, setEscala] = useState<{ maxScore: number; conDesarrollos: boolean }>()
+  /** La nota según las respuestas: cambia al calificar un desarrollo (AD-01). */
+  const [notaRespuestas, setNotaRespuestas] = useState<{ score: number | null; pendiente: boolean }>()
+  const alCalificar = useCallback(
+    (datos: SubmissionAnswers) => setNotaRespuestas({ score: datos.score, pendiente: datos.pending_manual }),
+    []
+  )
   const [error, setError] = useState<string>()
   const [decision, setDecision] = useState<DecisionType>()
   const [justificacion, setJustificacion] = useState('')
@@ -256,11 +265,23 @@ export function RevisionCaso() {
         <div className="tarjeta">
           <div className="tarjeta-cuerpo">
             <NotaDestacada
-              score={participant.score}
+              score={notaRespuestas?.score ?? participant.score}
               maxScore={escala?.maxScore ?? null}
               submittedAt={participant.submitted_at}
-              parcial={escala?.conDesarrollos ?? false}
+              parcial={notaRespuestas?.pendiente ?? escala?.conDesarrollos ?? false}
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="bloque" aria-labelledby="respuestas-del-estudiante">
+        <div className="encabezado-seccion">
+          <h2 id="respuestas-del-estudiante">Respuestas</h2>
+          {notaRespuestas?.pendiente && <span className="severidad severidad-medium">Hay desarrollos por calificar</span>}
+        </div>
+        <div className="tarjeta">
+          <div className="tarjeta-cuerpo">
+            <RespuestasEstudiante sessionId={id} studentId={estudianteId} token={token} onNota={alCalificar} />
           </div>
         </div>
       </section>
@@ -366,7 +387,7 @@ export function RevisionCaso() {
       <section className="bloque">
         <div className="encabezado-seccion">
           <h2>Línea de tiempo</h2>
-          <span className="tenue">{events.length} señales</span>
+          <span className="tenue">{cantidad(events.length, 'señal', 'señales')}</span>
         </div>
         <div className="tarjeta">
           {events.length === 0 ? (

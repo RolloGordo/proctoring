@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from proctoring_api.application.exam_questions import questions_for
@@ -29,6 +30,9 @@ from proctoring_api.domain.exam_session import DEFAULT_MAX_SCORE, EntryState
 from proctoring_api.domain.grading import score_exam
 from proctoring_api.domain.participant import InvalidEnrollmentError, SessionParticipant
 from proctoring_api.domain.user import AuthenticatedUser, ProfileSummary
+
+if TYPE_CHECKING:
+    from proctoring_api.application.use_cases.supervision_heartbeat import SupervisionWatch
 
 #: Estudiante ficticio por defecto cuando la autenticacion esta desactivada.
 #:
@@ -187,9 +191,11 @@ class ListSessionParticipants:
         self,
         participants: ParticipantRepository,
         sessions: ExamSessionRepository | None = None,
+        supervision: SupervisionWatch | None = None,
     ) -> None:
         self._participants = participants
         self._sessions = sessions
+        self._supervision = supervision
 
     def execute(
         self, session_id: UUID, *, actor: AuthenticatedUser | None = None
@@ -199,7 +205,12 @@ class ListSessionParticipants:
             raise AuthorizationError("Solo el docente ve los participantes de una sesion")
         ensure_teacher_owns_session(self._sessions, session_id, actor)
 
-        return self._participants.list_by_session(session_id)
+        participantes = self._participants.list_by_session(session_id)
+        if self._supervision is None or self._sessions is None:
+            return participantes
+        # La sala y la sesión en vivo se refrescan solas: es el momento de ver
+        # quién dejó de latir (AT-19/AT-20).
+        return self._supervision.check(self._sessions.find_by_id(session_id), participantes)
 
 
 @dataclass(frozen=True, slots=True)
@@ -224,8 +235,9 @@ class ListSessionParticipantsWithNames:
         participants: ParticipantRepository,
         sessions: ExamSessionRepository | None,
         profiles: ProfileRepository,
+        supervision: SupervisionWatch | None = None,
     ) -> None:
-        self._listing = ListSessionParticipants(participants, sessions)
+        self._listing = ListSessionParticipants(participants, sessions, supervision)
         self._profiles = profiles
 
     def execute(

@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from proctoring_api.application.use_cases.ai_jobs import AudioJob, FaceJob
 from proctoring_api.application.use_cases.edit_exam_session import ExamSessionChanges
+from proctoring_api.application.use_cases.grade_answers import SubmissionAnswers
 from proctoring_api.application.use_cases.import_qti import QtiImportResult
 from proctoring_api.application.use_cases.list_my_exams import MyExam
 from proctoring_api.application.use_cases.manage_banks import BankSummary
@@ -49,6 +50,7 @@ from proctoring_api.domain.exam_session import (
     SessionStatus,
     SupervisionModule,
     SupervisionPreset,
+    client_module_settings,
 )
 from proctoring_api.domain.identity import IdentityCheck, IdentityResult
 from proctoring_api.domain.participant import SessionParticipant, VerificationStatus
@@ -538,6 +540,11 @@ class ParticipantResponse(BaseModel):
     #: rutas el estudiante ya sabe quien es.
     student_name: str | None = None
     student_email: str | None = None
+    #: Último latido de la app de escritorio y quién lo mandó (AT-19/AT-20).
+    last_heartbeat_at: datetime | None = None
+    heartbeat_client: str | None = None
+    #: Desde cuándo se cortó la supervisión, si se cortó y no volvió.
+    supervision_lost_at: datetime | None = None
 
     @classmethod
     def from_entity(cls, participant: SessionParticipant) -> ParticipantResponse:
@@ -553,6 +560,11 @@ class ParticipantResponse(BaseModel):
             submitted_at=participant.submitted_at,
             can_take_exam=participant.can_take_exam,
             score=participant.score,
+            last_heartbeat_at=participant.last_heartbeat_at,
+            heartbeat_client=(
+                participant.heartbeat_client.value if participant.heartbeat_client else None
+            ),
+            supervision_lost_at=participant.supervision_lost_at,
         )
 
     @classmethod
@@ -670,7 +682,8 @@ class MyExamResponse(BaseModel):
             duration_minutes=exam.session.duration_minutes,
             entry_tolerance_minutes=exam.session.entry_tolerance_minutes,
             can_enter_now=exam.can_enter_now,
-            modules=exam.session.modules,
+            # AT-32: el estudiante no recibe los umbrales que solo usa el servidor.
+            modules=client_module_settings(exam.session.modules),
             watched_modules=sorted(exam.session.watched_modules),
             allow_back_navigation=exam.session.allow_back_navigation,
             verification_status=exam.participant.verification_status,
@@ -1353,3 +1366,81 @@ class RegisteredAccountResponse(BaseModel):
     email: str
     full_name: str
     role: Literal["teacher", "student"]
+
+
+class StudentAnswerResponse(BaseModel):
+    """Lo que respondió el estudiante a una pregunta, con su corrección."""
+
+    selected_option_id: UUID | None
+    selected_option_ids: list[UUID]
+    text_answer: str | None
+    numeric_answer: Decimal | None
+    is_correct: bool | None
+    #: `None` en un desarrollo que el docente todavía no califica.
+    points_awarded: Decimal | None
+    answered_at: datetime
+
+    @classmethod
+    def from_entity(cls, answer: Answer) -> StudentAnswerResponse:
+        return cls(
+            selected_option_id=answer.selected_option_id,
+            selected_option_ids=list(answer.selected_option_ids),
+            text_answer=answer.text_answer,
+            numeric_answer=answer.numeric_answer,
+            is_correct=answer.is_correct,
+            points_awarded=answer.points_awarded,
+            answered_at=answer.answered_at,
+        )
+
+
+class ReviewedAnswerResponse(BaseModel):
+    question: QuestionResponse
+    #: `None`: la dejó en blanco.
+    answer: StudentAnswerResponse | None
+
+
+class SubmissionAnswersResponse(BaseModel):
+    """Las respuestas de un estudiante para el docente (hallazgo AD-01)."""
+
+    student_id: UUID
+    submitted_at: datetime | None
+    score: float | None
+    max_score: Decimal
+    #: Quedan desarrollos respondidos sin calificar: la nota es parcial.
+    pending_manual: bool
+    items: list[ReviewedAnswerResponse]
+
+    @classmethod
+    def from_entity(cls, data: SubmissionAnswers) -> SubmissionAnswersResponse:
+        return cls(
+            student_id=data.participant.student_id,
+            submitted_at=data.participant.submitted_at,
+            score=data.participant.score,
+            max_score=data.max_score,
+            pending_manual=data.pending_manual,
+            items=[
+                ReviewedAnswerResponse(
+                    question=QuestionResponse.from_entity(item.question),
+                    answer=(
+                        StudentAnswerResponse.from_entity(item.answer)
+                        if item.answer is not None
+                        else None
+                    ),
+                )
+                for item in data.items
+            ],
+        )
+
+
+class GradeAnswerRequest(BaseModel):
+    """Puntos que el docente le pone a un desarrollo."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    points: Decimal = Field(ge=0, le=1000, allow_inf_nan=False)
+
+
+class HeartbeatResponse(BaseModel):
+    """Qué cliente reconoció la API: `desktop` (firma válida) o `desktop_unverified`."""
+
+    client: str

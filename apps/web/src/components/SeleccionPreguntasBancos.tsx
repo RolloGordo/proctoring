@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, type BankQuestionPoint, type SessionBankQuestion } from '../lib/api'
 import { useAuth } from '../lib/auth-context'
 import { nombreDeTipo } from '../lib/preguntas'
+import { puntos } from '../lib/formato'
 
 const OPCIONES_POR_PAGINA = [5, 10, 20, 50]
 
@@ -151,13 +152,13 @@ export function SeleccionPreguntasBancos({
           <div>
             <h3 id="titulo-seleccion-bancos">Seleccionar preguntas para este examen</h3>
             <p className="ayuda">
-              Revisa juntas las preguntas de tus bancos. La etiqueta muestra su origen. Las excluidas siguen guardadas en su banco; al guardar, este examen conserva su seleccion y puntajes.
+              Revisa juntas las preguntas de tus bancos. La etiqueta muestra su origen. Las excluidas siguen guardadas en su banco; al guardar, este examen conserva su selección y puntajes.
             </p>
           </div>
           {total > 0 && (
             <div className="seleccion-bancos-resumen-wrap">
               <span className="seleccion-bancos-resumen">{incluidas} de {total} para el examen</span>
-              <span className="seleccion-bancos-total">Total: {totalPuntos.toLocaleString('es-PE', { maximumFractionDigits: 2 })} pts</span>
+              <span className="seleccion-bancos-total">Total: {puntos(totalPuntos)}</span>
             </div>
           )}
         </div>
@@ -253,7 +254,7 @@ export function SeleccionPreguntasBancos({
                           <span className="seleccion-bancos-meta">
                             <span className="chip chip-programado">{banco}</span>
                             <span>{nombreDeTipo(question.question_type)}</span>
-                            <span>{puntajes[question.id] ?? question.points} pts</span>
+                            <span>{puntos(puntajes[question.id] ?? question.points)}</span>
                           </span>
                           <strong>{question.statement}</strong>
                         </span>

@@ -81,6 +81,14 @@ class Settings(BaseSettings):
     #: porque session_participants.student_id tiene clave foranea a profiles.
     dev_student_id: UUID = UUID("00000000-0000-4000-8000-000000000002")
 
+    #: Clave con la que la app de escritorio firma su latido (AT-20). Vacía, el
+    #: latido se acepta sin firma y queda como `desktop_unverified`.
+    desktop_attestation_key: str | None = None
+    #: Si se avisa al docente cuando la app deja de latir (AT-19/AT-20). Se
+    #: enciende cuando todos los estudiantes tienen una versión de la app que
+    #: late (1.2.0 o posterior): con una anterior, todos saltarían.
+    supervision_heartbeat_required: bool = False
+
     #: Limitacion de peticiones. Activada por defecto: si la variable falta en un
     #: despliegue, se protege.
     #:

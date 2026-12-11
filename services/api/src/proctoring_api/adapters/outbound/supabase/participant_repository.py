@@ -9,14 +9,21 @@ from uuid import UUID
 
 from supabase import Client
 
-from proctoring_api.domain.participant import SessionParticipant, VerificationStatus
+from proctoring_api.domain.participant import (
+    SessionParticipant,
+    SupervisionClient,
+    VerificationStatus,
+)
 
 TABLE = "session_participants"
 COLUMNS = (
     "id, session_id, student_id, attempt, verification_status, verified_at, "
     "verification_reviewed_by, consent_at, requested_in_person, started_at, "
-    "submitted_at, score"
+    "submitted_at, score, supervision_lost_at, "
+    # El latido vive en su propia tabla (fuera de Realtime); se trae embebido.
+    "supervision_heartbeats(last_heartbeat_at, heartbeat_client)"
 )
+HEARTBEATS_TABLE = "supervision_heartbeats"
 
 
 class SupabaseParticipantRepository:
@@ -32,6 +39,40 @@ class SupabaseParticipantRepository:
         self._client.table(TABLE).upsert(
             _to_row(participant), on_conflict="session_id,student_id,attempt"
         ).execute()
+
+    def record_heartbeat(
+        self,
+        participant_id: UUID,
+        moment: datetime,
+        client: SupervisionClient,
+        *,
+        clear_supervision_lost: bool,
+    ) -> None:
+        # Tabla aparte: un latido no puede pisar una entrega ni una admisión, y no
+        # dispara Realtime en la sala del docente.
+        self._client.table(HEARTBEATS_TABLE).upsert(
+            {
+                "participant_id": str(participant_id),
+                "last_heartbeat_at": moment.isoformat(),
+                "heartbeat_client": client.value,
+            },
+            on_conflict="participant_id",
+        ).execute()
+        if clear_supervision_lost:
+            self._client.table(TABLE).update({"supervision_lost_at": None}).eq(
+                "id", str(participant_id)
+            ).execute()
+
+    def mark_supervision_lost(self, participant_id: UUID, moment: datetime) -> bool:
+        # Condicional: con varias réplicas, solo una consigue marcarlo y avisa.
+        response = (
+            self._client.table(TABLE)
+            .update({"supervision_lost_at": moment.isoformat()})
+            .eq("id", str(participant_id))
+            .is_("supervision_lost_at", "null")
+            .execute()
+        )
+        return bool(cast("list[dict[str, Any]]", response.data))
 
     def find(self, session_id: UUID, student_id: UUID) -> SessionParticipant | None:
         response = (
@@ -108,8 +149,18 @@ def _parse(valor: Any) -> datetime | None:
     return datetime.fromisoformat(valor) if isinstance(valor, str) else None
 
 
+def _heartbeat(row: dict[str, Any]) -> dict[str, Any]:
+    """El latido embebido. PostgREST lo da como objeto (relación uno a uno) o,
+    según la versión, como lista de uno; sin latido, `null` o lista vacía."""
+    embebido = row.get(HEARTBEATS_TABLE)
+    if isinstance(embebido, list):
+        return embebido[0] if embebido else {}
+    return embebido if isinstance(embebido, dict) else {}
+
+
 def _to_entity(row: dict[str, Any]) -> SessionParticipant:
     revisor = row.get("verification_reviewed_by")
+    latido = _heartbeat(row)
     return SessionParticipant(
         id=UUID(row["id"]),
         session_id=UUID(row["session_id"]),
@@ -123,4 +174,11 @@ def _to_entity(row: dict[str, Any]) -> SessionParticipant:
         started_at=_parse(row.get("started_at")),
         submitted_at=_parse(row.get("submitted_at")),
         score=row.get("score"),
+        last_heartbeat_at=_parse(latido.get("last_heartbeat_at")),
+        heartbeat_client=(
+            SupervisionClient(latido["heartbeat_client"])
+            if latido.get("heartbeat_client")
+            else None
+        ),
+        supervision_lost_at=_parse(row.get("supervision_lost_at")),
     )

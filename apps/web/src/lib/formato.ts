@@ -144,7 +144,8 @@ const EVENTOS: Record<EventType, string> = {
   speech_detected: 'Voz detectada',
   prohibited_object: 'Objeto no permitido',
   framing_lost: 'Encuadre insuficiente',
-  identity_check: 'Verificación de identidad'
+  identity_check: 'Verificación de identidad',
+  supervision_lost: 'Supervisión interrumpida'
 }
 
 export function nombreEvento(tipo: EventType): string {
@@ -172,8 +173,34 @@ export const DECISIONES: Record<DecisionType, { nombre: string; detalle: string 
   }
 }
 
+/**
+ * La decisión como **estado** («Descartado»), para tablas e historial. Los
+ * nombres de `DECISIONES` son verbos porque se eligen («Descartar»); mostrados
+ * como estado en Entregas parecían un botón (hallazgo AD-09).
+ */
+const ESTADOS_DECISION: Record<DecisionType, string> = {
+  confirmed: 'Confirmado',
+  dismissed: 'Descartado',
+  retake: 'Repetirá el examen'
+}
+
 export function nombreDecision(decision: DecisionType): string {
-  return DECISIONES[decision].nombre
+  return ESTADOS_DECISION[decision]
+}
+
+/**
+ * «1 pregunta», «2 preguntas», «0 preguntas». Antes se pegaba la «s» a mano y
+ * aparecía «1 preguntas» o «los 1 banco» (hallazgo AD-08).
+ */
+export function cantidad(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n.toLocaleString('es-PE')} ${n === 1 ? singular : plural}`
+}
+
+/** Puntaje corto: «1 pt», «0 pts», «2.5 pts» (nunca «0.0 pts» ni «1 pts»). */
+export function puntos(n: number | string | null | undefined): string {
+  const valor = Number(n ?? 0)
+  const texto = (Number.isFinite(valor) ? valor : 0).toLocaleString('es-PE', { maximumFractionDigits: 2 })
+  return `${texto} ${valor === 1 ? 'pt' : 'pts'}`
 }
 
 const NIVELES: Record<RiskLevel, string> = { low: 'Bajo', medium: 'Medio', high: 'Alto' }
@@ -201,6 +228,13 @@ export function nombreSeveridad(severidad: Severity): string {
  * documenta, y lo demás se ignora en vez de mostrarse a medias.
  */
 export function detalleEvento(metadatos: Record<string, unknown>): string {
+  // supervision_lost (AT-19/AT-20): la registra la API cuando la app deja de latir.
+  if (metadatos.reason === 'no_heartbeat') {
+    return 'La aplicación de escritorio nunca envió señales de vida'
+  }
+  if (metadatos.reason === 'heartbeat_stopped') {
+    return 'La aplicación de escritorio dejó de enviar señales de vida'
+  }
   if (typeof metadatos.shortcut === 'string') {
     return `Atajo ${metadatos.shortcut} bloqueado`
   }

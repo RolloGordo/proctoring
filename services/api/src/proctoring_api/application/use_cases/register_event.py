@@ -25,7 +25,7 @@ from proctoring_api.domain.alert import (
     warnings_count,
 )
 from proctoring_api.domain.errors import AuthorizationError, InvalidEventError
-from proctoring_api.domain.event import EventType, ProctoringEvent
+from proctoring_api.domain.event import SERVER_ONLY_EVENTS, EventType, ProctoringEvent
 from proctoring_api.domain.exam_session import ExamSession
 from proctoring_api.domain.severity import SEVERITY_RANK, Severity, default_severity
 from proctoring_api.domain.user import AuthenticatedUser
@@ -139,6 +139,10 @@ class RegisterEvent:
             UnwatchedSignalError: si el examen no vigila ese tipo de senal.
         """
         if actor is not None:
+            if data.event_type in SERVER_ONLY_EVENTS:
+                raise InvalidEventError(
+                    f"{data.event_type.value} lo registra el servidor, no un cliente"
+                )
             self._authorize(data, actor)
             self._reject_if_not_enrolled(data.session_id, actor.id)
 
