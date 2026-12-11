@@ -271,3 +271,51 @@ class TestSoloElDocenteDuenoVeLasRespuestas:
         )
 
         assert respuesta.status_code == 200, respuesta.text
+
+
+class TestUmbralesQueVeElEstudiante:
+    """AT-32: los umbrales que decide el servidor no viajan al estudiante."""
+
+    def test_mis_examenes_no_trae_los_umbrales_del_servidor(
+        self, client: TestClient, app: Any
+    ) -> None:
+        from proctoring_api.domain.exam_session import SupervisionModule, SupervisionPreset
+
+        sesion = ExamSession.create(
+            teacher_id=TEACHER_ID,
+            title="Parcial con voz",
+            starts_at=NOW - timedelta(minutes=5),
+            duration_minutes=60,
+            preset=SupervisionPreset.STRICT,
+        )
+        app.state.session_repository.save(sesion)
+        app.state.participant_repository.save(
+            SessionParticipant.enroll(
+                session_id=sesion.id, student_id=DEFAULT_DEV_STUDENT_ID, consented_at=NOW
+            )
+        )
+        assert "similarity_threshold" in sesion.modules[SupervisionModule.AI_VOICE]
+
+        [examen] = client.get("/api/v1/me/exams").json()
+
+        assert "similarity_threshold" not in examen["modules"]["ai_voice"]
+        assert "synthetic_threshold" not in examen["modules"]["ai_voice"]
+        assert "similarity_threshold" not in examen["modules"]["face_verification"]
+        # Los de la cámara siguen: la detección corre en su equipo.
+        assert examen["modules"]["gaze"]["yaw_degrees"] == 25
+
+    def test_el_docente_sigue_viendo_todos(self, client: TestClient, app: Any) -> None:
+        from proctoring_api.domain.exam_session import SupervisionPreset
+
+        sesion = ExamSession.create(
+            teacher_id=TEACHER_ID,
+            title="Parcial con voz",
+            starts_at=NOW + timedelta(days=1),
+            duration_minutes=60,
+            preset=SupervisionPreset.STRICT,
+        )
+        app.state.session_repository.save(sesion)
+
+        datos = client.get(f"/api/v1/sessions/{sesion.id}").json()
+
+        assert "similarity_threshold" in datos["modules"]["ai_voice"]

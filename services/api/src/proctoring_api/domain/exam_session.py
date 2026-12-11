@@ -207,6 +207,37 @@ DESKTOP_MODULES: frozenset[SupervisionModule] = frozenset(
 )
 
 
+#: Umbrales que decide **el servidor** y que el cliente no usa (hallazgo AT-32).
+#:
+#: Se le mandaban al estudiante junto con los demás y le decían, por ejemplo, con
+#: qué similitud su voz cuenta como consulta a una IA. Los que el cliente sí
+#: necesita (los de la cámara: mirada, objetos, rostro) siguen yendo, porque la
+#: detección corre en su equipo y sin video continuo no puede correr en otro
+#: lado: es un riesgo aceptado y documentado en ADR-0012.
+SERVER_ONLY_SETTINGS: dict[SupervisionModule, frozenset[str]] = {
+    SupervisionModule.FACE_VERIFICATION: frozenset({"similarity_threshold"}),
+    SupervisionModule.FACE_REVERIFICATION: frozenset({"interval_minutes"}),
+    SupervisionModule.AI_VOICE: frozenset({"similarity_threshold", "synthetic_threshold"}),
+    SupervisionModule.EXTERNAL_VOICES: frozenset({"min_speakers"}),
+    SupervisionModule.MULTI_MONITOR: frozenset({"max_displays"}),
+    SupervisionModule.SCREEN_CAPTURE: frozenset({"scan_interval_ms"}),
+}
+
+
+def client_module_settings(
+    modules: Mapping[SupervisionModule, Mapping[str, Any]],
+) -> dict[SupervisionModule, dict[str, Any]]:
+    """Los módulos como los ve el estudiante: sin los umbrales que solo usa el servidor."""
+    return {
+        module: {
+            clave: valor
+            for clave, valor in settings.items()
+            if clave not in SERVER_ONLY_SETTINGS.get(module, frozenset())
+        }
+        for module, settings in modules.items()
+    }
+
+
 #: Modulos que no tienen sentido sin otro.
 #:
 #: Reverificar es comparar con el rostro de referencia que deja la verificacion

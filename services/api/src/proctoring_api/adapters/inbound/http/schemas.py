@@ -50,6 +50,7 @@ from proctoring_api.domain.exam_session import (
     SessionStatus,
     SupervisionModule,
     SupervisionPreset,
+    client_module_settings,
 )
 from proctoring_api.domain.identity import IdentityCheck, IdentityResult
 from proctoring_api.domain.participant import SessionParticipant, VerificationStatus
@@ -681,7 +682,8 @@ class MyExamResponse(BaseModel):
             duration_minutes=exam.session.duration_minutes,
             entry_tolerance_minutes=exam.session.entry_tolerance_minutes,
             can_enter_now=exam.can_enter_now,
-            modules=exam.session.modules,
+            # AT-32: el estudiante no recibe los umbrales que solo usa el servidor.
+            modules=client_module_settings(exam.session.modules),
             watched_modules=sorted(exam.session.watched_modules),
             allow_back_navigation=exam.session.allow_back_navigation,
             verification_status=exam.participant.verification_status,
