@@ -7,13 +7,15 @@
 
 ## Corridas
 
-| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |
+| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/summary.md) | 2026-12-11 04:08 | `58e0379` | pasa | 65/65 | 3.4 s | sí | — |
+| [corrida-02](corrida-02/summary.md) | 2026-12-14 21:05 | `3a59a3a` | pasa | 65/65 | 3.0 s | sí | — |
+| [corrida-03](corrida-03/summary.md) | 2026-12-14 21:05 | `3a59a3a` | pasa | 65/65 | 2.2 s | sí | — |
 
 ## Resultado consolidado
 
-Sobre la única corrida válida: 65 de 65 casos pasaron en todas.
+Sobre las **3 corridas válidas**: **65 de 65 casos no fallaron en ninguna corrida**.
 
 Ningún caso cambió de resultado entre corridas: la prueba es determinística.
 

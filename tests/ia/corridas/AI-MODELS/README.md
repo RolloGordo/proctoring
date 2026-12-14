@@ -7,7 +7,7 @@
 
 ## Corridas
 
-| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |
+| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/summary.md) | 2026-11-06 00:00 | `b2dd8de` | medición completa | — | — s | sí | — |
 

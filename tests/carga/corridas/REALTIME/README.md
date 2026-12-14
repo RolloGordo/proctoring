@@ -7,7 +7,7 @@
 
 ## Corridas
 
-| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |
+| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/summary.md) | 2026-11-18 00:00 | `c5861ba` | medición completa (meta: alerta al docente < 5 s) | — | — s | sí | — |
 

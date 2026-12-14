@@ -14,6 +14,6 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [SMOKE-PROD](corridas/SMOKE-PROD/README.md) | 1 | 1 | pasa |
+| [SMOKE-PROD](corridas/SMOKE-PROD/README.md) | 4 | 4 | pasa |
 
 <!-- corridas:fin -->

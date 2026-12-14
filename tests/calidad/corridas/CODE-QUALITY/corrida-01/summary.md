@@ -1,6 +1,13 @@
 # CODE-QUALITY — Cobertura del dominio, complejidad ciclomática y mutación de la API
 
 - **Fecha:** 2026-12-11T22:02:33+00:00 · commit `f1e45a3`
+
+**Qué cubre:** El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad.
+
+
+
+
+
 - **Qué cubre:** el código de la API (services/api): toda su suite para la cobertura del dominio y el análisis estático para la complejidad.
 - **Código:** tests/calidad/metricas_codigo.py
 - **Comando:** `python tests/calidad/metricas_codigo.py pruebas-out/mutmut.json`

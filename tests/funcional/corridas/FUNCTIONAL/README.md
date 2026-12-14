@@ -7,13 +7,13 @@
 
 ## Corridas
 
-| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |
+| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/summary.md) | 2026-12-10 18:15 | `5147e95` | pasa | 28/28 | 61.1 s | sí | — |
 
 ## Resultado consolidado
 
-Sobre la única corrida válida: 28 de 28 casos pasaron en todas.
+Sobre la única corrida válida: **28 de 28 casos no fallaron en ninguna corrida**.
 
 Ningún caso cambió de resultado entre corridas: la prueba es determinística.
 

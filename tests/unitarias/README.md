@@ -23,10 +23,10 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [UNIT-API](corridas/UNIT-API/README.md) | 1 | 1 | pasa |
-| [UNIT-AI](corridas/UNIT-AI/README.md) | 1 | 1 | pasa |
-| [UNIT-WEB](corridas/UNIT-WEB/README.md) | 1 | 1 | pasa |
-| [UNIT-DESKTOP](corridas/UNIT-DESKTOP/README.md) | 1 | 1 | pasa |
-| [UNIT-AUTOSCALER](corridas/UNIT-AUTOSCALER/README.md) | 1 | 1 | pasa |
+| [UNIT-API](corridas/UNIT-API/README.md) | 3 | 3 | pasa |
+| [UNIT-AI](corridas/UNIT-AI/README.md) | 3 | 3 | pasa |
+| [UNIT-WEB](corridas/UNIT-WEB/README.md) | 3 | 3 | pasa |
+| [UNIT-DESKTOP](corridas/UNIT-DESKTOP/README.md) | 3 | 3 | pasa |
+| [UNIT-AUTOSCALER](corridas/UNIT-AUTOSCALER/README.md) | 3 | 3 | pasa |
 
 <!-- corridas:fin -->

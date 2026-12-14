@@ -33,6 +33,7 @@ import datetime as dt
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +41,7 @@ import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[1]
 #: El índice general (apunta a las corridas de cada prueba, que viven en tests/).
@@ -154,7 +156,7 @@ BATERIAS: list[Bateria] = [
             "--cov=proctoring_api.domain --cov=proctoring_api.adapters.inbound.http.rate_limit --cov-branch --cov-report=term --junitxml={junit}",
             codigo=("tests/caja_blanca/test_caja_blanca.py",)),
     Bateria("BLACK-BOX", "Caja negra", "La API desde fuera: particiones, valores límite, tablas de decisión",
-            "tests", PYTEST_TESTS.replace("{d}", "caja_negra"), requiere=ENTORNO, codigo=("tests/caja_negra/test_caja_negra.py",)),
+            "tests", PYTEST_TESTS.replace("{d}", "caja_negra/test_caja_negra.py"), requiere=ENTORNO, codigo=("tests/caja_negra/test_caja_negra.py",)),
     Bateria("BLACK-BOX-WEB", "Caja negra", "La interfaz con Playwright: particiones y valores límite de cada formulario, con captura de cada mensaje",
             "tests", "uv run -q --project carga --with pytest --with playwright python -m pytest caja_negra/test_caja_negra_web.py -v -p no:cacheprovider -o addopts= --junitxml={junit}",
             requiere="Node y uv en el equipo (levanta una API en memoria y la web en modo prueba; no toca producción)",
@@ -344,6 +346,14 @@ def _resumen(b: Bateria, run: dict[str, object], junit: dict[str, object], casos
     return "\n".join(lineas)
 
 
+def anonimizar_todo() -> None:
+    """Pasa `_anonimizar` por todas las corridas (también las de antes de existir el filtro de tokens)."""
+    for ident in CARPETA:
+        for c in corridas(ident):
+            for sub in [c, *[p for p in c.rglob("*") if p.is_dir()]]:
+                _anonimizar(sub)
+
+
 def _anonimizar(carpeta: Path) -> None:
     """Cambia la ruta del equipo por `$REPO` en lo que escribieron las herramientas."""
     variantes = {str(RAIZ), RAIZ.as_posix(), str(RAIZ).replace("\\", "\\\\")}
@@ -356,6 +366,9 @@ def _anonimizar(carpeta: Path) -> None:
             nuevo = nuevo.replace(v, "$REPO")
         for v in (str(Path.home()), Path.home().as_posix()):
             nuevo = nuevo.replace(v, "$HOME")
+        # Ningún token en la evidencia, ni siquiera la clave pública (anon): un fallo puede imprimir cabeceras.
+        nuevo = re.sub(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "<jwt omitido>", nuevo)
+        nuevo = re.sub(r"sb_(secret|publishable)_[A-Za-z0-9_-]{8,}", "<clave omitida>", nuevo)
         if nuevo != texto:
             ruta.write_text(nuevo, encoding="utf-8")
 
@@ -425,6 +438,29 @@ def _casos_por_corrida(corrida: Path) -> dict[str, str]:
     return salida
 
 
+def consolidar(por_caso: list[dict[str, str]]) -> dict[str, Any]:
+    """Junta los resultados de varias corridas caso por caso.
+
+    Un caso cuenta en las corridas en que existe: los que se agregaron después de la primera no la
+    hacen «fallar». Una omisión a propósito (skip) no es un fallo.
+    """
+    nombres = sorted(set().union(*por_caso))
+    siempre_fallan, inestables, sin_fallar, omitidos = [], [], 0, 0
+    for n in nombres:
+        estados = [pc[n] for pc in por_caso if n in pc]
+        if all(e == "omitida" for e in estados):
+            omitidos += 1
+        elif "falla" not in estados:
+            sin_fallar += 1
+        elif all(e == "falla" for e in estados):
+            siempre_fallan.append(n)
+        else:
+            inestables.append(n)
+    nuevos = sum(1 for n in nombres if n not in por_caso[0])
+    return {"total": len(nombres), "sin_fallar": sin_fallar, "omitidos": omitidos, "nuevos": nuevos,
+            "siempre_fallan": siempre_fallan, "inestables": inestables}
+
+
 def resumen_corridas(ident: str) -> None:
     """`tests/<tipo>/corridas/<ID>/README.md`: todas las corridas, cuáles valen y qué dicen juntas."""
     lista = corridas(ident)
@@ -443,28 +479,29 @@ def resumen_corridas(ident: str) -> None:
         casos = f"{t.get('pasan')}/{t.get('total')}" if t else "—"
         resultado = _estado(run) if "codigo_salida" in run else str(run.get("estado", "—"))
         informe = "report.md" if (c / "report.md").exists() else "summary.md"
+        # `nota.txt`: lo que explica una corrida válida con fallos (por ejemplo, una caída externa).
+        nota = (c / "nota.txt").read_text(encoding="utf-8").strip() if (c / "nota.txt").exists() else ""
         filas.append(f"| [{c.name}]({c.name}/{informe}) | {str(run.get('fecha', '—'))[:16].replace('T', ' ')} | "
                      f"`{run.get('commit', '—')}` | {resultado} | {casos} | {run.get('duracion_s', '—')} s | "
-                     f"{'sí' if ok else 'no'} | {motivo or '—'} |")
+                     f"{'sí' if ok else 'no'} | {motivo or nota or '—'} |")
     consolidado: list[str] = []
     por_caso = [_casos_por_corrida(c) for c in validas]
     if por_caso and any(por_caso):
-        nombres = sorted(set().union(*por_caso))
-        siempre = [n for n in nombres if all(pc.get(n) == "pasa" for pc in por_caso)]
-        nunca = [n for n in nombres if all(pc.get(n) == "falla" for pc in por_caso if n in pc)]
-        inestables = [n for n in nombres if n not in siempre and n not in nunca
-                      and any(pc.get(n) == "falla" for pc in por_caso)]
+        c = consolidar(por_caso)
         consolidado = [
-            f"Sobre {'la única corrida válida' if len(validas) == 1 else f'las **{len(validas)} corridas válidas**'}: {len(siempre)} de {len(nombres)} casos pasaron en todas.",
-            "",
+            f"Sobre {'la única corrida válida' if len(validas) == 1 else f'las **{len(validas)} corridas válidas**'}: "
+            f"**{c['sin_fallar']} de {c['total']} casos no fallaron en ninguna corrida**"
+            + (f" ({c['omitidos']} omitidos a propósito)" if c["omitidos"] else "")
+            + (f"; {c['nuevos']} casos se agregaron después de la primera corrida y solo están en las siguientes" if c["nuevos"] else "")
+            + ".", "",
         ]
-        if nunca:
-            consolidado += ["Fallan en todas las corridas (defecto real, documentado):", "",
-                            *[f"- `{n}`" for n in nunca], ""]
-        if inestables:
+        if c["siempre_fallan"]:
+            consolidado += ["Fallan en todas las corridas en que existen (defecto real, documentado):", "",
+                            *[f"- `{n}`" for n in c["siempre_fallan"]], ""]
+        if c["inestables"]:
             consolidado += ["Resultado distinto entre corridas (inestables):", "",
-                            *[f"- `{n}`: " + ", ".join(f"{c.name} {pc.get(n, '—')}" for c, pc in zip(validas, por_caso)) for n in inestables], ""]
-        if not nunca and not inestables:
+                            *[f"- `{n}`: " + ", ".join(f"{cv.name} {pc.get(n, '—')}" for cv, pc in zip(validas, por_caso)) for n in c["inestables"]], ""]
+        if not c["siempre_fallan"] and not c["inestables"]:
             consolidado += ["Ningún caso cambió de resultado entre corridas: la prueba es determinística.", ""]
     elif validas:
         consolidado = [f"{len(validas)} corridas válidas. Cada medición tiene su `report.md`; el informe técnico cita la "
@@ -480,7 +517,7 @@ def resumen_corridas(ident: str) -> None:
         f"- **Requiere:** {b.requiere}" if b else "",
         "",
         "## Corridas", "",
-        "| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |",
+        "| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |",
         "|---|---|---|---|---:|---:|---|---|",
         *filas, "",
         "## Resultado consolidado", "",

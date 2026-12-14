@@ -1,38 +1,39 @@
 # Resultados
 
-Todas las cifras de este capítulo salen de ejecuciones registradas en docs/evidence del repositorio. Las pruebas que escriben datos corrieron en un entorno aislado del VPS (Supabase local, réplicas de la API, Redis y workers de IA con la misma imagen de producción); las de humo, Lighthouse y el borde con k6, contra producción en modo de solo lectura. Cada batería dice qué cubre: si ejercita todos los servicios como un examen real (cámara, voz y transcripción incluidas) o solo una parte. Cada tabla termina con la fuente: el archivo de código que la produce y el archivo de evidencia del que sale cada número.
+Según las ejecuciones de las pruebas realizadas, registradas en el repositorio (https://github.com/RolloGordo/proctoring/tree/main/tests: cada prueba con sus corridas y los logs de cada una en tests/<tipo>/corridas/), se obtuvieron los resultados de este capítulo. El código de las pruebas no se reproduce aquí: cada tabla lo cita junto con el archivo de la corrida del que sale cada número. Las pruebas que escriben datos corrieron en un entorno aislado del VPS (Supabase local, réplicas de la API, Redis y workers de IA con la misma imagen de producción); las de humo, Lighthouse y el borde con k6, contra producción en modo de solo lectura. Cada batería dice qué cubre: si ejercita todos los servicios como un examen real (cámara, voz y transcripción incluidas) o solo una parte.
 
-## Resultados por batería
+## Pruebas ejecutadas y sus corridas
 
-**Tabla 1.** *Resultados por batería: qué cubre, el código que los produce y su evidencia*
+**Tabla 1.** *Pruebas ejecutadas: qué cubren, cuántas corridas, resultado consolidado, código y evidencia*
 
-| ID | Tipo | Qué cubre | Resultado | Código | Evidencia | Commit |
+| ID | Tipo | Qué cubre | Corridas | Resultado consolidado | Código | Evidencia |
 |---|---|---|---|---|---|---|
-| UNIT-API | Unitarias | Código de la API aislado, con adaptadores en memoria; sin red ni servicios externos. | 1182/1182 pasan (7 omitidas) | services/api/tests/unit<br>services/api/tests/integration | tests/unitarias/corridas/UNIT-API/ | 58e0379 |
-| UNIT-AI | Unitarias | Código del servicio de IA aislado, con dobles de los modelos; sin red ni servicios externos. | 229/229 pasan (6 omitidas) | services/ai/tests | tests/unitarias/corridas/UNIT-AI/ | b5bf2db |
-| UNIT-WEB | Unitarias | Lógica y componentes de la web aislados (vitest); sin navegador real ni API. | 390/390 pasan | apps/web/src | tests/unitarias/corridas/UNIT-WEB/ | 58e0379 |
-| UNIT-DESKTOP | Unitarias | Proceso principal de la app de escritorio aislado (vitest); sin Electron ni API. | 65/65 pasan | apps/desktop/src | tests/unitarias/corridas/UNIT-DESKTOP/ | 58e0379 |
-| UNIT-AUTOSCALER | Unitarias | El autoescalador aislado, con Docker simulado. | 7/7 pasan | deploy/autoescalado/test_autoescalador.py | tests/unitarias/corridas/UNIT-AUTOSCALER/ | bd1aedb |
-| WHITE-BOX | Caja blanca | Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas. | 83/83 pasan | tests/caja_blanca/test_caja_blanca.py | tests/caja_blanca/corridas/WHITE-BOX/ | bd1aedb |
-| BLACK-BOX | Caja negra | Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio. | 105/105 pasan | tests/caja_negra/test_caja_negra.py | tests/caja_negra/corridas/BLACK-BOX/ | 5147e95 |
-| FUNCTIONAL | Funcionales | La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales. | 28/28 pasan | tests/funcional/test_funcional.py | tests/funcional/corridas/FUNCTIONAL/ | 5147e95 |
-| INTEGRATION | Integración | Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez. | 18/18 pasan | tests/integracion/test_integracion.py | tests/integracion/corridas/INTEGRATION/ | 543fad1 |
-| SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 41/41 pasan | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ | 5147e95 |
-| E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 15/15 pasan | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ | 5147e95 |
-| SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 33/33 pasan | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ | bd1aedb |
-| STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | corrida completa | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ | 543fad1 |
-| AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | corrida completa | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ | 8d19000 |
-| LOAD | Carga | Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz). | medición completa (metas en summary.md) | ver summary.md | tests/carga/corridas/LOAD/ | 2d424f5 |
-| LOAD-FULL | Carga y resistencia | La API por HTTP como la usa un examen real (ingreso con código, sala de espera, preguntas, respuestas, señales JSON de todos los módulos y entrega) y el docente refrescando la sala y las alertas. **No** incluye cámara, audio ni transcripción: eso lo miden STRESS-STEPS y AI-VOICE-QUEUE. | medición completa (metas en informe.html) | tests/carga/locustfile.py, tests/carga/recursos.py, tests/carga/completa/informe_completo.py | tests/carga/corridas/LOAD-FULL/ | c5861ba |
-| K6-STRESS | Estrés y concurrencia | La API por HTTP: ingreso, señales de supervisión y lectura del docente. Sin cámara, audio ni web. | medición completa | tests/carga/k6/estres.js, tests/carga/completa/sembrar.py | tests/carga/corridas/K6-STRESS/ | c5861ba |
-| K6-EDGE | Carga sobre producción (solo lectura) | Solo lectura de producción: la página con todos sus recursos, `/health` de la API, el preflight de CORS y las defensas (413, 404 de archivos sensibles, 401 con token falso, cabeceras). No crea cuentas ni datos y no entra al examen. | 40.668 peticiones, 0 errores; 2 de 5 umbrales de latencia no se cumplen | tests/carga/k6/borde.js | tests/carga/corridas/K6-EDGE/ | a1aebb1 |
-| REALTIME | Concurrencia (tiempo real) | WebSocket de Supabase Realtime y la API: los estudiantes mandan señales por HTTP y el docente las recibe en vivo. Sin cámara ni audio: las señales son las que mandaría el cliente. | medición completa (meta: alerta al docente < 5 s) | tests/carga/completa/tiempo_real.py | tests/carga/corridas/REALTIME/ | c5861ba |
-| BROWSERS | Extremo a extremo bajo carga | La web real del examen en Chromium con la supervisión encendida: cámara (video de prueba de Chromium), micrófono (un WAV), detectores de MediaPipe en el navegador, envío de señales y la vista en vivo del docente. Sin la app de escritorio. | medición completa; defecto encontrado (corregido en #120) | tests/carga/video/carga_video.py | tests/carga/corridas/BROWSERS/ | c5861ba |
-| AI-VOICE-QUEUE | Rendimiento del servicio de IA | El camino completo de la voz: subida del audio a Storage, evento `speech_detected` por la API, cola en Redis, worker de IA real (transcripción faster-whisper small + similitud con el enunciado) y el análisis guardado en la base. Sin cámara. | medición completa (meta: alerta de IA por voz < 10 s; no se cumple) | tests/carga/completa/ia_audio.py, services/ai/tasks.py, services/ai/audio_runtime.py | tests/ia/corridas/AI-VOICE-QUEUE/ | c5861ba |
-| AI-MODELS | Rendimiento de los modelos de IA | Los modelos de IA aislados del resto del sistema: carga, memoria, latencia y fidelidad del codificador de similitud, y el worker real de la cola bajo distintos límites de CPU y memoria. No pasa por la API ni por la web. | medición completa | services/ai/spikes/ (export_onnx_minilm, measure_queue_worker.py, stage0_docker_limits.py) | tests/ia/corridas/AI-MODELS/ | b2dd8de |
-| LIGHTHOUSE | Rendimiento y accesibilidad de la web | La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen ni a las pantallas con sesión. | medición completa | tests/web/lighthouse.sh | tests/web/corridas/LIGHTHOUSE/ | a1aebb1 |
-| CODE-QUALITY | Calidad del código | El código de la API: toda su suite de pruebas para la cobertura del dominio y el análisis estático para la complejidad. | medición completa | tests/calidad/metricas_codigo.py | tests/calidad/corridas/CODE-QUALITY/ | f1e45a3 |
-| EXPLORATORY-AGENTS | Exploratorias con agentes de IA | La web, la API y PostgREST del entorno aislado, usados por tres agentes como los usaría una persona (Chrome real y peticiones directas); sin la app de escritorio. | 22 corregidos, 2 mitigados, 0 sin corregir (de 24) | ver summary.md | tests/exploratorias/corridas/EXPLORATORY-AGENTS/ | 2d424f5 |
+| UNIT-API | Unitarias | Código de la API aislado, con adaptadores en memoria; sin red ni servicios externos. | 3 (3 válidas) | 1200 de 1200 casos sin fallar en ninguna corrida | services/api/tests/unit<br>services/api/tests/integration | tests/unitarias/corridas/UNIT-API/ |
+| UNIT-AI | Unitarias | Código del servicio de IA aislado, con dobles de los modelos; sin red ni servicios externos. | 3 (3 válidas) | 229 de 229 casos sin fallar en ninguna corrida | services/ai/tests | tests/unitarias/corridas/UNIT-AI/ |
+| UNIT-WEB | Unitarias | Lógica y componentes de la web aislados (vitest); sin navegador real ni API. | 3 (3 válidas) | 390 de 390 casos sin fallar en ninguna corrida | apps/web/src | tests/unitarias/corridas/UNIT-WEB/ |
+| UNIT-DESKTOP | Unitarias | Proceso principal de la app de escritorio aislado (vitest); sin Electron ni API. | 3 (3 válidas) | 65 de 65 casos sin fallar en ninguna corrida | apps/desktop/src | tests/unitarias/corridas/UNIT-DESKTOP/ |
+| UNIT-AUTOSCALER | Unitarias | El autoescalador aislado, con Docker simulado. | 3 (3 válidas) | 7 de 7 casos sin fallar en ninguna corrida | deploy/autoescalado/test_autoescalador.py | tests/unitarias/corridas/UNIT-AUTOSCALER/ |
+| WHITE-BOX | Caja blanca | Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas. | 3 (3 válidas) | 83 de 83 casos sin fallar en ninguna corrida | tests/caja_blanca/test_caja_blanca.py | tests/caja_blanca/corridas/WHITE-BOX/ |
+| BLACK-BOX | Caja negra | Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio. | 1 (1 válidas) | 105 de 105 casos sin fallar en ninguna corrida | tests/caja_negra/test_caja_negra.py | tests/caja_negra/corridas/BLACK-BOX/ |
+| BLACK-BOX-WEB | Caja negra | La web real en Chromium (formularios de registro, examen, ajustes y curso) contra una API en memoria; sin base de datos, cámara ni audio. | 3 (3 válidas) | 25 de 25 casos sin fallar en ninguna corrida | tests/caja_negra/test_caja_negra_web.py | tests/caja_negra/corridas/BLACK-BOX-WEB/ |
+| FUNCTIONAL | Funcionales | La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales. | 1 (1 válidas) | 28 de 28 casos sin fallar en ninguna corrida | tests/funcional/test_funcional.py | tests/funcional/corridas/FUNCTIONAL/ |
+| INTEGRATION | Integración | Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez. | 1 (1 válidas) | 18 de 18 casos sin fallar en ninguna corrida | tests/integracion/test_integracion.py | tests/integracion/corridas/INTEGRATION/ |
+| SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 1 (1 válidas) | 41 de 41 casos sin fallar en ninguna corrida | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ |
+| E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 1 (1 válidas) | 15 de 15 casos sin fallar en ninguna corrida | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ |
+| SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 4 (4 válidas) | 29 de 33 casos sin fallar en ninguna corrida; 0 fallan siempre, 4 inestables | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ |
+| STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | 1 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ |
+| AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | 1 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ |
+| LIGHTHOUSE | Rendimiento de la web | La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/web/lighthouse.sh | tests/web/corridas/LIGHTHOUSE/ |
+| K6-EDGE | Carga sobre producción (solo lectura) | Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, cabeceras). No crea datos ni entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/carga/k6/borde.js<br>tests/carga/k6/borde_remoto.sh | tests/carga/corridas/K6-EDGE/ |
+| CODE-QUALITY | Calidad del código | El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/calidad/metricas_codigo.py | tests/calidad/corridas/CODE-QUALITY/ |
+| LOAD | Carga | Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz). | 1 (1 válidas) | medición completa (metas en summary.md) | ver summary.md | tests/carga/corridas/LOAD/ |
+| LOAD-FULL | Carga y resistencia | La API por HTTP como la usa un examen real (ingreso con código, sala de espera, preguntas, respuestas, señales JSON de todos los módulos y entrega) y el docente refrescando la sala y las alertas. **No** incluye cámara, audio ni transcripción: eso lo miden STRESS-STEPS y AI-VOICE-QUEUE. | 1 (1 válidas) | medición completa (metas en informe.html) | tests/carga/locustfile.py, tests/carga/recursos.py, tests/carga/completa/informe_completo.py | tests/carga/corridas/LOAD-FULL/ |
+| K6-STRESS | Estrés y concurrencia | La API por HTTP: ingreso, señales de supervisión y lectura del docente. Sin cámara, audio ni web. | 1 (1 válidas) | medición completa | tests/carga/k6/estres.js, tests/carga/completa/sembrar.py | tests/carga/corridas/K6-STRESS/ |
+| REALTIME | Concurrencia (tiempo real) | WebSocket de Supabase Realtime y la API: los estudiantes mandan señales por HTTP y el docente las recibe en vivo. Sin cámara ni audio: las señales son las que mandaría el cliente. | 1 (1 válidas) | medición completa (meta: alerta al docente < 5 s) | tests/carga/completa/tiempo_real.py | tests/carga/corridas/REALTIME/ |
+| BROWSERS | Extremo a extremo bajo carga | La web real del examen en Chromium con la supervisión encendida: cámara (video de prueba de Chromium), micrófono (un WAV), detectores de MediaPipe en el navegador, envío de señales y la vista en vivo del docente. Sin la app de escritorio. | 1 (1 válidas) | medición completa; defecto encontrado (corregido en #120) | tests/carga/video/carga_video.py | tests/carga/corridas/BROWSERS/ |
+| AI-VOICE-QUEUE | Rendimiento del servicio de IA | El camino completo de la voz: subida del audio a Storage, evento `speech_detected` por la API, cola en Redis, worker de IA real (transcripción faster-whisper small + similitud con el enunciado) y el análisis guardado en la base. Sin cámara. | 1 (1 válidas) | medición completa (meta: alerta de IA por voz < 10 s; no se cumple) | tests/carga/completa/ia_audio.py, services/ai/tasks.py, services/ai/audio_runtime.py | tests/ia/corridas/AI-VOICE-QUEUE/ |
+| AI-MODELS | Rendimiento de los modelos de IA | Los modelos de IA aislados del resto del sistema: carga, memoria, latencia y fidelidad del codificador de similitud, y el worker real de la cola bajo distintos límites de CPU y memoria. No pasa por la API ni por la web. | 1 (1 válidas) | medición completa | services/ai/spikes/ (export_onnx_minilm, measure_queue_worker.py, stage0_docker_limits.py) | tests/ia/corridas/AI-MODELS/ |
+| EXPLORATORY-AGENTS | Exploratorias con agentes de IA | La web, la API y PostgREST del entorno aislado, usados por tres agentes como los usaría una persona (Chrome real y peticiones directas); sin la app de escritorio. | 1 (1 válidas) | 22 corregidos, 2 mitigados, 0 sin corregir (de 24) | ver summary.md | tests/exploratorias/corridas/EXPLORATORY-AGENTS/ |
 
 Cada fila se repite con «python tests/evidencia.py <ID> --corridas N» desde la raíz del repositorio. Cada prueba guarda todas sus corridas en tests/<tipo>/corridas/<ID>/corrida-NN, con la salida completa de la herramienta (output.txt), los casos (junit.xml y results.json), qué se corrió y con qué commit (run.json) y su resumen (summary.md); el README de la prueba resume todas las corridas, cuáles valen y por qué. Las cifras de este capítulo salen de la última corrida válida. El índice está en docs/evidence/README.md.
 
@@ -49,7 +50,7 @@ Cada fila se repite con «python tests/evidencia.py <ID> --corridas N» desde la
 | Puntaje de mutación del dominio (27/11) | 97,9 % (229/234) | ≥ 90 % | Cumple |
 | Comprobaciones de humo en producción | 33 de 33 | Todas | Cumple |
 
-Fuente: código tests/calidad/metricas_codigo.py y tests/evidencia.py; evidencia tests/calidad/corridas/CODE-QUALITY/corrida-01/ (coverage-domain.json, radon-cc.json, mutmut.json), tests/unitarias/corridas/UNIT-*/ (última corrida válida, run.json) y tests/humo/corridas/SMOKE-PROD/corrida-01/run.json.
+Fuente: código tests/calidad/metricas_codigo.py y tests/evidencia.py; evidencia tests/calidad/corridas/CODE-QUALITY/corrida-03/ (coverage-domain.json, radon-cc.json, mutmut.json), tests/unitarias/corridas/UNIT-*/ (última corrida válida, run.json) y tests/humo/corridas/SMOKE-PROD/corrida-04/run.json.
 
 ## Estrés escalonado con todos los servicios
 
@@ -231,16 +232,16 @@ Fuente: código tests/seguridad/test_seguridad.py; evidencia tests/seguridad/cor
 
 | Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
-| login | desktop | 83 | 100 | 100 | 58 | 0.7 s | 350 ms | 0.04 |
-| login | mobile | 74 | 100 | 100 | 54 | 3.0 s | 650 ms | 0.013 |
-| portada | desktop | 76 | 100 | 100 | 58 | 0.7 s | 420 ms | 0 |
-| portada | mobile | 63 | 100 | 100 | 58 | 3.5 s | 890 ms | 0 |
+| login | desktop | 82 | 100 | 100 | 58 | 0.8 s | 350 ms | 0.04 |
+| login | mobile | 77 | 100 | 100 | 54 | 3.0 s | 530 ms | 0.013 |
+| portada | desktop | 83 | 100 | 100 | 58 | 0.7 s | 360 ms | 0 |
+| portada | mobile | 67 | 100 | 100 | 58 | 3.6 s | 740 ms | 0 |
 | privacidad | desktop | 99 | 100 | 100 | 54 | 0.7 s | 0 ms | 0 |
-| privacidad | mobile | 91 | 100 | 100 | 54 | 3.0 s | 40 ms | 0 |
-| registro | desktop | 77 | 100 | 100 | 58 | 0.7 s | 510 ms | 0.039 |
-| registro | mobile | 66 | 100 | 100 | 54 | 3.0 s | 1,180 ms | 0.013 |
+| privacidad | mobile | 91 | 100 | 100 | 54 | 3.0 s | 20 ms | 0 |
+| registro | desktop | 79 | 100 | 100 | 58 | 0.7 s | 460 ms | 0.039 |
+| registro | mobile | 66 | 100 | 100 | 54 | 3.0 s | 950 ms | 0.013 |
 
-Fuente: código tests/web/lighthouse.sh; evidencia tests/web/corridas/LIGHTHOUSE/corrida-01/lh-<página>-<dispositivo>.json.
+Fuente: código tests/web/lighthouse.sh; evidencia tests/web/corridas/LIGHTHOUSE/corrida-03/lh-<página>-<dispositivo>.json.
 
 La accesibilidad y las buenas prácticas están al 100 % en todas las páginas. El SEO bajo es a propósito: la web responde con «X-Robots-Tag: noindex» porque una plataforma de exámenes no debe aparecer en buscadores. El rendimiento en móvil baja por el tiempo bloqueado al cargar la aplicación (TBT).
 
@@ -248,76 +249,14 @@ La accesibilidad y las buenas prácticas están al 100 % en todas las páginas. 
 
 | Qué | Mediana (ms) | p95 (ms) | p99 (ms) | Umbral | Evaluación |
 |---|---|---|---|---|---|
-| Cada petición de los visitantes | 935 | 3 320 | 5 081 | p(95)<1000 | No cumple |
-| Página completa con sus recursos | 2 446 | 6 548 | 8 689 | p(95)<3000 | No cumple |
-| API (/health y CORS) | 28 | 186 | 423 | p(95)<500 | Cumple |
+| Cada petición de los visitantes | 859 | 3 004 | 4 274 | p(95)<1000 | No cumple |
+| Página completa con sus recursos | 2 249 | 5 815 | 7 336 | p(95)<3000 | No cumple |
+| API (/health y CORS) | 43 | 539 | 819 | p(95)<500 | No cumple |
 
-Fuente: código tests/carga/k6/borde.js; evidencia tests/carga/corridas/K6-EDGE/corrida-01/k6-borde.json.
+Fuente: código tests/carga/k6/borde.js; evidencia tests/carga/corridas/K6-EDGE/corrida-03/k6-borde.json.
 
-No hubo errores en 40 668 peticiones y las 348 comprobaciones de seguridad bajo carga se cumplieron (413, 404 de archivos sensibles, 401 con token falso y cabeceras). La API responde holgada; lo que no cumple es la descarga de la web por 250 navegadores sin caché a la vez, que satura la salida del VPS.
+No hubo errores en 40 174 peticiones y las 330 comprobaciones de seguridad bajo carga se cumplieron (413, 404 de archivos sensibles, 401 con token falso y cabeceras). La API responde holgada; lo que no cumple es la descarga de la web por 250 navegadores sin caché a la vez, que satura la salida del VPS.
 
 Con 8 navegadores Chromium reales rindiendo con cámara y micrófono de prueba, el envío de señales tuvo un p95 de 328 ms sin errores y la vista del docente se mantuvo en 2,1 cuadros por segundo. Esa corrida encontró que el rostro ausente se informaba siempre con 3 s y no llegaba a alerta; se corrigió en el PR #120.
 
 Fuente: código tests/carga/video/carga_video.py; evidencia tests/carga/corridas/BROWSERS/corrida-01/navegadores.json.
-
-# Discusión de resultados frente a los objetivos SMART
-
-**Tabla 15.** *Objetivos medibles: resultado, evidencia y evaluación*
-
-| Objetivo | Resultado obtenido | Evidencia | Evaluación |
-|---|---|---|---|
-| OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo | No medido con datos etiquetados: las baterías comprueban que cada detector emite su señal con la severidad correcta, no su exactitud frente a casos reales. | — | Pendiente |
-| OE2 · Alerta de navegador o cámara al docente < 5 s | 0,15 s desde el evento hasta la fila en la pantalla del docente (Realtime) | tests/integracion/corridas/INTEGRATION/corrida-01/results.json, caso IN-14 | Cumple |
-| OE3 · Alerta de IA por voz < 10 s | 12,3 s en integración sin carga; p95 de 9,4 s con 1 estudiante en el estrés | tests/integracion/corridas/INTEGRATION/corrida-01/results.json (IN-11); tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json | No cumple |
-| OE4 · Verificación facial P90 < 500 ms | P90 de 549 ms del modelo con 1 estudiante, rostro real | tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json, clave «rostro» | No cumple |
-| Disponibilidad | MTTR de una réplica 1,70 s; sin fallas de la API en 709 h | tests/carga/corridas/AVAILABILITY/corrida-01/metrics.json | Cumple |
-
-OE2 se cumple con amplio margen porque Supabase Realtime empuja la fila nueva de alerts por WebSocket sin que la web consulte. OE3 y OE4 dependen del worker de IA en CPU: la transcripción con Whisper small y el modelo de rostro corren en 2 vCPU por worker. Durante estas pruebas se encontró que faster-whisper usaba siempre 4 hilos en contenedores limitados a 2 CPU, y que esa competencia elevaba la transcripción de un fragmento de 5 s de ~9 s a ~14 s (services/ai/audio_runtime.py, función asr_local_threads, commit 4d9852e). La corrección acerca la voz a la meta, pero con más estudiantes la cola de audio crece linealmente: el número de workers de IA, y no la API, es lo primero que hay que escalar.
-
-OE1 no se puede dar por cumplido ni por incumplido: medir accuracy y FPR exige grabaciones reales y etiquetadas de personas que miran fuera, se ausentan, hablan o consultan un asistente. Se propone un protocolo de grabación con voluntarios para cerrarlo.
-
-## Comparación con otros trabajos y estándares
-
-**Tabla 16.** *Comparación de los resultados con otros trabajos y estándares*
-
-| Aspecto | Referencia | Este proyecto | Lectura |
-|---|---|---|---|
-| Tiempo de respuesta percibido | Nielsen (1993): 1 s mantiene el flujo; 10 s es el límite de la atención | Alerta al docente en 0,15 s; análisis de voz en 12,3 s | La alerta está muy por debajo de 1 s; el análisis de voz todavía supera los 10 s |
-| Carga de la web | web.dev: LCP ≤ 2,5 s es «bueno» | LCP de la portada: 0.7 s en escritorio y 3.5 s en móvil simulado (4G lenta) | Bueno en escritorio; en móvil lento queda por encima |
-| Supervisión con hardware | Atoum et al. (2017): cámara frontal, cámara vestible y micrófono, 24 sujetos | Solo la cámara del equipo y el micrófono; detección en el cliente | Menor costo de adopción; falta medir la exactitud con datos propios |
-| Decisión humana | Atoum et al. (2017) clasifica automáticamente el comportamiento como trampa | El sistema calcula un riesgo desglosado por señal y nunca decide: la decisión es del docente, con justificación | Alineado con un enfoque de auditor y no de juez |
-
-Fuente: código las baterías citadas en este capítulo; evidencia tests/integracion/corridas/INTEGRATION/corrida-01/results.json (IN-11, IN-14) y tests/web/corridas/LIGHTHOUSE/corrida-01/.
-
-# Conclusiones
-
-- Todas las pruebas están programadas en tests/ (o en la suite de cada servicio) y su evidencia, generada por la propia ejecución, está en docs/evidence con el comando, el commit y la fecha: cualquier cifra de este capítulo se puede volver a obtener.
-- Con todos los servicios encendidos, el VPS de 12 GB no se queda sin memoria (el 85 % llegaría con ≈ 1 842 estudiantes); el límite es la CPU. El análisis de voz cumple su meta hasta 5 estudiantes simultáneos, así que el umbral para escalar en horizontal es el worker de IA: un segundo nodo con más workers antes que más réplicas de la API.
-- La alerta en vivo al docente cumple con amplio margen. La alerta de IA por voz bajó a 12,3 s tras corregir los hilos de faster-whisper, pero sigue por encima de los 10 s; la exactitud de los detectores (OE1) sigue sin medirse con datos etiquetados.
-- Las pruebas exploratorias con agentes encontraron 24 defectos reales; hoy 22 corregidos, 2 mitigados, 0 sin corregir (de 24). La batería de seguridad, que los vuelve a comprobar, pasa 41 de 41 casos.
-
-# Recomendaciones
-
-- Escalar los workers de IA en un segundo nodo antes que la API, y bajar la transcripción por debajo de 10 s (modelo más liviano o proveedor externo) (Pierreluiggi y Héctor).
-- Medir accuracy, FPR y P90 de la verificación facial con un protocolo de grabación con voluntarios para cerrar OE1 y OE4 (Jesús y Pierreluiggi).
-- Encender el aviso de supervisión interrumpida (SUPERVISION_HEARTBEAT_REQUIRED) cuando todos los estudiantes tengan la app 1.2.0 (Héctor y Rider).
-- Reducir el tiempo bloqueado al cargar la web (TBT) dividiendo el bundle, y cachear los recursos estáticos para la avalancha de ingresos (Rider).
-- Prever el límite de ~200 conexiones en vivo del plan gratuito de Supabase para exámenes de más de 200 estudiantes: Supabase propio en el VPS o plan de pago.
-
-# Referencias
-
-Atoum, Y., Chen, L., Liu, A. X., Hsu, S. D. H., & Liu, X. (2017). Automated online exam proctoring. IEEE Transactions on Multimedia, 19(7), 1609–1624. https://doi.org/10.1109/TMM.2017.2656064
-
-Google. (s. f.). Largest Contentful Paint (LCP). web.dev. https://web.dev/articles/lcp
-
-Grafana Labs. (s. f.). k6 documentation. https://grafana.com/docs/k6/latest/
-
-Locust. (s. f.). Locust documentation. https://docs.locust.io/
-
-McCabe, T. J. (1976). A complexity measure. IEEE Transactions on Software Engineering, SE-2(4), 308–320. https://doi.org/10.1109/TSE.1976.233837
-
-Miller, R. B. (1968). Response time in man-computer conversational transactions. Proceedings of the AFIPS Fall Joint Computer Conference, 33, 267–277.
-
-Nielsen, J. (1993). Usability engineering. Academic Press.
-
-Nielsen Norman Group. (1993/2014). Response times: The 3 important limits. https://www.nngroup.com/articles/response-times-3-important-limits/

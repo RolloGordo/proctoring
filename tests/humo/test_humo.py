@@ -219,9 +219,13 @@ def test_hu16_puertos_cerrados() -> None:
 
 
 def test_hu17_instalador_publicado() -> None:
-    """HU-17 | Distribución | La última versión publicada de la app de escritorio es la 1.1.4 y su instalador se puede descargar."""
+    """HU-17 | Distribución | La última versión publicada de la app de escritorio es la del repositorio (apps/desktop/package.json) y su instalador se puede descargar."""
+    import json
+    from pathlib import Path
+
+    version = json.loads((Path(__file__).resolve().parents[2] / "apps" / "desktop" / "package.json").read_text(encoding="utf-8"))["version"]
     rel = httpx.get("https://api.github.com/repos/RolloGordo/proctoring/releases/latest", timeout=20).json()
-    assert rel["tag_name"] == "v1.1.4"
+    assert rel["tag_name"] == f"v{version}"
     exe = next(a for a in rel["assets"] if a["name"].endswith(".exe"))
     r = httpx.head(exe["browser_download_url"], timeout=20, follow_redirects=True)
     assert r.status_code == 200 and int(r.headers.get("content-length", 0)) > 50_000_000

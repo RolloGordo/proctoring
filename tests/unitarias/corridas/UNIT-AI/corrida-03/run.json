@@ -1,0 +1,22 @@
+{
+  "id": "UNIT-AI",
+  "tipo": "Unitarias",
+  "comando": "uv run pytest -v -p no:cacheprovider --junitxml=../../tests/unitarias/corridas/UNIT-AI/corrida-03/junit.xml",
+  "cwd": "services/ai",
+  "requiere": "ninguno",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:05:08Z",
+  "duracion_s": 11.2,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 235,
+    "pasan": 229,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 6,
+    "segundos": 4.75
+  }
+}

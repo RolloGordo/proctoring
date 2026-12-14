@@ -1,0 +1,1 @@
+time="2026-12-14T21:23:52Z" level=error msg="thresholds on metrics 'http_req_duration{scenario:api}, http_req_duration{scenario:visitantes}, pagina_completa' have been crossed"

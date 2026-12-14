@@ -1,0 +1,22 @@
+{
+  "id": "SMOKE-PROD",
+  "tipo": "Humo",
+  "comando": "uv run -q --no-project --with pytest --with httpx --with websockets==15.0.1 --with playwright python -m pytest humo -v -p no:cacheprovider -o addopts= --junitxml=humo/corridas/SMOKE-PROD/corrida-03/junit.xml",
+  "cwd": "tests",
+  "requiere": "acceso a internet (producción, solo lectura)",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:10:41Z",
+  "duracion_s": 50.6,
+  "codigo_salida": 1,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 33,
+    "pasan": 30,
+    "fallan": 3,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 48.76
+  }
+}

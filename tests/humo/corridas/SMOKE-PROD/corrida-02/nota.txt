@@ -1,0 +1,1 @@
+Supabase respondió 526 (falla de certificado en su borde de Cloudflare) a auth, REST y Realtime durante la corrida: incidente externo, que la prueba de humo detectó como debe. A las 21:24 UTC ya respondía normal. HU-17 falló porque la prueba esperaba la versión 1.1.4 escrita a mano y ya se había publicado la 1.2.0; ahora lee la versión de apps/desktop/package.json.

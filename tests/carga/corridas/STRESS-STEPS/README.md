@@ -7,7 +7,7 @@
 
 ## Corridas
 
-| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo si no vale |
+| Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/report.md) | 2026-12-11 00:51 | `543fad1` | medición completa (metas en report.md) | — | 3250.5 s | sí | — |
 

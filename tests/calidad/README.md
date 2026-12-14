@@ -13,6 +13,6 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [CODE-QUALITY](corridas/CODE-QUALITY/README.md) | 1 | 1 | medición completa |
+| [CODE-QUALITY](corridas/CODE-QUALITY/README.md) | 3 | 3 | medición completa (metas en report.md) |
 
 <!-- corridas:fin -->

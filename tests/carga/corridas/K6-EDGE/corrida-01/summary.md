@@ -1,6 +1,13 @@
 # K6-EDGE — El borde de producción con 250 visitantes, 60 peticiones/s a la API y las defensas bajo carga (k6)
 
 - **Tipo:** Carga sobre producción (solo lectura)
+
+**Qué cubre:** Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, cabeceras). No crea datos ni entra al examen.
+
+
+
+
+
 - **Fecha de la corrida:** 2026-12-11 · commit `a1aebb1`
 - **Qué cubre:** Solo lectura de producción: la página con todos sus recursos, `/health` de la API, el preflight de CORS y las defensas (413, 404 de archivos sensibles, 401 con token falso, cabeceras). No crea cuentas ni datos y no entra al examen.
 - **Entorno:** Producción por su dominio real (TLS, Traefik, nginx); k6 corrió en el mismo VPS, en 1 CPU propia.

@@ -27,7 +27,18 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
 sys.path.insert(0, str(AQUI))
 sys.path.insert(0, str(RAIZ / "tests"))
-from evidencia import BATERIAS, CARPETA, COBERTURA, DESTINO, dir_bateria, ultima_valida  # noqa: E402
+from evidencia import (  # noqa: E402
+    BATERIAS,
+    CARPETA,
+    COBERTURA,
+    DESTINO,
+    _casos_por_corrida,
+    consolidar,
+    corridas,
+    dir_bateria,
+    ultima_valida,
+    validez,
+)
 from generar import Doc  # noqa: E402
 
 EV = DESTINO
@@ -138,14 +149,32 @@ def importadas() -> list[tuple[str, dict[str, Any]]]:
             if i not in propias and (ev(i) / "run.json").exists()]
 
 
+def consolidado(ident: str) -> tuple[str, str]:
+    """«N (M válidas)» y el resultado de todas las corridas válidas juntas."""
+    lista = corridas(ident)
+    validas = [c for c in lista if validez(c)[0]]
+    cuenta = f"{len(lista)} ({len(validas)} válidas)"
+    por_caso = [_casos_por_corrida(c) for c in validas]
+    if por_caso and any(por_caso):
+        c = consolidar(por_caso)
+        texto = f"{c['sin_fallar']} de {c['total'] - c['omitidos']} casos sin fallar en ninguna corrida"
+        if c["siempre_fallan"] or c["inestables"]:
+            texto += f"; {len(c['siempre_fallan'])} fallan siempre, {len(c['inestables'])} inestables"
+        return cuenta, texto
+    return cuenta, "medición en cada corrida (ver su report.md)" if validas else "ninguna corrida válida"
+
+
 def tabla_baterias(d: Doc) -> None:
     filas = []
     for b in BATERIAS:
-        run = leer(b.ident, "run.json")
-        filas.append([b.ident, b.tipo, COBERTURA.get(b.ident, ""), resultado(b.ident, run), "\n".join(b.codigo), f"{dir_bateria(b.ident).relative_to(RAIZ).as_posix()}/", (run or {}).get("commit", "—")])
+        if not corridas(b.ident):
+            continue
+        n, cons = consolidado(b.ident)
+        filas.append([b.ident, b.tipo, COBERTURA.get(b.ident, ""), n, cons, "\n".join(b.codigo), f"{dir_bateria(b.ident).relative_to(RAIZ).as_posix()}/"])
     for ident, run in importadas():
-        filas.append([ident, run["tipo"], run.get("cobertura", ""), run["estado"], run.get("codigo", "ver summary.md"), f"{dir_bateria(ident).relative_to(RAIZ).as_posix()}/", run["commit"]])
-    d.tabla("Resultados por batería: qué cubre, el código que los produce y su evidencia", ["ID", "Tipo", "Qué cubre", "Resultado", "Código", "Evidencia", "Commit"], filas, [2.2, 1.8, 4.2, 2.0, 3.0, 2.4, 1.2])
+        n, cons = consolidado(ident)
+        filas.append([ident, run["tipo"], run.get("cobertura", ""), n, run["estado"], run.get("codigo", "ver summary.md"), f"{dir_bateria(ident).relative_to(RAIZ).as_posix()}/"])
+    d.tabla("Pruebas ejecutadas: qué cubren, cuántas corridas, resultado consolidado, código y evidencia", ["ID", "Tipo", "Qué cubre", "Corridas", "Resultado consolidado", "Código", "Evidencia"], filas, [2.2, 1.8, 4.0, 1.6, 2.6, 2.8, 2.4])
     d.p(
         "Cada fila se repite con «python tests/evidencia.py <ID> --corridas N» desde la raíz del repositorio. Cada prueba guarda todas sus corridas en "
         "tests/<tipo>/corridas/<ID>/corrida-NN, con la salida completa de la herramienta (output.txt), los casos (junit.xml y results.json), qué se corrió y con qué "
@@ -476,7 +505,7 @@ def medida(ident: str, caso: str, clave: str) -> Any:
 
 
 def discusion(d: Doc) -> None:
-    d.h("Discusión de resultados frente a los objetivos SMART", 1)
+    d.h("Resultados frente a los objetivos SMART", 2)
     estres = leer("STRESS-STEPS", "metrics.json")
     alerta = medida("INTEGRATION", "IN-14", "alerta_a_docente_s")
     voz_s = medida("INTEGRATION", "IN-11", "espera_s")
@@ -512,9 +541,31 @@ def discusion(d: Doc) -> None:
 
 
 def main(salida: Path) -> None:
+    """El informe técnico (resultados de las corridas) y, aparte, la discusión para el informe Capstone.
+
+    Pedido del docente (13/12): «el resultado de la discusión se hace en Capstone, no se hace acá»; el
+    informe técnico resume lo que dicen las ejecuciones y cita el código, sin código.
+    """
     escribir(Doc(), salida)
     md = salida.with_suffix(".md")
     escribir(MdDoc(md.parent.resolve()), md)
+    capstone = salida.with_name("informe-capstone-discusion.docx")
+    escribir_capstone(Doc(), capstone)
+    escribir_capstone(MdDoc(capstone.parent.resolve()), capstone.with_suffix(".md"))
+
+
+def escribir_capstone(d: Any, salida: Path) -> None:
+    d.h("Discusión de resultados", 1)
+    d.p("Esta discusión se apoya en los resultados del informe técnico (sección 5), que resume las corridas registradas en "
+        "tests/<tipo>/corridas/ del repositorio. Aquí no se repiten las mediciones: se contrastan con los objetivos del proyecto "
+        "y con otros trabajos.", 0)
+    discusion(d)
+    comparacion(d)
+    conclusiones(d)
+    recomendaciones(d)
+    referencias(d)
+    d.guardar(salida)
+    print(salida)
 
 
 def lcp(pagina: str, disp: str) -> str:
@@ -597,13 +648,14 @@ def referencias(d: Doc) -> None:
 def escribir(d: Any, salida: Path) -> None:
     d.h("Resultados", 1)
     d.p(
-        "Todas las cifras de este capítulo salen de ejecuciones registradas en docs/evidence del repositorio. Las pruebas que escriben datos corrieron en un entorno aislado "
+        "Según las ejecuciones de las pruebas realizadas, registradas en el repositorio (https://github.com/RolloGordo/proctoring/tree/main/tests: cada prueba con sus "
+        "corridas y los logs de cada una en tests/<tipo>/corridas/), se obtuvieron los resultados de este capítulo. El código de las pruebas no se reproduce aquí: "
+        "cada tabla lo cita junto con el archivo de la corrida del que sale cada número. Las pruebas que escriben datos corrieron en un entorno aislado "
         "del VPS (Supabase local, réplicas de la API, Redis y workers de IA con la misma imagen de producción); las de humo, Lighthouse y el borde con k6, contra producción en modo de solo lectura. "
-        "Cada batería dice qué cubre: si ejercita todos los servicios como un examen real (cámara, voz y transcripción incluidas) o solo una parte. "
-        "Cada tabla termina con la fuente: el archivo de código que la produce y el archivo de evidencia del que sale cada número.",
+        "Cada batería dice qué cubre: si ejercita todos los servicios como un examen real (cámara, voz y transcripción incluidas) o solo una parte.",
         0,
     )
-    d.h("Resultados por batería", 2)
+    d.h("Pruebas ejecutadas y sus corridas", 2)
     tabla_baterias(d)
     seccion_calidad(d)
     seccion_estres(d)
@@ -614,11 +666,6 @@ def escribir(d: Any, salida: Path) -> None:
     seccion_disponibilidad(d)
     seccion_seguridad(d)
     seccion_web(d)
-    discusion(d)
-    comparacion(d)
-    conclusiones(d)
-    recomendaciones(d)
-    referencias(d)
     d.guardar(salida)
     print(salida)
 

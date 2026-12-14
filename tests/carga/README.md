@@ -103,7 +103,7 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 | [LOAD](corridas/LOAD/README.md) | 1 | 1 | medición completa (metas en summary.md) |
 | [LOAD-FULL](corridas/LOAD-FULL/README.md) | 1 | 1 | medición completa (metas en informe.html) |
 | [K6-STRESS](corridas/K6-STRESS/README.md) | 1 | 1 | medición completa |
-| [K6-EDGE](corridas/K6-EDGE/README.md) | 1 | 1 | 40.668 peticiones, 0 errores; 2 de 5 umbrales de latencia no se cumplen |
+| [K6-EDGE](corridas/K6-EDGE/README.md) | 3 | 3 | medición completa (metas en report.md) |
 | [REALTIME](corridas/REALTIME/README.md) | 1 | 1 | medición completa (meta: alerta al docente < 5 s) |
 | [BROWSERS](corridas/BROWSERS/README.md) | 1 | 1 | medición completa; defecto encontrado (corregido en #120) |
 

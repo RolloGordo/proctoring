@@ -14,6 +14,6 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [LIGHTHOUSE](corridas/LIGHTHOUSE/README.md) | 1 | 1 | medición completa |
+| [LIGHTHOUSE](corridas/LIGHTHOUSE/README.md) | 3 | 3 | medición completa (metas en report.md) |
 
 <!-- corridas:fin -->
