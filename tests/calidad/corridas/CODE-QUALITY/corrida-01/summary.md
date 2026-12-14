@@ -10,6 +10,7 @@
 
 
 
+
 - **Qué cubre:** el código de la API (services/api): toda su suite para la cobertura del dominio y el análisis estático para la complejidad.
 - **Código:** tests/calidad/metricas_codigo.py
 - **Comando:** `python tests/calidad/metricas_codigo.py pruebas-out/mutmut.json`

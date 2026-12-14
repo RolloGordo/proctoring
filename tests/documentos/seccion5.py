@@ -356,6 +356,32 @@ def seccion_seguridad(d: Doc) -> None:
     fuente(d, "tests/seguridad/test_seguridad.py", f"{rel('SECURITY')}/results.json, junit.xml y output.txt")
 
 
+def seccion_quiebre(d: Doc) -> None:
+    m = leer("BREAKPOINT", "metrics.json")
+    if not m:
+        return
+    import csv
+
+    d.h("Punto de quiebre y escalamiento horizontal", 2)
+    d.p("Se subió la carga del examen completo por HTTP (sin cámara ni voz) por escalones de estudiantes simultáneos hasta que el sistema cayó, con el "
+        "autoescalador de producción sumando réplicas de la API (de 2 a 5; sube si la CPU media de las réplicas pasa del 70 % durante 45 s). Un escalón cae si "
+        f"los errores pasan del {num(100 * m['criterio_caida']['errores'])} % o el p95 pasa de {num(m['criterio_caida']['p95_ms'] / 1000)} s.", 0)
+    filas = [[p["estudiantes"], num(p["peticiones"]), f"{num(100 * p['tasa_error'], 2)} %", num(p["mediana_ms"]), num(p["p95_ms"]),
+              f"{p.get('replicas_min', '—')} → {p.get('replicas_max', '—')}", f"{num(p.get('cpu_media_max'), 1)} %", "Cae" if p["cae"] else "No"] for p in m["pasos"]]
+    d.tabla("Escalones hasta la caída, con las réplicas que fue sumando el autoescalador", ["Estudiantes", "Peticiones", "Errores", "Mediana (ms)", "p95 (ms)", "Réplicas", "CPU media máx", "¿Cae?"], filas, [2.0, 2.0, 1.6, 2.0, 1.8, 1.8, 2.0, 1.4])
+    fuente(d, "tests/carga/quiebre.py y deploy/autoescalado/autoescalador.py", f"{rel('BREAKPOINT')}/metrics.json, autoescalado.csv y paso-<N>.html")
+    subidas = []
+    with (ev("BREAKPOINT") / "autoescalado.csv").open(encoding="utf-8") as f:
+        for fila in csv.DictReader(f):
+            if "->" in fila["decision"] and int(fila["decision"].split("->")[1]) > int(fila["decision"].split("->")[0]):
+                subidas.append(f"{fila['decision']} a las {fila['hora'][11:19]} UTC con la CPU media en {fila['cpu_media']} %")
+    d.p((f"El sistema cae con {m['cae_en']} estudiantes simultáneos: el p95 pasa de 15 s aunque casi no hay errores (las peticiones esperan, no fallan). "
+         if m["cae_en"] else "No cayó en ningún escalón probado. ")
+        + ("El autoescalador sumó réplicas así: " + "; ".join(subidas) + " (la CPU anotada es la de esa medición; la decisión usa la media de las "
+           "tres últimas). " if subidas else "")
+        + "Con todos los servicios encendidos el límite llega mucho antes (ver el estrés escalonado): lo que satura primero la máquina es la IA, no la API.", 0)
+
+
 def seccion_ancho(d: Doc) -> None:
     m = leer("STRESS-STEPS", "metrics.json")
     d.h("Ancho de banda", 2)
@@ -659,6 +685,7 @@ def escribir(d: Any, salida: Path) -> None:
     tabla_baterias(d)
     seccion_calidad(d)
     seccion_estres(d)
+    seccion_quiebre(d)
     seccion_carga(d)
     seccion_tiempo_real(d)
     seccion_ia(d)

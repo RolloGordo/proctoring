@@ -10,6 +10,7 @@
 
 
 
+
 - **Fecha de la corrida:** 2026-12-11 · commit `a1aebb1`
 - **Qué cubre:** Solo lectura de producción: la página con todos sus recursos, `/health` de la API, el preflight de CORS y las defensas (413, 404 de archivos sensibles, 401 con token falso, cabeceras). No crea cuentas ni datos y no entra al examen.
 - **Entorno:** Producción por su dominio real (TLS, Traefik, nginx); k6 corrió en el mismo VPS, en 1 CPU propia.

@@ -21,7 +21,8 @@ Según las ejecuciones de las pruebas realizadas, registradas en el repositorio 
 | SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 6 (4 válidas) | 41 de 41 casos sin fallar en ninguna corrida | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ |
 | E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 7 (3 válidas) | 15 de 15 casos sin fallar en ninguna corrida | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ |
 | SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 4 (4 válidas) | 29 de 33 casos sin fallar en ninguna corrida; 0 fallan siempre, 4 inestables | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ |
-| STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | 1 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ |
+| STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | 2 (2 válidas) | medición en cada corrida (ver su report.md) | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ |
+| BREAKPOINT | Estrés hasta la caída | Solo la API por HTTP (examen completo con Locust, sin cámara ni voz) con el autoescalador de producción sobre las réplicas del entorno aislado: cuántos estudiantes caben antes de que caiga. | 2 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/quiebre.py<br>tests/carga/locustfile.py<br>deploy/autoescalado/autoescalador.py | tests/carga/corridas/BREAKPOINT/ |
 | AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | 2 (2 válidas) | medición en cada corrida (ver su report.md) | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ |
 | LIGHTHOUSE | Rendimiento de la web | La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/web/lighthouse.sh | tests/web/corridas/LIGHTHOUSE/ |
 | K6-EDGE | Carga sobre producción (solo lectura) | Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, cabeceras). No crea datos ni entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/carga/k6/borde.js<br>tests/carga/k6/borde_remoto.sh | tests/carga/corridas/K6-EDGE/ |
@@ -60,42 +61,59 @@ Se aumentó la carga por escalones de 1, 5, 10, 30, 50, 100, 300 estudiantes sim
 
 | Estudiantes | Peticiones | Errores | p95 HTTP (ms) | Rostro P90 (ms) | Voz p95 (s) | Voz analizados | CPU máx | RAM máx (MiB) | kbps/estud. |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 375 | 0,00 % | 650 | 549 | 9,4 | 1/1 | 53,4 % | 4 914 | 64,5 |
-| 5 | 593 | 0,00 % | 1 700 | 2 186 | 9,7 | 5/5 | 63,1 % | 5 259 | 59,1 |
-| 10 | 815 | 0,00 % | 2 400 | 926 | 16,3 | 10/10 | 86,7 % | 5 327 | 56,5 |
-| 30 | 1 824 | 0,00 % | 2 900 | 1 639 | 64,9 | 30/30 | 97,7 % | 5 797 | 45,4 |
-| 50 | 2 573 | 0,00 % | 3 600 | 1 445 | 153,0 | 50/50 | 95,6 % | 5 843 | 21,8 |
-| 100 | 3 575 | 0,00 % | 6 000 | 1 616 | 293,3 | 100/100 | 97,4 % | 5 874 | 7,2 |
-| 300 | 5 694 | 0,65 % | 8 800 | 1 407 | 810,4 | 183/300 | 96,8 % | 6 016 | 2,1 |
+| 1 | 377 | 0,00 % | 190 | 935 | 8,4 | 1/1 | 47,0 % | 4 874 | 52,6 |
+| 5 | 591 | 0,00 % | 1 900 | 729 | 9,5 | 5/5 | 70,2 % | 5 219 | 61,8 |
+| 10 | 846 | 0,00 % | 2 000 | 1 221 | 14,6 | 10/10 | 81,1 % | 5 278 | 60,1 |
+| 30 | 1 835 | 0,00 % | 2 300 | 1 559 | 29,4 | 30/30 | 97,0 % | 5 570 | 54,1 |
+| 50 | 2 574 | 0,00 % | 3 400 | 1 646 | 113,6 | 50/50 | 97,6 % | 5 655 | 27,2 |
+| 100 | 4 553 | 0,00 % | 4 500 | 1 107 | 206,8 | 100/100 | 97,4 % | 5 751 | 10,5 |
+| 300 | 6 643 | 0,74 % | 5 500 | 1 088 | 771,0 | 203/300 | 97,5 % | 5 924 | 2,4 |
 
-Fuente: código tests/carga/escalones.py (con tests/carga/locustfile.py y tests/carga/recursos.py); evidencia tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json, report.md y step-N_stats.csv, step-N-host.csv, step-N-resources.csv por escalón.
+Fuente: código tests/carga/escalones.py (con tests/carga/locustfile.py y tests/carga/recursos.py); evidencia tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json, report.md y step-N_stats.csv, step-N-host.csv, step-N-resources.csv por escalón.
 
 **Figura 1.** *Latencia de la API y uso de CPU y memoria del VPS según los estudiantes simultáneos*
 
-![Latencia de la API y uso de CPU y memoria del VPS según los estudiantes simultáneos](../tests/carga/corridas/STRESS-STEPS/corrida-01/g-escalones.png)
+![Latencia de la API y uso de CPU y memoria del VPS según los estudiantes simultáneos](../tests/carga/corridas/STRESS-STEPS/corrida-02/g-escalones.png)
 
-*Nota.* Fuente: Elaboración propia con tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json.
+*Nota.* Fuente: Elaboración propia con tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json.
 
 **Tabla 4.** *Capacidad del VPS y umbral para escalar en horizontal*
 
 | Dimensión | Resultado |
 |---|---|
-| Memoria | 5 392 MiB de base + 2,59 MiB por estudiante; 85 % de la RAM ≈ 1 842 estudiantes |
-| CPU | 78,3 % de base + 0,086 % por estudiante; 80 % de la CPU ≈ 20 estudiantes |
-| API: p95 ≤ 500 ms | cumple hasta 0; incumple desde 1 |
+| Memoria | 5 287 MiB de base + 2,55 MiB por estudiante; 85 % de la RAM ≈ 1 916 estudiantes |
+| CPU | 77,4 % de base + 0,093 % por estudiante; 80 % de la CPU ≈ 28 estudiantes |
+| API: p95 ≤ 500 ms | cumple hasta 1; incumple desde 5 |
 | API: errores ≤ 1 % | cumple hasta 300; incumple desde ninguno (no se alcanzó) |
 | Verificación facial: P90 ≤ 500 ms | cumple hasta 0; incumple desde 1 |
 | Voz: p95 evento→análisis ≤ 10 s | cumple hasta 5; incumple desde 10 |
 
-Fuente: código tests/carga/escalones.py, función capacidad(); evidencia tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json (clave «capacidad»).
+Fuente: código tests/carga/escalones.py, función capacidad(); evidencia tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json (clave «capacidad»).
 
-Lectura: la API no tuvo ningún error hasta 100 estudiantes simultáneos y con 300 la tasa fue de 0,65 %, pero su p95 creció de 650 ms a 8 800 ms. En el escalón más alto, lo que más CPU usa es «worker IA» (514 % de un núcleo) y luego «api (réplicas)» (314 %). La memoria no limita: la recta llega al 85 % recién con ≈ 1 842 estudiantes. El límite es la CPU del único VPS, que comparten la IA, la API, la base de prueba y producción: el análisis de voz cumple su meta hasta 5 estudiantes y desde 10 la cola de audio crece con cada estudiante. Por eso el umbral para escalar en horizontal lo marca el worker de IA: más workers en un segundo nodo, antes que más réplicas de la API.
+Lectura: la API no tuvo ningún error hasta 100 estudiantes simultáneos y con 300 la tasa fue de 0,74 %, pero su p95 creció de 190 ms a 5 500 ms. En el escalón más alto, lo que más CPU usa es «worker IA» (634 % de un núcleo) y luego «api (réplicas)» (200 %). La memoria no limita: la recta llega al 85 % recién con ≈ 1 916 estudiantes. El límite es la CPU del único VPS, que comparten la IA, la API, la base de prueba y producción: el análisis de voz cumple su meta hasta 5 estudiantes y desde 10 la cola de audio crece con cada estudiante. Por eso el umbral para escalar en horizontal lo marca el worker de IA: más workers en un segundo nodo, antes que más réplicas de la API.
+
+## Punto de quiebre y escalamiento horizontal
+
+Se subió la carga del examen completo por HTTP (sin cámara ni voz) por escalones de estudiantes simultáneos hasta que el sistema cayó, con el autoescalador de producción sumando réplicas de la API (de 2 a 5; sube si la CPU media de las réplicas pasa del 70 % durante 45 s). Un escalón cae si los errores pasan del 5 % o el p95 pasa de 15 s.
+
+**Tabla 5.** *Escalones hasta la caída, con las réplicas que fue sumando el autoescalador*
+
+| Estudiantes | Peticiones | Errores | Mediana (ms) | p95 (ms) | Réplicas | CPU media máx | ¿Cae? |
+|---|---|---|---|---|---|---|---|
+| 240 | 5 831 | 0,00 % | 290 | 4 800 | 2 → 2 | 84,9 % | No |
+| 480 | 10 598 | 0,00 % | 920 | 9 300 | 2 → 4 | 104,0 % | No |
+| 1020 | 21 748 | 0,00 % | 3 800 | 11 000 | 4 → 4 | 79,6 % | No |
+| 1500 | 29 202 | 0,00 % | 6 800 | 16 000 | 4 → 5 | 76,7 % | Cae |
+
+Fuente: código tests/carga/quiebre.py y deploy/autoescalado/autoescalador.py; evidencia tests/carga/corridas/BREAKPOINT/corrida-02/metrics.json, autoescalado.csv y paso-<N>.html.
+
+El sistema cae con 1500 estudiantes simultáneos: el p95 pasa de 15 s aunque casi no hay errores (las peticiones esperan, no fallan). El autoescalador sumó réplicas así: 2->3 a las 23:27:20 UTC con la CPU media en 97.3 %; 3->4 a las 23:28:34 UTC con la CPU media en 74.7 %; 4->5 a las 23:41:42 UTC con la CPU media en 63.5 % (la CPU anotada es la de esa medición; la decisión usa la media de las tres últimas). Con todos los servicios encendidos el límite llega mucho antes (ver el estrés escalonado): lo que satura primero la máquina es la IA, no la API.
 
 ## Carga: el examen completo con muchos estudiantes
 
 Estas corridas usan solo la API por HTTP, como la usa un examen real (ingreso, sala, preguntas, respuestas, señales y entrega). No incluyen cámara, audio ni transcripción; esos servicios están en el estrés escalonado y en la cola de IA. Se separan para que ninguna cifra de miles de estudiantes se lea como «con todo encendido».
 
-**Tabla 5.** *Examen completo por HTTP con Locust*
+**Tabla 6.** *Examen completo por HTTP con Locust*
 
 | Escenario | Peticiones | Fallos | Mediana (ms) | p95 (ms) | p99 (ms) |
 |---|---|---|---|---|---|
@@ -117,7 +135,7 @@ Fuente: código tests/carga/k6/estres.js; evidencia tests/carga/corridas/K6-STRE
 
 ## Concurrencia: alertas en vivo
 
-**Tabla 6.** *Alertas al docente por Supabase Realtime con estudiantes haciendo trampa a la vez*
+**Tabla 7.** *Alertas al docente por Supabase Realtime con estudiantes haciendo trampa a la vez*
 
 | Estudiantes | Canales suscritos | Señales vistas | Alertas perdidas | p50 (ms) | p95 (ms) | p99 (ms) |
 |---|---|---|---|---|---|---|
@@ -130,7 +148,7 @@ Los canales que no llegan a suscribirse son el límite de conexiones simultánea
 
 ## Servicio de IA por voz
 
-**Tabla 7.** *Cola de IA por voz con worker real (faster-whisper small), 18/11*
+**Tabla 8.** *Cola de IA por voz con worker real (faster-whisper small), 18/11*
 
 | Audios a la vez | Analizados | Proceso p50 (s) | Cola p95 (s) | Total p95 (s) | Bajo 10 s | Último (s) |
 |---|---|---|---|---|---|---|
@@ -143,9 +161,9 @@ Los canales que no llegan a suscribirse son el límite de conexiones simultánea
 
 Fuente: código tests/carga/completa/ia_audio.py; services/ai/tasks.py; evidencia tests/ia/corridas/AI-VOICE-QUEUE/corrida-01/ia.json.
 
-El 18/11 un solo audio tardaba entre 20,1 y 36,8 s. Tras fijar los hilos de faster-whisper al límite de CPU del contenedor (commit 4d9852e), el estrés del 11/12 midió 9,4 s de p95 con un estudiante. Con varios audios a la vez el tiempo de proceso casi no cambia, pero la espera en la cola crece con cada audio: se escala con más workers, no con una CPU más rápida.
+El 18/11 un solo audio tardaba entre 20,1 y 36,8 s. Tras fijar los hilos de faster-whisper al límite de CPU del contenedor (commit 4d9852e), el estrés del 11/12 midió 8,4 s de p95 con un estudiante. Con varios audios a la vez el tiempo de proceso casi no cambia, pero la espera en la cola crece con cada audio: se escala con más workers, no con una CPU más rápida.
 
-**Tabla 8.** *Codificador de similitud: PyTorch frente a ONNX*
+**Tabla 9.** *Codificador de similitud: PyTorch frente a ONNX*
 
 | Variante | Disco (MiB) | RSS (MiB) | Carga (s) | Primera similitud (ms) | Coseno vs PyTorch |
 |---|---|---|---|---|---|
@@ -158,27 +176,27 @@ Fuente: código services/ai/spikes (exportación ONNX y medición de memoria); e
 
 ## Ancho de banda
 
-**Tabla 9.** *Tráfico medido por escalón*
+**Tabla 10.** *Tráfico medido por escalón*
 
 | Estudiantes | Respuestas HTTP (MB) | Subidas a Storage (MB) | Mbps medios | kbps por estudiante |
 |---|---|---|---|---|
-| 1 | 0,98 | 0,49 | 0,065 | 64,5 |
-| 5 | 4,24 | 2,46 | 0,296 | 59,1 |
-| 10 | 7,88 | 4,92 | 0,565 | 56,5 |
-| 30 | 19,80 | 14,75 | 1,363 | 45,4 |
-| 50 | 25,47 | 22,28 | 1,091 | 21,8 |
-| 100 | 22,59 | 34,72 | 0,723 | 7,2 |
-| 300 | 11,83 | 85,64 | 0,643 | 2,1 |
+| 1 | 0,70 | 0,49 | 0,053 | 52,6 |
+| 5 | 4,54 | 2,46 | 0,309 | 61,8 |
+| 10 | 8,68 | 4,92 | 0,601 | 60,1 |
+| 30 | 22,21 | 14,75 | 1,623 | 54,1 |
+| 50 | 27,48 | 22,66 | 1,361 | 27,2 |
+| 100 | 35,53 | 36,50 | 1,051 | 10,5 |
+| 300 | 19,52 | 87,70 | 0,710 | 2,4 |
 
-Fuente: código tests/carga/escalones.py, función medir(); evidencia tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json (clave «ancho_de_banda»).
+Fuente: código tests/carga/escalones.py, función medir(); evidencia tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json (clave «ancho_de_banda»).
 
-Como no se envía video continuo (solo eventos, capturas cada 30 s y fragmentos de voz con habla), cada estudiante consume unos 62 kbps (media de los escalones con la CPU por debajo del 80 %: 1, 5 estudiantes). Cien estudiantes suman ≈ 6,2 Mbps entre bajada y subida. En los escalones saturados la cifra por estudiante baja, pero no porque necesiten menos: la API responde más lento y cada estudiante alcanza a hacer menos peticiones en el mismo tiempo.
+Como no se envía video continuo (solo eventos, capturas cada 30 s y fragmentos de voz con habla), cada estudiante consume unos 57 kbps (media de los escalones con la CPU por debajo del 80 %: 1, 5 estudiantes). Cien estudiantes suman ≈ 5,7 Mbps entre bajada y subida. En los escalones saturados la cifra por estudiante baja, pero no porque necesiten menos: la API responde más lento y cada estudiante alcanza a hacer menos peticiones en el mismo tiempo.
 
 ## Disponibilidad: MTTR y MTBF
 
 Se provocaron caídas reales: el proceso del contenedor se mata con SIGKILL desde el host (no con «docker kill», que la política de reinicio no trata como falla) mientras un sondeo pide la salud de la API cada 100 ms. El tiempo de recuperación va desde la caída hasta la primera respuesta correcta.
 
-**Tabla 10.** *Tiempo medio de recuperación (MTTR) por escenario de falla*
+**Tabla 11.** *Tiempo medio de recuperación (MTTR) por escenario de falla*
 
 | Escenario | Repeticiones | MTTR | Peor | Peticiones fallidas (media) | Corte visible (media) |
 |---|---|---|---|---|---|
@@ -188,7 +206,7 @@ Se provocaron caídas reales: el proceso del contenedor se mata con SIGKILL desd
 
 Fuente: código tests/carga/disponibilidad.py; evidencia tests/carga/corridas/AVAILABILITY/corrida-02/metrics.json y probe-<escenario>-<n>.csv.
 
-**Tabla 11.** *Tiempo medio entre fallas (MTBF) observado en producción*
+**Tabla 12.** *Tiempo medio entre fallas (MTBF) observado en producción*
 
 | Servicio | Horas observadas | Fallas | MTBF |
 |---|---|---|---|
@@ -203,7 +221,7 @@ Con A = MTBF / (MTBF + MTTR), tomando como MTBF de la API al menos las 808 h obs
 
 ## Seguridad
 
-**Tabla 12.** *Casos de seguridad y resultado*
+**Tabla 13.** *Casos de seguridad y resultado*
 
 | ID | Técnica | Qué se comprueba | Pasan |
 |---|---|---|---|
@@ -228,7 +246,7 @@ Fuente: código tests/seguridad/test_seguridad.py; evidencia tests/seguridad/cor
 
 ## La web vista por el usuario
 
-**Tabla 13.** *Lighthouse sobre producción (11/12)*
+**Tabla 14.** *Lighthouse sobre producción (11/12)*
 
 | Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
@@ -245,7 +263,7 @@ Fuente: código tests/web/lighthouse.sh; evidencia tests/web/corridas/LIGHTHOUSE
 
 La accesibilidad y las buenas prácticas están al 100 % en todas las páginas. El SEO bajo es a propósito: la web responde con «X-Robots-Tag: noindex» porque una plataforma de exámenes no debe aparecer en buscadores. El rendimiento en móvil baja por el tiempo bloqueado al cargar la aplicación (TBT).
 
-**Tabla 14.** *El borde de producción con 250 visitantes y 60 peticiones/s a la API (k6, 11/12)*
+**Tabla 15.** *El borde de producción con 250 visitantes y 60 peticiones/s a la API (k6, 11/12)*
 
 | Qué | Mediana (ms) | p95 (ms) | p99 (ms) | Umbral | Evaluación |
 |---|---|---|---|---|---|

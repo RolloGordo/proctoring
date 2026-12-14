@@ -98,7 +98,8 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [STRESS-STEPS](corridas/STRESS-STEPS/README.md) | 1 | 1 | medición completa (metas en report.md) |
+| [STRESS-STEPS](corridas/STRESS-STEPS/README.md) | 2 | 2 | medición completa (metas en report.md) |
+| [BREAKPOINT](corridas/BREAKPOINT/README.md) | 2 | 1 | medición completa (metas en report.md) |
 | [AVAILABILITY](corridas/AVAILABILITY/README.md) | 2 | 2 | medición completa (metas en report.md) |
 | [LOAD](corridas/LOAD/README.md) | 1 | 1 | medición completa (metas en summary.md) |
 | [LOAD-FULL](corridas/LOAD-FULL/README.md) | 1 | 1 | medición completa (metas en informe.html) |

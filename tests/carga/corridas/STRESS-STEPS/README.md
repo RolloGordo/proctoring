@@ -10,10 +10,11 @@
 | Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/report.md) | 2026-12-11 00:51 | `543fad1` | medición completa (metas en report.md) | — | 3250.5 s | sí | — |
+| [corrida-02](corrida-02/report.md) | 2026-12-14 23:17 | `e3da247` | medición completa (metas en report.md) | — | 3062.8 s | sí | — |
 
 ## Resultado consolidado
 
-1 corridas válidas. Cada medición tiene su `report.md`; el informe técnico cita la última válida (corrida-01).
+2 corridas válidas. Cada medición tiene su `report.md`; el informe técnico cita la última válida (corrida-02).
 
 Cada corrida guarda la salida completa de la herramienta (`output.txt`), los casos (`junit.xml`, `results.json`), qué se corrió (`run.json`) y su resumen (`summary.md`); las mediciones, además, sus archivos de la herramienta y `report.md`.
 
