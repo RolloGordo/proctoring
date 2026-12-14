@@ -41,7 +41,7 @@ humo/test_humo.py::test_hu18_navegador_real PASSED                       [100%]
 ================================== FAILURES ===================================
 ___________________________ test_hu09_supabase_auth ___________________________
 
-clave_publicable = '<jwt omitido>'
+clave_publicable = '[jwt omitido]'
 
     def test_hu09_supabase_auth(clave_publicable: str) -> None:
         """HU-09 | Supabase | Auth responde (el proyecto no está pausado)."""
@@ -57,7 +57,7 @@ E        +  where 526 = <Response [526 <none>]>.status_code
 humo\test_humo.py:151: AssertionError
 _________________________ test_hu10_supabase_rest_rls _________________________
 
-clave_publicable = '<jwt omitido>'
+clave_publicable = '[jwt omitido]'
 
     def test_hu10_supabase_rest_rls(clave_publicable: str) -> None:
         """HU-10 | Supabase | La base responde y, sin sesión, RLS no deja leer ningún evento."""

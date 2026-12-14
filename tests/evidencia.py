@@ -371,8 +371,8 @@ def _anonimizar(carpeta: Path) -> None:
         for v in (str(Path.home()), Path.home().as_posix()):
             nuevo = nuevo.replace(v, "$HOME")
         # Ningún token en la evidencia, ni siquiera la clave pública (anon): un fallo puede imprimir cabeceras.
-        nuevo = re.sub(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "<jwt omitido>", nuevo)
-        nuevo = re.sub(r"sb_(secret|publishable)_[A-Za-z0-9_-]{8,}", "<clave omitida>", nuevo)
+        nuevo = re.sub(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "[jwt omitido]", nuevo)
+        nuevo = re.sub(r"sb_(secret|publishable)_[A-Za-z0-9_-]{8,}", "[clave omitida]", nuevo)
         if nuevo != texto:
             ruta.write_text(nuevo, encoding="utf-8")
 

@@ -145,7 +145,8 @@ def test_e2e03_docente_agrega_preguntas(docente_pg: Page, record_property: Any) 
         expect(p.get_by_text(enunciado).first).to_be_visible()
         # El formulario se vacía cuando el servidor confirma: hasta entonces no se escribe la siguiente.
         expect(p.get_by_role("textbox", name="Enunciado", exact=True)).to_have_value("")
-    expect(p.get_by_text(re.compile(r"^2 preguntas"))).to_be_visible()
+    # El contador de la lista (el resumen de arriba dice «2 preguntas en el examen»: un patrón suelto toma los dos).
+    expect(p.locator(".preguntas-conteo")).to_have_text("2 preguntas")
     with cliente() as c:
         r = c.get(f"/sessions/{estado['sid']}/questions", headers=estado["docente"].h)
     assert r.status_code == 200 and len(r.json()) == 2
