@@ -1,0 +1,78 @@
+{
+  "fecha": "2026-12-14T23:46:36+00:00",
+  "criterio_caida": {
+    "errores": 0.05,
+    "p95_ms": 15000
+  },
+  "pasos": [
+    {
+      "estudiantes": 240,
+      "usuarios": 244,
+      "segundos": 317,
+      "cae": false,
+      "peticiones": 5831,
+      "fallos": 0,
+      "tasa_error": 0.0,
+      "mediana_ms": 290.0,
+      "p95_ms": 4800.0,
+      "p99_ms": 6200.0,
+      "rps": 18.706544146417393,
+      "replicas_min": 2,
+      "replicas_max": 2,
+      "cpu_media_max": 84.9,
+      "subidas": 0
+    },
+    {
+      "estudiantes": 480,
+      "usuarios": 488,
+      "segundos": 323,
+      "cae": false,
+      "peticiones": 10598,
+      "fallos": 0,
+      "tasa_error": 0.0,
+      "mediana_ms": 920.0,
+      "p95_ms": 9300.0,
+      "p99_ms": 13000.0,
+      "rps": 33.4250482617982,
+      "replicas_min": 2,
+      "replicas_max": 4,
+      "cpu_media_max": 104.0,
+      "subidas": 2
+    },
+    {
+      "estudiantes": 1020,
+      "usuarios": 1037,
+      "segundos": 332,
+      "cae": false,
+      "peticiones": 21748,
+      "fallos": 0,
+      "tasa_error": 0.0,
+      "mediana_ms": 3800.0,
+      "p95_ms": 11000.0,
+      "p99_ms": 14000.0,
+      "rps": 66.20309187811151,
+      "replicas_min": 4,
+      "replicas_max": 4,
+      "cpu_media_max": 79.6,
+      "subidas": 0
+    },
+    {
+      "estudiantes": 1500,
+      "usuarios": 1525,
+      "segundos": 346,
+      "cae": true,
+      "peticiones": 29202,
+      "fallos": 1,
+      "tasa_error": 3.424422984727073e-05,
+      "mediana_ms": 6800.0,
+      "p95_ms": 16000.0,
+      "p99_ms": 18000.0,
+      "rps": 86.0674293770678,
+      "replicas_min": 4,
+      "replicas_max": 5,
+      "cpu_media_max": 76.7,
+      "subidas": 1
+    }
+  ],
+  "cae_en": 1500
+}

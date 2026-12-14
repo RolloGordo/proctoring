@@ -1,0 +1,15 @@
+{
+  "id": "BREAKPOINT",
+  "tipo": "Estrés hasta la caída",
+  "comando": "uv run -q python quiebre.py --salida corridas/BREAKPOINT/corrida-02",
+  "cwd": "tests/carga",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA",
+  "commit": "539e7de",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T23:46:36Z",
+  "duracion_s": 1633.4,
+  "codigo_salida": 0,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {}
+}

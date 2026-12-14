@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="41" time="16.152" timestamp="2026-12-14T22:16:08.856249+01:00" hostname="vmi3744408"><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[exam_sessions-&lt;lambda&gt;]" time="2.525" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[session_participants-&lt;lambda&gt;]" time="0.064" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[decisions-&lt;lambda&gt;]" time="0.053" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[answers-&lt;lambda&gt;]" time="0.058" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[events-&lt;lambda&gt;]" time="0.066" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[courses-&lt;lambda&gt;]" time="0.057" /><testcase classname="seguridad.test_seguridad" name="test_sec01_estudiante_no_escribe_en_la_base[risk_scores-&lt;lambda&gt;]" time="0.088" /><testcase classname="seguridad.test_seguridad" name="test_sec02_estudiante_no_se_cambia_el_rol" time="0.133" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[answers]" time="0.077" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[questions]" time="0.056" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[question_options]" time="0.049" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[courses]" time="0.052" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[course_enrollments]" time="0.063" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[decisions]" time="0.060" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[reference_faces]" time="0.162" /><testcase classname="seguridad.test_seguridad" name="test_sec03_estudiante_no_lee_tablas_privadas[audio_analyses]" time="0.101" /><testcase classname="seguridad.test_seguridad" name="test_sec04_sin_sesion_no_se_lee_nada[profiles]" time="0.086" /><testcase classname="seguridad.test_seguridad" name="test_sec04_sin_sesion_no_se_lee_nada[exam_sessions]" time="0.049" /><testcase classname="seguridad.test_seguridad" name="test_sec04_sin_sesion_no_se_lee_nada[events]" time="0.191" /><testcase classname="seguridad.test_seguridad" name="test_sec04_sin_sesion_no_se_lee_nada[alerts]" time="0.082" /><testcase classname="seguridad.test_seguridad" name="test_sec05_estudiante_no_ve_eventos_ajenos" time="1.430" /><testcase classname="seguridad.test_seguridad" name="test_sec06_matricula_exige_el_codigo" time="0.666" /><testcase classname="seguridad.test_seguridad" name="test_sec07_subida_solo_para_matriculados" time="0.544" /><testcase classname="seguridad.test_seguridad" name="test_sec08_token_falso_se_rechaza" time="0.044" /><testcase classname="seguridad.test_seguridad" name="test_sec09_tokens_falsos_no_bloquean_a_otro" time="0.647" /><testcase classname="seguridad.test_seguridad" name="test_sec10_estudiante_no_usa_rutas_de_docente" time="0.474" /><testcase classname="seguridad.test_seguridad" name="test_sec11_preguntas_sin_respuestas" time="0.781" /><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios0-contrase\xf1a de menos de 8]" time="0.063"><failure message="AssertionError: contraseña de menos de 8: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'password': 'corta1'}, motivo = 'contraseña de menos de 8'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: contraseña de menos de 8: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios1-contrase\xf1a sin n\xfameros]" time="0.052"><failure message="AssertionError: contraseña sin números: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'password': 'solamenteletras'}, motivo = 'contraseña sin números'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: contraseña sin números: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios2-nombre con HTML]" time="0.046"><failure message="AssertionError: nombre con HTML: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'full_name': '&lt;script&gt;alert(1)&lt;/script&gt;'}, motivo = 'nombre con HTML'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: nombre con HTML: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios3-nombre de una sola palabra]" time="0.058"><failure message="AssertionError: nombre de una sola palabra: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'full_name': 'Ana'}, motivo = 'nombre de una sola palabra'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: nombre de una sola palabra: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios4-correo inv\xe1lido]" time="0.060"><failure message="AssertionError: correo inválido: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'email': 'no-es-correo'}, motivo = 'correo inválido'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: correo inválido: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios5-rol que no existe]" time="0.079"><failure message="AssertionError: rol que no existe: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'role': 'admin'}, motivo = 'rol que no existe'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: rol que no existe: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios6-campo extra]" time="0.054"><failure message="AssertionError: campo extra: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'is_admin': True}, motivo = 'campo extra'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: campo extra: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec12_registro_valida_entradas[cambios7-c\xf3digo de estudiante con letras]" time="0.095"><failure message="AssertionError: código de estudiante con letras: HTTP 429 {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 in (400, 422)&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">cambios = {'student_code': '12ab'}, motivo = 'código de estudiante con letras'
+
+    @pytest.mark.parametrize(
+        ("cambios", "motivo"),
+        [
+            ({"password": "corta1"}, "contraseña de menos de 8"),
+            ({"password": "solamenteletras"}, "contraseña sin números"),
+            ({"full_name": "&lt;script&gt;alert(1)&lt;/script&gt;"}, "nombre con HTML"),
+            ({"full_name": "Ana"}, "nombre de una sola palabra"),
+            ({"email": "no-es-correo"}, "correo inválido"),
+            ({"role": "admin"}, "rol que no existe"),
+            ({"is_admin": True}, "campo extra"),
+            ({"student_code": "12ab"}, "código de estudiante con letras"),
+        ],
+    )
+    def test_sec12_registro_valida_entradas(cambios: dict[str, object], motivo: str) -&gt; None:
+        """SEC-12 | Validación de entradas (OWASP A03) | El registro público rechaza cada entrada inválida con 400/422, nunca con 500 ni creando la cuenta."""
+        r = httpx.post(f"{V1}/accounts", json=_cuenta(**cambios))
+&gt;       assert r.status_code in (400, 422), f"{motivo}: HTTP {r.status_code} {r.text[:200]}"
+E       AssertionError: código de estudiante con letras: HTTP 429 {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 in (400, 422)
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:201: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec13_registro_no_duplica_ni_escala" time="0.062"><failure message="AssertionError: {&quot;detail&quot;:&quot;Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s.&quot;}&#10;assert 429 == 201&#10; +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code">def test_sec13_registro_no_duplica_ni_escala() -&gt; None:
+        """SEC-13 | Registro | Una cuenta nueva queda con el rol pedido (docente o estudiante), un correo repetido da 409, y el registro no devuelve tokens ni contraseñas."""
+        cuerpo = _cuenta()
+        r = httpx.post(f"{V1}/accounts", json=cuerpo)
+&gt;       assert r.status_code == 201, r.text
+E       AssertionError: {"detail":"Demasiadas peticiones. El limite es 20 peticiones cada 60 s. Intentalo de nuevo en 43 s."}
+E       assert 429 == 201
+E        +  where 429 = &lt;Response [429 Too Many Requests]&gt;.status_code
+
+seguridad/test_seguridad.py:208: AssertionError</failure></testcase><testcase classname="seguridad.test_seguridad" name="test_sec14_textos_maliciosos_se_guardan_tal_cual['; DROP TABLE exam_sessions; --]" time="0.161" /><testcase classname="seguridad.test_seguridad" name="test_sec14_textos_maliciosos_se_guardan_tal_cual[Examen &lt;img src=x onerror=alert(1)&gt;]" time="0.122" /><testcase classname="seguridad.test_seguridad" name="test_sec14_textos_maliciosos_se_guardan_tal_cual[Examen ${7*7} {{7*7}}]" time="0.245" /><testcase classname="seguridad.test_seguridad" name="test_sec15_examen_en_el_pasado_se_rechaza" time="0.369" /><testcase classname="seguridad.test_seguridad" name="test_sec16_registro_tiene_limite" time="2.214" /></testsuite></testsuites>

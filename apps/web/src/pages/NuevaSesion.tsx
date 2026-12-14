@@ -283,7 +283,7 @@ export function NuevaSesion({
 
         <div className="tarjeta formulario-nuevo-examen">
           <div className="tarjeta-cuerpo">
-            <form onSubmit={(e) => void enviar(e)}>
+            <form onSubmit={(e) => void enviar(e)} noValidate>
               {error && (
                 <p className="aviso" role="alert">
                   {error}

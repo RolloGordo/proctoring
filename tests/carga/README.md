@@ -89,3 +89,23 @@ sola consulta y no leerlo en cada sondeo de la sala de espera (EN-034).
 
 Al terminar: `docker compose -f docker-compose.carga.yml -p carga down` y
 `npx -y supabase@2 stop`.
+
+<!-- corridas:inicio -->
+
+## Corridas y logs
+
+Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una resume cuáles valen y qué dicen juntas.
+
+| Prueba | Corridas | Válidas | Última válida |
+|---|---:|---:|---|
+| [STRESS-STEPS](corridas/STRESS-STEPS/README.md) | 2 | 2 | medición completa (metas en report.md) |
+| [BREAKPOINT](corridas/BREAKPOINT/README.md) | 2 | 1 | medición completa (metas en report.md) |
+| [AVAILABILITY](corridas/AVAILABILITY/README.md) | 2 | 2 | medición completa (metas en report.md) |
+| [LOAD](corridas/LOAD/README.md) | 1 | 1 | medición completa (metas en summary.md) |
+| [LOAD-FULL](corridas/LOAD-FULL/README.md) | 1 | 1 | medición completa (metas en informe.html) |
+| [K6-STRESS](corridas/K6-STRESS/README.md) | 1 | 1 | medición completa |
+| [K6-EDGE](corridas/K6-EDGE/README.md) | 3 | 3 | medición completa (metas en report.md) |
+| [REALTIME](corridas/REALTIME/README.md) | 1 | 1 | medición completa (meta: alerta al docente < 5 s) |
+| [BROWSERS](corridas/BROWSERS/README.md) | 1 | 1 | medición completa; defecto encontrado (corregido en #120) |
+
+<!-- corridas:fin -->

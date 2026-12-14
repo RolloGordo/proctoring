@@ -1,0 +1,1 @@
+El límite de registro (20 peticiones por minuto por IP) todavía contaba las de la corrida-02, lanzada 13 s antes: el sistema respondió bien (429), pero la prueba no midió lo que debía. Desde el commit 99c8cb4 hay 70 s de pausa entre corridas de esta batería.

@@ -1,0 +1,22 @@
+{
+  "id": "WHITE-BOX",
+  "tipo": "Caja blanca",
+  "comando": "uv run -q --with pytest-cov pytest ../../tests/caja_blanca -v -p no:cacheprovider --rootdir ../../tests -o addopts= --cov=proctoring_api.domain --cov=proctoring_api.adapters.inbound.http.rate_limit --cov-branch --cov-report=term --junitxml=../../tests/caja_blanca/corridas/WHITE-BOX/corrida-02/junit.xml",
+  "cwd": "services/api",
+  "requiere": "ninguno",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:05:37Z",
+  "duracion_s": 4.0,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 83,
+    "pasan": 83,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 0.39
+  }
+}

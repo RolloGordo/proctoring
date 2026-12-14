@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="15" time="58.138" timestamp="2026-12-14T22:32:23.502370+01:00" hostname="vmi3744408"><testcase classname="e2e.test_e2e_web" name="test_e2e01_docente_inicia_sesion" time="7.700"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e01-panel-docente.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e02_docente_crea_examen" time="1.002"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e02-examen-creado.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e03_docente_agrega_preguntas" time="1.350"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/FALLO-test_e2e03_docente_agrega_preguntas-docente_pg.png" /></properties><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: strict mode violation: get_by_text(re.compile(r&quot;^2 preguntas&quot;)) resolved to 2 elements:&#10;    1) &lt;p class=&quot;subtitulo&quot;&gt;2 preguntas · 2 puntos en total&lt;/p&gt; aka get_by_text(&quot;preguntas · 2 puntos en total&quot;)&#10;    2) &lt;p aria-live=&quot;polite&quot; class=&quot;preguntas-conteo&quot;&gt;2 preguntas&lt;/p&gt; aka get_by_text(&quot;2 preguntas&quot;, exact=True)&#10; &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_text(re.compile(r&quot;^2 preguntas&quot;)) with timeout 5000ms&#10;[+1 more line; full report in element text]">docente_pg = &lt;Page url='http://localhost:5173/sesiones/c19aa181-269b-4f65-9de6-b0a93c2a357e/editar'&gt;
+record_property = &lt;function record_property.&lt;locals&gt;.append_property at 0x7e5cbaf72340&gt;
+
+    def test_e2e03_docente_agrega_preguntas(docente_pg: Page, record_property: Any) -&gt; None:
+        """E2E-03 | Gestión de exámenes | El docente escribe dos preguntas de opción múltiple en el editor y quedan guardadas."""
+        p = docente_pg
+        preguntas = [
+            ("¿Qué capa de la arquitectura hexagonal no importa frameworks?", ["Dominio", "Adaptadores"]),
+            ("¿Qué servicio desacopla el análisis de audio de la API?", ["Redis", "Vercel"]),
+        ]
+        for enunciado, (correcta, otra) in preguntas:
+            p.get_by_role("textbox", name="Enunciado", exact=True).fill(enunciado)
+            p.get_by_role("textbox", name="Opción 1", exact=True).fill(correcta)
+            p.get_by_role("textbox", name="Opción 2", exact=True).fill(otra)
+            p.get_by_role("button", name="Añadir pregunta").click()
+            expect(p.get_by_text(enunciado).first).to_be_visible()
+            # El formulario se vacía cuando el servidor confirma: hasta entonces no se escribe la siguiente.
+            expect(p.get_by_role("textbox", name="Enunciado", exact=True)).to_have_value("")
+&gt;       expect(p.get_by_text(re.compile(r"^2 preguntas"))).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: strict mode violation: get_by_text(re.compile(r"^2 preguntas")) resolved to 2 elements:
+E           1) &lt;p class="subtitulo"&gt;2 preguntas · 2 puntos en total&lt;/p&gt; aka get_by_text("preguntas · 2 puntos en total")
+E           2) &lt;p aria-live="polite" class="preguntas-conteo"&gt;2 preguntas&lt;/p&gt; aka get_by_text("2 preguntas", exact=True)
+E        
+E       Call log:
+E         - Expect "to_be_visible" get_by_text(re.compile(r"^2 preguntas")) with timeout 5000ms
+E         - waiting for get_by_text(re.compile(r"^2 preguntas"))
+
+e2e/test_e2e_web.py:148: AssertionError</failure></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e03b_resumen_se_actualiza" time="0.001"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/FALLO-test_e2e03b_resumen_se_actualiza-docente_pg.png" /></properties><failure message="KeyError: 'resumen_sin_recargar'">docente_pg = &lt;Page url='http://localhost:5173/sesiones/c19aa181-269b-4f65-9de6-b0a93c2a357e/editar'&gt;
+record_property = &lt;function record_property.&lt;locals&gt;.append_property at 0x7e5cbaf9c900&gt;
+
+    def test_e2e03b_resumen_se_actualiza(docente_pg: Page, record_property: Any) -&gt; None:
+        """E2E-03b | Gestión de exámenes | Al añadir preguntas a mano, el resumen «N preguntas en el examen · puntos» se actualiza sin recargar la página."""
+&gt;       assert estado["resumen_sin_recargar"] == "2 preguntas en el examen", (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"Tras añadir 2 preguntas el resumen decía «{estado['resumen_sin_recargar']}» hasta recargar"
+        )
+E       KeyError: 'resumen_sin_recargar'
+
+e2e/test_e2e_web.py:161: KeyError</failure></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e04_estudiante_entra_con_codigo" time="5.170"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e04-sala-de-espera.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e05_consentimiento" time="0.519"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e05-consentimiento.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e06_docente_admite_en_vivo" time="1.260"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e06a-docente-admite.png" /><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e06b-estudiante-admitido.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e07_rinde_y_guarda" time="2.869"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e07-rindiendo.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e08_sin_rostro_genera_senal" time="25.687"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e08-sin-rostro.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e09_docente_ve_alertas" time="0.605"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e09-actividad.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e10_entrega" time="0.604"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e10-entregado.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e11_docente_revisa_y_decide" time="3.306"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e11a-caso.png" /><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e11b-decision.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e12_estudiante_no_entra_al_panel_docente" time="2.918"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e12-rol.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e13_tema_oscuro_persiste" time="0.872"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e13-oscuro.png" /></properties></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e14_cerrar_sesion" time="3.222"><properties><property name="evidencia" value="$REPO/tests/e2e/corridas/E2E-WEB/corrida-05/pantallas/e2e14-sesion-cerrada.png" /></properties></testcase></testsuite></testsuites>

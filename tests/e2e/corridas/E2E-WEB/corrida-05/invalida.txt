@@ -1,0 +1,1 @@
+Error de la prueba, no del sistema: tras cambiar el texto del contador (commit 6a2cd39), el patrón «^2 preguntas» coincidía con los dos contadores de la pantalla y Playwright no eligió ninguno; E2E-03b falló en cascada. La captura muestra las 2 preguntas guardadas. Se corrigió el selector (commit siguiente).

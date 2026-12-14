@@ -179,7 +179,9 @@ def test_sec11_preguntas_sin_respuestas(c: httpx.Client, docente: Persona) -> No
 
 
 def _cuenta(**cambios: object) -> dict[str, object]:
-    return {"email": f"registro.{uuid4().hex[:8]}.{MARCA}@pruebas.test", "password": "clave segura 2026", "full_name": "Rosa María Quispe", "role": "student", "student_code": "000123456", **cambios}
+    # El código de estudiante es único en la base: uno fijo hacía fallar la segunda corrida contra la misma base.
+    codigo = f"{uuid4().int % 10**9:09d}"
+    return {"email": f"registro.{uuid4().hex[:8]}.{MARCA}@pruebas.test", "password": "clave segura 2026", "full_name": "Rosa María Quispe", "role": "student", "student_code": codigo, **cambios}
 
 
 @pytest.mark.parametrize(

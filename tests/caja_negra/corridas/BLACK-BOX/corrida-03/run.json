@@ -1,0 +1,22 @@
+{
+  "id": "BLACK-BOX",
+  "tipo": "Caja negra",
+  "comando": "uv run -q --project carga --with pytest --with websockets==15.0.1 python -m pytest caja_negra -v -p no:cacheprovider -o addopts= --junitxml=caja_negra/corridas/BLACK-BOX/corrida-03/junit.xml",
+  "cwd": "tests",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:10:58Z",
+  "duracion_s": 1.5,
+  "codigo_salida": 2,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {
+    "total": 1,
+    "pasan": 0,
+    "fallan": 0,
+    "errores": 1,
+    "omitidas": 0,
+    "segundos": 0.0
+  }
+}

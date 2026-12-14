@@ -1,0 +1,901 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="390" failures="0" errors="0" time="7.0794612">
+    <testsuite name="src/components/NotaDestacada.test.ts" timestamp="2026-12-14T21:05:25.256Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0294327">
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; muestra la cifra y sobre cuánto es" time="0.0212815">
+        </testcase>
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; usa el punto decimal de es-PE, como el resto de la app" time="0.0016237">
+        </testcase>
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; avisa cuando la nota es parcial" time="0.0013012">
+        </testcase>
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; sin entrega no inventa un cero" time="0.0006299">
+        </testcase>
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; entregado sin calificar lo dice con palabras" time="0.0005437">
+        </testcase>
+        <testcase classname="src/components/NotaDestacada.test.ts" name="NotaDestacada &gt; sin el total todavía, muestra solo la cifra" time="0.0008742">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/acceso.test.ts" timestamp="2026-12-14T21:05:25.259Z" hostname="DESKTOP-28P7FLC" tests="5" failures="0" errors="0" skipped="0" time="0.0064777">
+        <testcase classname="src/lib/acceso.test.ts" name="revisarAcceso &gt; pide los dos campos cuando están vacíos" time="0.0029802">
+        </testcase>
+        <testcase classname="src/lib/acceso.test.ts" name="revisarAcceso &gt; trata un correo de solo espacios como vacío" time="0.0004164">
+        </testcase>
+        <testcase classname="src/lib/acceso.test.ts" name="revisarAcceso &gt; avisa de un correo sin dominio" time="0.0004602">
+        </testcase>
+        <testcase classname="src/lib/acceso.test.ts" name="revisarAcceso &gt; acepta un correo con espacios alrededor" time="0.0002702">
+        </testcase>
+        <testcase classname="src/lib/acceso.test.ts" name="revisarAcceso &gt; no recorta la contraseña: un espacio cuenta como contraseña" time="0.0002322">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api-lecturas.test.ts" timestamp="2026-12-14T21:05:25.260Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0415737">
+        <testcase classname="src/lib/api-lecturas.test.ts" name="lecturas compartidas &gt; dos lecturas iguales a la vez hacen una sola petición, y cada una recibe su copia" time="0.0369363">
+        </testcase>
+        <testcase classname="src/lib/api-lecturas.test.ts" name="lecturas compartidas &gt; con otro token no se comparte" time="0.001154">
+        </testcase>
+        <testcase classname="src/lib/api-lecturas.test.ts" name="lecturas compartidas &gt; una vez terminada, la siguiente lectura vuelve a preguntar" time="0.0010639">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/api.test.ts" timestamp="2026-12-14T21:05:25.261Z" hostname="DESKTOP-28P7FLC" tests="9" failures="0" errors="0" skipped="0" time="6.0830908">
+        <testcase classname="src/lib/api.test.ts" name="errores de la API &gt; conserva el codigo para distinguir 401 de 403" time="0.0380649">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="errores de la API &gt; traduce el 422 de Pydantic a algo legible" time="0.0012286">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="errores de la API &gt; no revienta si el cuerpo del error no es JSON" time="0.0006721">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="errores de la API &gt; traduce el fallo de conexión a la API a un mensaje accionable" time="2.0080254">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="autenticacion &gt; manda el token cuando existe y lo omite cuando no" time="0.0011267">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="bancos de preguntas &gt; elimina un banco con una petición DELETE autenticada" time="0.0010717">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="cuando la API está despertando &gt; reintenta una lectura que no conectó, y la segunda vez funciona" time="2.016814">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="cuando la API está despertando &gt; la ayuda del mensaje depende de donde esté la API" time="2.0129433">
+        </testcase>
+        <testcase classname="src/lib/api.test.ts" name="cuando la API está despertando &gt; un envío no se reintenta" time="0.0007202">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/avisos-examen.test.ts" timestamp="2026-12-14T21:05:25.264Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0045769">
+        <testcase classname="src/lib/avisos-examen.test.ts" name="esperandoAdmision &gt; cuenta solo a quien espera decisión" time="0.0020805">
+        </testcase>
+        <testcase classname="src/lib/avisos-examen.test.ts" name="alertasSinVer &gt; descuenta las ya vistas" time="0.0003849">
+        </testcase>
+        <testcase classname="src/lib/avisos-examen.test.ts" name="textoGlobo &gt; no muestra cero y topa en 99+" time="0.0003343">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/bank-list.test.ts" timestamp="2026-12-14T21:05:25.265Z" hostname="DESKTOP-28P7FLC" tests="4" failures="0" errors="0" skipped="0" time="0.0050631">
+        <testcase classname="src/lib/bank-list.test.ts" name="filtrar bancos por curso &gt; muestra todos los bancos sin cambiar su orden" time="0.0023621">
+        </testcase>
+        <testcase classname="src/lib/bank-list.test.ts" name="filtrar bancos por curso &gt; muestra solo los bancos asociados al curso elegido" time="0.0003958">
+        </testcase>
+        <testcase classname="src/lib/bank-list.test.ts" name="filtrar bancos por curso &gt; mantiene accesibles los bancos existentes que no tienen curso" time="0.0003364">
+        </testcase>
+        <testcase classname="src/lib/bank-list.test.ts" name="filtrar bancos por curso &gt; devuelve una lista vacía si el curso no tiene bancos" time="0.000308">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/baseApi.test.ts" timestamp="2026-12-14T21:05:25.266Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0060779">
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; desde el .me usa la API del .me" time="0.0025437">
+        </testcase>
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; desde el .app usa la del .app, sin la barra final" time="0.0003475">
+        </testcase>
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; un dominio que no está en la lista usa la de por defecto" time="0.0002574">
+        </testcase>
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; no confunde un dominio que solo se parece" time="0.0002481">
+        </testcase>
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; ignora una entrada sin HTTPS" time="0.000283">
+        </testcase>
+        <testcase classname="src/lib/baseApi.test.ts" name="baseApi &gt; sin lista ni dominio, como antes" time="0.000331">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/cola-de-guardado.test.ts" timestamp="2026-12-14T21:05:25.268Z" hostname="DESKTOP-28P7FLC" tests="9" failures="0" errors="0" skipped="0" time="0.0204686">
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; agrupa lo escrito en un solo envío" time="0.0075641">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; de una misma pregunta vale la última respuesta" time="0.0027757">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; vaciar espera al envío que ya está en vuelo" time="0.0021291">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; vaciar manda lo que se escribió mientras otro envío estaba en vuelo" time="0.0012352">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; si el envío falla, la respuesta vuelve a la cola y no se pierde" time="0.0012457">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; un fallo no pisa lo que el estudiante escribió después" time="0.0006924">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; vaciar sin nada pendiente dice que sí, sin enviar" time="0.000638">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; con la red caída, vaciar termina y dice que no" time="0.0008554">
+        </testcase>
+        <testcase classname="src/lib/cola-de-guardado.test.ts" name="la cola que guarda las respuestas &gt; destruirlo no deja temporizadores sueltos" time="0.0007515">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/conexion.test.ts" timestamp="2026-12-14T21:05:25.270Z" hostname="DESKTOP-28P7FLC" tests="4" failures="0" errors="0" skipped="0" time="0.0070522">
+        <testcase classname="src/lib/conexion.test.ts" name="EstadoConexion &gt; un sondeo lento suelto no bloquea el examen" time="0.0027277">
+        </testcase>
+        <testcase classname="src/lib/conexion.test.ts" name="EstadoConexion &gt; cae tras los fallos seguidos necesarios y lo dice una sola vez" time="0.0012767">
+        </testcase>
+        <testcase classname="src/lib/conexion.test.ts" name="EstadoConexion &gt; sin red cae de inmediato, y vuelve con un sondeo bueno" time="0.0004403">
+        </testcase>
+        <testcase classname="src/lib/conexion.test.ts" name="EstadoConexion &gt; tras un sondeo fallido el siguiente va al ritmo de la caída, no a los 15 s" time="0.0004042">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/curso.test.ts" timestamp="2026-12-14T21:05:25.271Z" hostname="DESKTOP-28P7FLC" tests="8" failures="0" errors="0" skipped="0" time="0.0072638">
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt; Taller Integrador 1 → TI1" time="0.0028239">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt; Administración de proyectos → AP" time="0.000251">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt; Sistemas de Información para la Gestión → SIG" time="0.0002365">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt; Física → F" time="0.0002555">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt;     → ·" time="0.0002356">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="siglaDeCurso &gt; no pasa de cuatro letras" time="0.0002668">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="tonoDeCurso &gt; da el mismo tono al mismo curso" time="0.0003604">
+        </testcase>
+        <testcase classname="src/lib/curso.test.ts" name="tonoDeCurso &gt; reparte los cursos entre varios tonos" time="0.0005074">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/exam-progress.test.ts" timestamp="2026-12-14T21:05:25.273Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0063659">
+        <testcase classname="src/lib/exam-progress.test.ts" name="exam progress helpers &gt; counts unanswered questions without returning a negative value" time="0.00297">
+        </testcase>
+        <testcase classname="src/lib/exam-progress.test.ts" name="exam progress helpers &gt; formats remaining time as mm:ss or hh:mm:ss" time="0.0006282">
+        </testcase>
+        <testcase classname="src/lib/exam-progress.test.ts" name="exam progress helpers &gt; uses a neutral exam title while retaining the teacher title on teacher routes" time="0.0004742">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/exportar.test.ts" timestamp="2026-12-14T21:05:25.274Z" hostname="DESKTOP-28P7FLC" tests="4" failures="0" errors="0" skipped="0" time="0.0072019">
+        <testcase classname="src/lib/exportar.test.ts" name="exportar a CSV &gt; usa ; y BOM para que Excel en español lo abra en columnas y con tildes" time="0.0030152">
+        </testcase>
+        <testcase classname="src/lib/exportar.test.ts" name="exportar a CSV &gt; escapa comillas y separadores, y neutraliza fórmulas" time="0.0004293">
+        </testcase>
+        <testcase classname="src/lib/exportar.test.ts" name="exportar a CSV &gt; una fila por señal con el estudiante" time="0.0008894">
+        </testcase>
+        <testcase classname="src/lib/exportar.test.ts" name="exportar a CSV &gt; nombres de archivo sin tildes ni espacios" time="0.000553">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/formato.test.ts" timestamp="2026-12-14T21:05:25.276Z" hostname="DESKTOP-28P7FLC" tests="16" failures="0" errors="0" skipped="0" time="0.0155607">
+        <testcase classname="src/lib/formato.test.ts" name="estadoExamen &gt; antes de la hora de inicio está programado" time="0.0026723">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="estadoExamen &gt; justo al empezar ya está en curso" time="0.0002915">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="estadoExamen &gt; durante la ventana está en curso, y el último minuto todavía cuenta" time="0.0002743">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="estadoExamen &gt; pasada la duración está terminado" time="0.0002973">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="cuandoEmpieza &gt; habla en minutos, horas y días con su plural" time="0.000474">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="cuandoEmpieza &gt; redondea hacia arriba y nunca dice cero minutos" time="0.0002091">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="detalleEvento &gt; explica cuando una señal se guardo sin su captura" time="0.0003756">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="detalleEvento &gt; no revela valores tecnicos desconocidos" time="0.0001962">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="inicioSegunRol &gt; lleva a cada rol a su panel" time="0.0002835">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="inicioSegunRol &gt; sin rol vuelve a la portada y no adivina un panel" time="0.0002712">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="horaCorta &gt; da la hora de 24 horas, sin el «p. m.» que se perdía al cortar" time="0.0006131">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="nombreSeveridad &gt; nombra las tres en español, también la baja" time="0.0002271">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="cantidad y puntos (AD-08) &gt; usa el singular solo con 1" time="0.005369">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="cantidad y puntos (AD-08) &gt; escribe los puntos sin «0.0» ni «1 pts»" time="0.0007877">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="nombreDecision (AD-09) &gt; muestra la decisión como estado, no como verbo" time="0.000201">
+        </testcase>
+        <testcase classname="src/lib/formato.test.ts" name="supervisión interrumpida (AT-19/AT-20) &gt; explica por qué se cortó" time="0.0002501">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/identidad-api.test.ts" timestamp="2026-12-14T21:05:25.280Z" hostname="DESKTOP-28P7FLC" tests="1" failures="0" errors="0" skipped="0" time="0.0404972">
+        <testcase classname="src/lib/identidad-api.test.ts" name="contrato HU-006 contra API &gt; pide referencia, registra ruta y encola la comprobación con rutas distintas" time="0.0382359">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/identidad.test.ts" timestamp="2026-12-14T21:05:25.280Z" hostname="DESKTOP-28P7FLC" tests="4" failures="0" errors="0" skipped="0" time="0.0416327">
+        <testcase classname="src/lib/identidad.test.ts" name="subida de fotografía HU-006 &gt; hace PUT a Storage y solo después devuelve la ruta" time="0.0357188">
+        </testcase>
+        <testcase classname="src/lib/identidad.test.ts" name="subida de fotografía HU-006 &gt; no registra ruta si Storage devuelve 400" time="0.0023362">
+        </testcase>
+        <testcase classname="src/lib/identidad.test.ts" name="subida de fotografía HU-006 &gt; rechaza archivos vacíos sin pedir una URL" time="0.0010446">
+        </testcase>
+        <testcase classname="src/lib/identidad.test.ts" name="subida de fotografía HU-006 &gt; agrega token separado sin repetir un token ya presente" time="0.0004068">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/importar-preguntas.test.ts" timestamp="2026-12-14T21:05:25.281Z" hostname="DESKTOP-28P7FLC" tests="11" failures="0" errors="0" skipped="0" time="0.0147565">
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; lee CSV con alternativas y respuesta correcta aunque el enunciado tenga coma" time="0.0046881">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; informa fila si el CSV no tiene exactamente una alternativa correcta" time="0.0016336">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; lee JSON con preguntas tipadas y alternativas" time="0.0011514">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; mantiene el formato sencillo de una pregunta de desarrollo por línea en TXT" time="0.0008898">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; agrupa preguntas, alternativas y clave de respuestas en TXT" time="0.0009164">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; no importa opciones TXT sin respuesta correcta indicada" time="0.0005058">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; lee preguntas de opción múltiple extraídas de un PDF de texto" time="0.0004792">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; explica que el PDF debe tener estructura y texto seleccionable" time="0.0004474">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; rechaza una pregunta incompleta en vez de importarla parcialmente" time="0.0003922">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; divide archivos grandes en grupos de hasta 50 preguntas" time="0.0007627">
+        </testcase>
+        <testcase classname="src/lib/importar-preguntas.test.ts" name="importar preguntas desde archivos &gt; no acepta un tamaño de lote inválido" time="0.0003398">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/linea-examen.test.ts" timestamp="2026-12-14T21:05:25.284Z" hostname="DESKTOP-28P7FLC" tests="5" failures="0" errors="0" skipped="0" time="0.0095017">
+        <testcase classname="src/lib/linea-examen.test.ts" name="lineaExamen &gt; sabe cuánto pasó y cuánto falta" time="0.0028531">
+        </testcase>
+        <testcase classname="src/lib/linea-examen.test.ts" name="lineaExamen &gt; coloca cada alerta en su minuto y cuenta las severidades" time="0.0030489">
+        </testcase>
+        <testcase classname="src/lib/linea-examen.test.ts" name="lineaExamen &gt; pega al borde lo que cae fuera del examen" time="0.0005323">
+        </testcase>
+        <testcase classname="src/lib/linea-examen.test.ts" name="lineaExamen &gt; sin alertas no hay última y todo está a cero" time="0.0003226">
+        </testcase>
+        <testcase classname="src/lib/linea-examen.test.ts" name="haceCuanto &gt; dice el tiempo en palabras" time="0.0004115">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/lista-acotada.test.ts" timestamp="2026-12-14T21:05:25.286Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0073433">
+        <testcase classname="src/lib/lista-acotada.test.ts" name="acotarLista &gt; muestra solo los primeros del límite y cuenta todos" time="0.0039693">
+        </testcase>
+        <testcase classname="src/lib/lista-acotada.test.ts" name="acotarLista &gt; filtra por correo sin importar mayúsculas ni espacios" time="0.0008629">
+        </testcase>
+        <testcase classname="src/lib/lista-acotada.test.ts" name="acotarLista &gt; ignora las tildes y los elementos sin texto" time="0.0004066">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/live-alerts.test.ts" timestamp="2026-12-14T21:05:25.286Z" hostname="DESKTOP-28P7FLC" tests="2" failures="0" errors="0" skipped="0" time="0.0045689">
+        <testcase classname="src/lib/live-alerts.test.ts" name="mergeAlerts &gt; retains realtime alerts received while the initial request is pending" time="0.0026458">
+        </testcase>
+        <testcase classname="src/lib/live-alerts.test.ts" name="mergeAlerts &gt; deduplicates alerts returned by both the API and realtime" time="0.0004283">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/live-events.test.ts" timestamp="2026-12-14T21:05:25.287Z" hostname="DESKTOP-28P7FLC" tests="2" failures="0" errors="0" skipped="0" time="0.0046178">
+        <testcase classname="src/lib/live-events.test.ts" name="mergeEvents &gt; retains events received while the initial list is loading" time="0.0025854">
+        </testcase>
+        <testcase classname="src/lib/live-events.test.ts" name="mergeEvents &gt; deduplicates events delivered by realtime and the list endpoint" time="0.0002641">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/modulos.test.ts" timestamp="2026-12-14T21:05:25.288Z" hostname="DESKTOP-28P7FLC" tests="13" failures="0" errors="0" skipped="0" time="0.0112115">
+        <testcase classname="src/lib/modulos.test.ts" name="catálogo de módulos &gt; nombra los doce módulos del contrato, una vez cada uno" time="0.0038003">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="catálogo de módulos &gt; la estricta los activa todos" time="0.0010573">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="alternarModulo &gt; marcar la reverificación marca la verificación" time="0.0003722">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="alternarModulo &gt; quitar la verificación quita la reverificación" time="0.000273">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="alternarModulo &gt; no toca el conjunto que recibe" time="0.000272">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="dispositivosQueUsa &gt; solo el equipo: ni cámara ni micrófono" time="0.000539">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="dispositivosQueUsa &gt; la verificación de identidad también pide la cámara" time="0.0002217">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="dispositivosQueUsa &gt; las voces piden el micrófono" time="0.0002726">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="modulosVigilados &gt; usa watched_modules cuando la API lo manda" time="0.0003916">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="modulosVigilados &gt; con una API anterior, cae en las claves de modules" time="0.0003705">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="modulosVigilados &gt; ignora lo que no conoce" time="0.0002306">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="agrupar &gt; agrupa por dispositivo y omite los grupos vacíos" time="0.0003978">
+        </testcase>
+        <testcase classname="src/lib/modulos.test.ts" name="comoModulosElegidos manda cada módulo vacío" time="0.0002272">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/numero.test.ts" timestamp="2026-12-14T21:05:25.291Z" hostname="DESKTOP-28P7FLC" tests="14" failures="0" errors="0" skipped="0" time="0.0088572">
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;3,14&quot; -&gt; &quot;3.14&quot;" time="0.0030633">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;3.14&quot; -&gt; &quot;3.14&quot;" time="0.0003604">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot; 42 &quot; -&gt; &quot;42&quot;" time="0.0002304">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;-0,5&quot; -&gt; &quot;-0.5&quot;" time="0.000282">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;+7&quot; -&gt; &quot;7&quot;" time="0.0002514">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;,5&quot; -&gt; &quot;0.5&quot;" time="0.0002192">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; &quot;-.5&quot; -&gt; &quot;-0.5&quot;" time="0.0002071">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;&quot;" time="0.0003202">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;abc&quot;" time="0.0002635">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;3,1,4&quot;" time="0.0003002">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;1.000,5&quot;" time="0.0001542">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;3..1&quot;" time="0.0001238">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;1e5&quot;" time="0.0000908">
+        </testcase>
+        <testcase classname="src/lib/numero.test.ts" name="normalizarNumero &gt; rechaza &quot;--1&quot;" time="0.000099">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/participant-search.test.ts" timestamp="2026-12-14T21:05:25.295Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.007849">
+        <testcase classname="src/lib/participant-search.test.ts" name="filterParticipants &gt; returns everyone when the search is empty" time="0.0036484">
+        </testcase>
+        <testcase classname="src/lib/participant-search.test.ts" name="filterParticipants &gt; searches by name without requiring accents or matching case" time="0.0013592">
+        </testcase>
+        <testcase classname="src/lib/participant-search.test.ts" name="filterParticipants &gt; searches by email and supports a list larger than ten students" time="0.0003775">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/portada.test.ts" timestamp="2026-12-14T21:05:25.296Z" hostname="DESKTOP-28P7FLC" tests="11" failures="0" errors="0" skipped="0" time="0.0603167">
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; acepta image/jpeg" time="0.0040292">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; acepta image/png" time="0.0004976">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; acepta image/webp" time="0.0003455">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; rechaza image/gif" time="0.0006331">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; rechaza image/svg+xml" time="0.000474">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; rechaza application/pdf" time="0.0002988">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; rechaza " time="0.0002967">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="validarArchivoPortada &gt; rechaza un archivo de más de 15 MB" time="0.0069139">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="subirPortada &gt; pide la firma, sube con PUT y fija la ruta" time="0.0391582">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="subirPortada &gt; si Storage rechaza la imagen, el curso no apunta a ella" time="0.0038563">
+        </testcase>
+        <testcase classname="src/lib/portada.test.ts" name="subirPortada &gt; no sube algo que no sea una imagen admitida" time="0.0010659">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/preguntas.test.ts" timestamp="2026-12-14T21:05:25.299Z" hostname="DESKTOP-28P7FLC" tests="7" failures="0" errors="0" skipped="0" time="0.0084377">
+        <testcase classname="src/lib/preguntas.test.ts" name="sinCorrectaHuerfana &gt; quita la opción indicada" time="0.003142">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="sinCorrectaHuerfana &gt; no toca la correcta si la borrada era otra" time="0.0003286">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="sinCorrectaHuerfana &gt; marca la primera cuando se borra la correcta" time="0.0003073">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="sinCorrectaHuerfana &gt; deja exactamente una correcta en cualquier caso" time="0.001269">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="sinCorrectaHuerfana &gt; no modifica el arreglo que recibe" time="0.0005392">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="tipos de pregunta &gt; solo los tipos de alternativas llevan opciones" time="0.0002381">
+        </testcase>
+        <testcase classname="src/lib/preguntas.test.ts" name="tipos de pregunta &gt; cada tipo tiene un nombre en español" time="0.000285">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/registro.test.ts" timestamp="2026-12-14T21:05:25.301Z" hostname="DESKTOP-28P7FLC" tests="16" failures="0" errors="0" skipped="0" time="0.0098654">
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; acepta datos correctos" time="0.003847">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; acepta tildes, ñ y guiones en el nombre" time="0.0007308">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el nombre &quot;&quot;" time="0.0003029">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el nombre &quot;...&quot;" time="0.0002017">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el nombre &quot;Ana 123&quot;" time="0.0002425">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el nombre &quot;Ana&quot;" time="0.0001892">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el correo &quot;ana&quot;" time="0.0002747">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el correo &quot;ana@upao&quot;" time="0.0001742">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza el correo &quot;a b@upao.edu.pe&quot;" time="0.0002477">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza la contraseña &quot;corta1&quot;" time="0.0003173">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza la contraseña &quot;soloLetras&quot;" time="0.0001753">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza la contraseña &quot;12345678&quot;" time="0.0001071">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; rechaza la contraseña &quot; clave1234&quot;" time="0.0000838">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; avisa si la confirmación no coincide" time="0.0002117">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; el código es opcional pero, si va, son solo dígitos" time="0.0002079">
+        </testcase>
+        <testcase classname="src/lib/registro.test.ts" name="revisarRegistro &gt; al docente no se le pide código" time="0.0001291">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/resultados.test.ts" timestamp="2026-12-14T21:05:25.304Z" hostname="DESKTOP-28P7FLC" tests="2" failures="0" errors="0" skipped="0" time="0.0055318">
+        <testcase classname="src/lib/resultados.test.ts" name="summarizeResults &gt; counts submitted exams, averages available grades, and counts cases without a decision" time="0.0031303">
+        </testcase>
+        <testcase classname="src/lib/resultados.test.ts" name="summarizeResults &gt; uses the most recent decision for each student" time="0.0004697">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/sondeo.test.ts" timestamp="2026-12-14T21:05:25.305Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0121815">
+        <testcase classname="src/lib/sondeo.test.ts" name="conMargen &gt; reparte en ±20 % alrededor del intervalo" time="0.0039781">
+        </testcase>
+        <testcase classname="src/lib/sondeo.test.ts" name="conMargen &gt; dos estudiantes que entraron a la vez dejan de preguntar a la vez" time="0.0005097">
+        </testcase>
+        <testcase classname="src/lib/sondeo.test.ts" name="sondear &gt; pregunta enseguida y luego cada vuelta, hasta que se para" time="0.0050823">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/supabase.test.ts" timestamp="2026-12-14T21:05:25.306Z" hostname="DESKTOP-28P7FLC" tests="5" failures="0" errors="0" skipped="0" time="0.0079373">
+        <testcase classname="src/lib/supabase.test.ts" name="la URL de Supabase &gt; deja intacto el origen correcto" time="0.0024851">
+        </testcase>
+        <testcase classname="src/lib/supabase.test.ts" name="la URL de Supabase &gt; quita la ruta /rest/v1 que enseña el panel en sus ejemplos" time="0.0019704">
+        </testcase>
+        <testcase classname="src/lib/supabase.test.ts" name="la URL de Supabase &gt; quita la barra final" time="0.0003258">
+        </testcase>
+        <testcase classname="src/lib/supabase.test.ts" name="la URL de Supabase &gt; sin valor no hay cliente" time="0.0003189">
+        </testcase>
+        <testcase classname="src/lib/supabase.test.ts" name="la URL de Supabase &gt; una direccion invalida no revienta la aplicacion" time="0.0005596">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/tema.test.ts" timestamp="2026-12-14T21:05:25.308Z" hostname="DESKTOP-28P7FLC" tests="7" failures="0" errors="0" skipped="0" time="0.0075465">
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; sin elección sigue al sistema" time="0.0024417">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; la elección guardada manda sobre el sistema" time="0.0003614">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; ignora valores que no son un tema" time="0.0002863">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; sin matchMedia se queda en oscuro, el de siempre" time="0.0002511">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; si el almacenamiento falla no rompe nada" time="0.0015651">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; elegir guarda la elección" time="0.0003125">
+        </testcase>
+        <testcase classname="src/lib/tema.test.ts" name="tema &gt; aplica el tema en el atributo de la raíz" time="0.0002499">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/validar-examen.test.ts" timestamp="2026-12-14T21:05:25.310Z" hostname="DESKTOP-28P7FLC" tests="18" failures="0" errors="0" skipped="0" time="0.0112494">
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; acepta un examen correcto" time="0.0044975">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza el título &quot;...&quot;" time="0.0004333">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza el título &quot;. . .&quot;" time="0.0002203">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza el título &quot;-&quot;" time="0.0002299">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza el título &quot;a.&quot;" time="0.000231">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza el título &quot;¿?&quot;" time="0.0002041">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; pide título cuando está vacío" time="0.0003667">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza una fecha pasada pero acepta «ahora»" time="0.0003545">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; no mira el pasado al editar sin cambiar la hora" time="0.0002971">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la duración -5" time="0.0004087">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la duración 0" time="0.000131">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la duración 1.5" time="0.0001104">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la duración 301" time="0.0000962">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la tolerancia -1" time="0.0001649">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; rechaza la tolerancia 100" time="0.0001174">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; no deja una tolerancia mayor que la duración" time="0.00016">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; devuelve el primer error en el orden de los campos" time="0.0002095">
+        </testcase>
+        <testcase classname="src/lib/validar-examen.test.ts" name="revisarExamen &gt; da la fecha de hoy en hora local" time="0.0004009">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/arranque.test.ts" timestamp="2026-12-14T21:05:25.314Z" hostname="DESKTOP-28P7FLC" tests="10" failures="0" errors="0" skipped="0" time="0.0236254">
+        <testcase classname="src/supervision/arranque.test.ts" name="el limite de tiempo &gt; deja pasar lo que responde a tiempo" time="0.0036401">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="el limite de tiempo &gt; rechaza lo que no vuelve nunca" time="0.0073732">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="arrancar los detectores &gt; uno que se cuelga no impide que arranquen los demas" time="0.0042519">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="arrancar los detectores &gt; al que no arranca se le apaga, para no dejar el microfono encendido" time="0.0008648">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="arrancar los detectores &gt; un detector sin preparar() cuenta como listo" time="0.0003627">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="arrancar los detectores &gt; no lanza nunca: un detector caido es informacion, no una excepcion" time="0.0011973">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="al que agota el tiempo se le pregunta en que condiciones lo intento" time="0.000898">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="un detector que falla al describirse no rompe el arranque" time="0.0004446">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="cada detector puede declarar cuanto tarda en arrancar" time="0.0009257">
+        </testcase>
+        <testcase classname="src/supervision/arranque.test.ts" name="los que ya estan listos no esperan al lento" time="0.001013">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/audioUpload.test.ts" timestamp="2026-12-14T21:05:25.317Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0418543">
+        <testcase classname="src/supervision/audioUpload.test.ts" name="sends only metadata to API and audio directly to signed storage without JWT" time="0.0056802">
+        </testcase>
+        <testcase classname="src/supervision/audioUpload.test.ts" name="does not treat a failed storage upload as evidence" time="0.0026071">
+        </testcase>
+        <testcase classname="src/supervision/audioUpload.test.ts" name="manda el token de la URL firmada, como hace la subida de imagen" time="0.0316868">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/avisos.test.ts" timestamp="2026-12-14T21:05:25.318Z" hostname="DESKTOP-28P7FLC" tests="18" failures="0" errors="0" skipped="0" time="0.0180839">
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; hablar durante el examen se presenta como una infracción" time="0.0026226">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; gaze_away se explica sin acusar" time="0.0005936">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; face_absent se explica sin acusar" time="0.0003105">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; extra_person se explica sin acusar" time="0.0002722">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; speech_detected se explica sin acusar" time="0.0002183">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="qué se le dice al estudiante &gt; un evento que no se le muestra al estudiante no inventa texto" time="0.0002916">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; la primera señal se ve" time="0.0030411">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; la misma señal repetida no vuelve a avisar en seguida" time="0.000807">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; pasado el silencio, vuelve a avisar" time="0.0007753">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; dos señales a la vez son un aviso, no dos" time="0.0014449">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; señales separadas no se juntan" time="0.0009461">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; el aviso se retira solo" time="0.0011772">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; se puede descartar antes de tiempo" time="0.0005264">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; un problema de cámara también llega al estudiante" time="0.0004857">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; el aviso de cámara no acusa de nada" time="0.0004711">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; un problema de cámara se combina con una señal sin perder su título" time="0.0005771">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; el mismo problema de cámara no repite el aviso en seguida" time="0.0004071">
+        </testcase>
+        <testcase classname="src/supervision/avisos.test.ts" name="cuándo se le dice &gt; al destruirlo no quedan temporizadores sueltos" time="0.0005133">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/calibration.test.ts" timestamp="2026-12-14T21:05:25.323Z" hostname="DESKTOP-28P7FLC" tests="13" failures="0" errors="0" skipped="0" time="0.0117293">
+        <testcase classname="src/supervision/calibration.test.ts" name="TA-073 gaze calibration &gt; accounts for center orientation and uses session minimum as floor" time="0.0040973">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="TA-073 gaze calibration &gt; does not accept a second face or missing measurement" time="0.0011643">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="TA-073 gaze calibration &gt; caps the adjustment to avoid an implausibly permissive threshold" time="0.0003131">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración de los ojos (Jesús) &gt; el umbral queda por encima de lo que baja la vista para leer el borde inferior" time="0.0004493">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración de los ojos (Jesús) &gt; nunca más estricto que el valor por defecto" time="0.0002734">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración de los ojos (Jesús) &gt; con tope, para que mirar las piernas siga contando" time="0.000227">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración de los ojos (Jesús) &gt; una calibración sin datos de ojos sigue valiendo" time="0.0003329">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; un parpadeo en medio del paso no falsea la medición" time="0.0005175">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; si en menos de cuatro fotogramas se ve un solo rostro, el paso no vale" time="0.0003635">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; rechaza una esquina inferior que en realidad mira por debajo de la pantalla" time="0.0006047">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; un paso aceptado nunca deja el umbral de ojos sobre el tope" time="0.0002469">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; calibra también la mirada lateral con las cuatro esquinas" time="0.0002842">
+        </testcase>
+        <testcase classname="src/supervision/calibration.test.ts" name="calibración con varios fotogramas por paso (Jesús) &gt; la mirada lateral nunca queda más estricta que el valor por defecto" time="0.000344">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/cameraHealth.test.ts" timestamp="2026-12-14T21:05:25.326Z" hostname="DESKTOP-28P7FLC" tests="7" failures="0" errors="0" skipped="0" time="0.0071189">
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="TA-083 camera-health safeguards &gt; reports a disconnected track immediately" time="0.0029496">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="TA-083 camera-health safeguards &gt; does not treat ordinary brief darkness as interruption" time="0.0004308">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="TA-083 camera-health safeguards &gt; flags prolonged black video as possible lack of image, not misconduct" time="0.0003157">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="TA-083 camera-health safeguards &gt; flags a stalled video clock after four seconds" time="0.0002724">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="si se sigue observando segun el estado de la camara &gt; con la camara bien, se observa" time="0.0003446">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="si se sigue observando segun el estado de la camara &gt; con imagen pobre se SIGUE observando" time="0.0002204">
+        </testcase>
+        <testcase classname="src/supervision/cameraHealth.test.ts" name="si se sigue observando segun el estado de la camara &gt; con la pista terminada no hay nada que mirar" time="0.0001906">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/capturasVision.test.ts" timestamp="2026-12-14T21:05:25.328Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0085201">
+        <testcase classname="src/supervision/capturasVision.test.ts" name="captura puntual por episodio (TA-018) &gt; no captura antes del mínimo, ni una vez por fotograma" time="0.0044623">
+        </testcase>
+        <testcase classname="src/supervision/capturasVision.test.ts" name="captura puntual por episodio (TA-018) &gt; captura una vez por evento nuevo, pero no durante un parpadeo" time="0.0007683">
+        </testcase>
+        <testcase classname="src/supervision/capturasVision.test.ts" name="captura puntual por episodio (TA-018) &gt; no inventa capturas cuando la condición fue breve" time="0.0007676">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/encuadre.test.ts" timestamp="2026-12-14T21:05:25.329Z" hostname="DESKTOP-28P7FLC" tests="18" failures="0" errors="0" skipped="0" time="0.0178876">
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; solo la cara: pide alejar la cámara" time="0.0029033">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; cara y hombros sin codos: con el nivel por defecto no alcanza" time="0.0003623">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; cara, hombros y codos: encuadre correcto" time="0.0002903">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; el docente puede pedir menos o más" time="0.00046">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; demasiado cerca: hombros que ocupan casi todo el ancho" time="0.0003212">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; sin nadie" time="0.0002809">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; un punto &quot;estirado&quot; fuera del borde inferior no cuenta como visible" time="0.0002607">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; un punto con poca confianza no cuenta" time="0.0002723">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="evaluarEncuadre &gt; un nivel desconocido usa el por defecto" time="0.0003278">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="EstabilidadEncuadre &gt; pide 2 s seguidos de buen encuadre" time="0.0006347">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="EstabilidadEncuadre &gt; un mal fotograma reinicia la cuenta" time="0.0002231">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="registro del detector de encuadre &gt; va con mirada u objetos" time="0.0018158">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="registro del detector de encuadre &gt; no va sin módulos de cámara" time="0.0004482">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="registro del detector de encuadre &gt; el docente lo apaga con framing_required: off" time="0.0003052">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="DetectorEncuadre &gt; carga el modelo local, sin servicios externos" time="0.0032871">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="DetectorEncuadre &gt; cámara apuntando solo a la cara: activa con motivo" time="0.0019938">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="DetectorEncuadre &gt; sin nadie no se cuenta: eso ya es face_absent" time="0.0003572">
+        </testcase>
+        <testcase classname="src/supervision/detectores/encuadre.test.ts" name="DetectorEncuadre &gt; mide como mucho cada 500 ms" time="0.0005461">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/motorRemoto.test.ts" timestamp="2026-12-14T21:05:25.333Z" hostname="DESKTOP-28P7FLC" tests="12" failures="0" errors="0" skipped="0" time="0.0893543">
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; carga los modelos en el worker y queda activo" time="0.0058019">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; sin Worker en el navegador, avisa y se usa el hilo principal" time="0.0006332">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; pide un fotograma reducido a 640 px y lo transfiere, no lo copia" time="0.0027803">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; varios detectores en el mismo ciclo piden un solo fotograma" time="0.0036953">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; si el worker sigue ocupado, el fotograma siguiente se salta (no se encola)" time="0.0454943">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; guarda el resultado con la hora en que se pidió y lo descarta si es viejo" time="0.0155985">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; si el worker no contesta a tiempo, se termina y los detectores vuelven al hilo principal" time="0.0060858">
+            <system-err>
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: el motor no respondió a tiempo
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; si el worker lanza un error, también se vuelve al hilo principal" time="0.001025">
+            <system-err>
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: wasm roto
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="motor de visión en segundo plano &gt; un modelo que no carga hace caer el worker y el detector usa su motor local" time="0.0009946">
+            <system-err>
+[visión] el motor en segundo plano se detuvo; sigue en el hilo principal: sin modelo
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="turnos de los modelos pesados &gt; objetos y pose nunca van en el mismo fotograma" time="0.0015098">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="turnos de los modelos pesados &gt; la pose atrasada pasa delante de objetos" time="0.0017372">
+        </testcase>
+        <testcase classname="src/supervision/detectores/motorRemoto.test.ts" name="turnos de los modelos pesados &gt; la pose medida en el worker se lee por el detector de encuadre" time="0.0013593">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/ojos.test.ts" timestamp="2026-12-14T21:05:25.336Z" hostname="DESKTOP-28P7FLC" tests="11" failures="0" errors="0" skipped="0" time="0.0142541">
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="ojos desde blendshapes &gt; promedia los dos ojos" time="0.0035058">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="ojos desde blendshapes &gt; sin blendshapes no inventa nada" time="0.0003922">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; mirando la pantalla no marca" time="0.0004612">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; bajar la vista al celular marca, aunque la cabeza no gire" time="0.0003707">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; párpado caído sobre el iris (con lentes) también cuenta como abajo" time="0.0002387">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; un párpado cerrado sin bajar la vista no basta" time="0.0002281">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; mirar a un lado solo con los ojos" time="0.0002693">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="regla de ojos: cabeza quieta, vista abajo &gt; respeta la línea base calibrada de cada estudiante" time="0.0002962">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="DetectorMirada con los ojos &gt; cabeza al frente y ojos abajo: activa con motivo eyes_down" time="0.0047399">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="DetectorMirada con los ojos &gt; el docente puede apagar la regla de ojos" time="0.0006651">
+        </testcase>
+        <testcase classname="src/supervision/detectores/ojos.test.ts" name="DetectorMirada con los ojos &gt; el giro de cabeza sigue funcionando igual" time="0.0004702">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/vision-core.test.ts" timestamp="2026-12-14T21:05:25.339Z" hostname="DESKTOP-28P7FLC" tests="8" failures="0" errors="0" skipped="0" time="0.0085782">
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="geometría de cabeza &gt; identidad son cero grados" time="0.0027381">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="geometría de cabeza &gt; detecta giro horizontal de 30 grados y pitch" time="0.0003936">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="geometría de cabeza &gt; rechaza matrices inválidas" time="0.0002722">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="reglas instantáneas &gt; sin rostro: ausencia y no mirada" time="0.0011138">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="reglas instantáneas &gt; dos caras: persona adicional y no mirada" time="0.0004124">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="reglas instantáneas &gt; un rostro y giro mayor al umbral" time="0.0003145">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="configuración de múltiples rostros &gt; permite que min_faces=3 tenga capacidad real de 3 rostros" time="0.0003328">
+        </testcase>
+        <testcase classname="src/supervision/detectores/vision-core.test.ts" name="configuración de múltiples rostros &gt; rechaza límites imposibles en vez de generar alertas inalcanzables" time="0.0005811">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/vision.test.ts" timestamp="2026-12-14T21:05:25.341Z" hostname="DESKTOP-28P7FLC" tests="1" failures="0" errors="0" skipped="0" time="0.0099224">
+        <testcase classname="src/supervision/detectores/vision.test.ts" name="motor MediaPipe compartido de SPEC-007 &gt; amplía de dos a tres rostros cuando min_faces es 3" time="0.0077611">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/detectores/voz.test.ts" timestamp="2026-12-14T21:05:25.341Z" hostname="DESKTOP-28P7FLC" tests="5" failures="0" errors="0" skipped="0" time="0.022244">
+        <testcase classname="src/supervision/detectores/voz.test.ts" name="records only after voice starts and sends one fragment when it ends" time="0.012625">
+        </testcase>
+        <testcase classname="src/supervision/detectores/voz.test.ts" name="discards misfires and open audio when supervision stops" time="0.0038335">
+        </testcase>
+        <testcase classname="src/supervision/detectores/voz.test.ts" name="caps a long utterance and resets the VAD buffer" time="0.0014869">
+        </testcase>
+        <testcase classname="src/supervision/detectores/voz.test.ts" name="runs ONNX on a single thread so a blocked helper worker cannot hang the start (BU-009)" time="0.0008901">
+        </testcase>
+        <testcase classname="src/supervision/detectores/voz.test.ts" name="says which start-up stage it reached" time="0.0012832">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/diagnostics.test.ts" timestamp="2026-12-14T21:05:25.343Z" hostname="DESKTOP-28P7FLC" tests="2" failures="0" errors="0" skipped="0" time="0.0089381">
+        <testcase classname="src/supervision/diagnostics.test.ts" name="persists only diagnostic metadata under the student and session" time="0.0053769">
+        </testcase>
+        <testcase classname="src/supervision/diagnostics.test.ts" name="does not break the exam if the database is unreachable or migration is missing" time="0.0013886">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/emisor.audio.test.ts" timestamp="2026-12-14T21:05:25.344Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0676792">
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="keeps original question while upload is in progress and emits evidence_path" time="0.059993">
+        </testcase>
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="never emits a speech event without an audio file" time="0.0019543">
+            <system-err>
+[supervisión] fragmento de voz descartado antes de salir: sin audio
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="keeps the detected speech signal in the timeline when Storage fails" time="0.0015356">
+        </testcase>
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="a lost fragment does not jam the queue behind it" time="0.0010829">
+        </testcase>
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="a speech fragment dropped before the queue says why" time="0.0006837">
+        </testcase>
+        <testcase classname="src/supervision/emisor.audio.test.ts" name="distingue no tener audio de no tener pregunta" time="0.0004777">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/emisor.image.test.ts" timestamp="2026-12-14T21:05:25.345Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.1345165">
+        <testcase classname="src/supervision/emisor.image.test.ts" name="adjunta una captura al evento y conserva pregunta inicial" time="0.0664727">
+        </testcase>
+        <testcase classname="src/supervision/emisor.image.test.ts" name="records the detected event even if its JPEG upload fails" time="0.0529266">
+        </testcase>
+        <testcase classname="src/supervision/emisor.image.test.ts" name="a capture that never resolves does not kill the queue" time="0.0046246">
+        </testcase>
+        <testcase classname="src/supervision/emisor.image.test.ts" name="an upload that hangs still lets the event through" time="0.0014751">
+        </testcase>
+        <testcase classname="src/supervision/emisor.image.test.ts" name="a rejected signal leaves the reason behind, not just a console line" time="0.0018719">
+        </testcase>
+        <testcase classname="src/supervision/emisor.image.test.ts" name="a queue that stops moving says so once, not on every retry" time="0.0020351">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/encuadreSala.test.ts" timestamp="2026-12-14T21:05:25.347Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.007684">
+        <testcase classname="src/supervision/encuadreSala.test.ts" name="encuadre recordado en la sala &gt; se recuerda por examen y estudiante" time="0.0031839">
+        </testcase>
+        <testcase classname="src/supervision/encuadreSala.test.ts" name="encuadre recordado en la sala &gt; caduca" time="0.0018107">
+        </testcase>
+        <testcase classname="src/supervision/encuadreSala.test.ts" name="encuadre recordado en la sala &gt; un valor manipulado no vale" time="0.0004201">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/imageUpload.test.ts" timestamp="2026-12-14T21:05:25.348Z" hostname="DESKTOP-28P7FLC" tests="3" failures="0" errors="0" skipped="0" time="0.0112661">
+        <testcase classname="src/supervision/imageUpload.test.ts" name="solicita URL firmada y sube captura JPEG mediante PUT" time="0.006001">
+        </testcase>
+        <testcase classname="src/supervision/imageUpload.test.ts" name="no devuelve una ruta si Storage falla" time="0.0024272">
+        </testcase>
+        <testcase classname="src/supervision/imageUpload.test.ts" name="bloquea rutas de otros estudiantes y archivos incorrectos" time="0.0009197">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/monitoreo.test.ts" timestamp="2026-12-14T21:05:25.349Z" hostname="DESKTOP-28P7FLC" tests="26" failures="0" errors="0" skipped="0" time="0.030654">
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el nombre del canal &gt; tiene la forma que la política acepta" time="0.0045752">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el nombre del canal &gt; lleva el examen y el estudiante, en ese orden" time="0.0009004">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el canal es privado &gt; al publicar" time="0.0024949">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el canal es privado &gt; al mirar" time="0.0010424">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="si nadie mira, no se envía &gt; estar conectado no basta para empezar a enviar" time="0.0026667">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="si nadie mira, no se envía &gt; empieza cuando el docente entra al canal" time="0.003117">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="si nadie mira, no se envía &gt; deja de enviar cuando el docente se va" time="0.0014207">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="si nadie mira, no se envía &gt; avisa al estudiante de que lo están mirando, y de que dejaron" time="0.0008329">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="si nadie mira, no se envía &gt; al detener no queda el temporizador corriendo" time="0.001342">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; entrega el fotograma que llega" time="0.0012429">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; descarta un mensaje sin jpeg" time="0.0006688">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; descarta un mensaje con jpeg vacío" time="0.0004364">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; descarta un mensaje con jpeg que no es texto" time="0.0004302">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; descarta un mensaje sin carga" time="0.0004014">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; el docente se anuncia, para que el estudiante empiece a enviar" time="0.0005292">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; distingue que el estudiante esté en el canal" time="0.0008005">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="mirar &gt; un canal que no abre se reporta como error" time="0.000759">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; ocho fotogramas por segundo por defecto" time="0.0003597">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; un fps de 0 cae al valor por defecto" time="0.0003557">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; un fps de -1 cae al valor por defecto" time="0.0003242">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; un fps de 60 cae al valor por defecto" time="0.0003152">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; un fps de NaN cae al valor por defecto" time="0.000293">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; respeta un fps razonable" time="0.0003057">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="el ritmo &gt; no acepta pasarse del techo del transporte" time="0.0004165">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="vision availability diagnostics &gt; reports failed modules once, without video or private data" time="0.00119">
+        </testcase>
+        <testcase classname="src/supervision/monitoreo.test.ts" name="vision availability diagnostics &gt; lets teacher learn which detector failed" time="0.0005887">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/reconexionCamara.test.ts" timestamp="2026-12-14T21:05:25.354Z" hostname="DESKTOP-28P7FLC" tests="6" failures="0" errors="0" skipped="0" time="0.0162835">
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; reintenta cuando vuelve a haber una cámara" time="0.0074598">
+        </testcase>
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; no reintenta si lo que se conectó no es una cámara" time="0.0024417">
+        </testcase>
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; agrupa los avisos seguidos de un mismo enchufe" time="0.0010415">
+        </testcase>
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; respeta el tope de reintentos" time="0.0009632">
+        </testcase>
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; deja de escuchar al limpiar, aunque hubiera un reintento pendiente" time="0.0008954">
+        </testcase>
+        <testcase classname="src/supervision/reconexionCamara.test.ts" name="escucharReconexionCamara &gt; sin mediaDevices no hace nada ni lanza" time="0.0013152">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/supervision/seguimiento.test.ts" timestamp="2026-12-14T21:05:25.355Z" hostname="DESKTOP-28P7FLC" tests="22" failures="0" errors="0" skipped="0" time="0.0151593">
+        <testcase classname="src/supervision/seguimiento.test.ts" name="duración mínima &gt; una condición breve no emite nada" time="0.0032309">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="duración mínima &gt; una condición sostenida se informa al cumplir el mínimo, sin esperar a que termine" time="0.0016061">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="duración mínima &gt; justo en el mínimo cuenta" time="0.0003533">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="duración mínima &gt; un milisegundo por debajo no" time="0.0002779">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; tres minutos sin rostro terminan en un episodio que cruza el umbral alto" time="0.0010732">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; el informe final sale también al terminar el examen con la condición abierta" time="0.0003968">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; mientras sigue abierta, se informa al cruzar cada umbral del servidor, no al final" time="0.0007786">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; los informes parciales son pocos: no uno por fotograma" time="0.0007277">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; el ritmo de informe: cada 5 s hasta los 30 s, luego cada 30 s" time="0.0004129">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="la duración real llega al servidor (prueba de carga del 18/11/2026) &gt; un episodio corto se informa al cumplir el mínimo y al cerrarse, con el mismo id" time="0.0005291">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="un episodio por condición, no uno por fotograma &gt; cien fotogramas seguidos siguen siendo un episodio" time="0.0003967">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="un episodio por condición, no uno por fotograma &gt; dos condiciones separadas son dos episodios" time="0.0002173">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="tolerancia al parpadeo &gt; un fotograma perdido no parte la condición en dos" time="0.0002448">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="tolerancia al parpadeo &gt; parpadeos repartidos en tres minutos siguen siendo un solo episodio" time="0.0003313">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="tolerancia al parpadeo &gt; una pausa mayor que la tolerancia sí la parte" time="0.0002551">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="tolerancia al parpadeo &gt; el tiempo del parpadeo no se cuenta como parte de la condición" time="0.0002057">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="cerrar &gt; una condición abierta al terminar el examen no se pierde" time="0.0002037">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="cerrar &gt; cerrar sin condición abierta no inventa un evento" time="0.0001411">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="cerrar &gt; cerrar dos veces no duplica el evento" time="0.0001982">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="cerrar &gt; una condición abierta demasiado corta tampoco emite al cerrar" time="0.0001283">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="activa e informado &gt; dicen si hay una condición en curso y si ya se informó" time="0.0002864">
+        </testcase>
+        <testcase classname="src/supervision/seguimiento.test.ts" name="senalDeEpisodio &gt; lleva el id del episodio y si está cerrado, sin pisar la metadata del detector" time="0.0002928">
+        </testcase>
+    </testsuite>
+</testsuites>

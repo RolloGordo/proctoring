@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmpdgzg6N/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 105 items / 1 error
+
+==================================== ERRORS ====================================
+______________ ERROR collecting caja_negra/test_caja_negra_web.py ______________
+ImportError while importing test module '$REPO/tests/caja_negra/test_caja_negra_web.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+caja_negra/test_caja_negra_web.py:29: in <module>
+    from playwright.sync_api import Browser, Page, expect, sync_playwright
+E   ModuleNotFoundError: No module named 'playwright'
+- generated xml file: $REPO/tests/caja_negra/corridas/BLACK-BOX/corrida-03/junit.xml -
+=========================== short test summary info ============================
+ERROR caja_negra/test_caja_negra_web.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.49s ===============================
