@@ -131,6 +131,9 @@ class Bateria:
     #: Función de tests/evidencias/informes_corrida.py que lee los archivos de la corrida y
     #: escribe su `report.md` (para las mediciones, que no tienen casos que pasen o fallen).
     informe: str | None = None
+    #: Espera entre corridas seguidas. La de seguridad prueba el límite de registro (20 por minuto por
+    #: IP): sin pausa, la corrida siguiente hereda la ventana de la anterior y recibe 429.
+    pausa_s: int = 0
 
 
 ENTORNO = "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA"
@@ -166,7 +169,8 @@ BATERIAS: list[Bateria] = [
     Bateria("INTEGRATION", "Integración", "Fronteras reales: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA, Realtime",
             "tests", PYTEST_TESTS.replace("{d}", "integracion"), requiere=ENTORNO, codigo=("tests/integracion/test_integracion.py",)),
     Bateria("SECURITY", "Seguridad", "Permisos de los clientes en la base (RLS y grants), tokens y límites de peticiones",
-            "tests", PYTEST_TESTS.replace("{d}", "seguridad"), requiere=ENTORNO, codigo=("tests/seguridad/test_seguridad.py",)),
+            "tests", PYTEST_TESTS.replace("{d}", "seguridad"), requiere=ENTORNO, codigo=("tests/seguridad/test_seguridad.py",),
+            pausa_s=70),
     Bateria("E2E-WEB", "Extremo a extremo", "Docente y estudiante en navegadores reales",
             "tests", "uv run -q --project carga --with pytest --with playwright python -m pytest e2e/test_e2e_web.py -v -p no:cacheprovider -o addopts= --junitxml={junit}",
             requiere=ENTORNO + " y la web de carga (tests/carga/video/web-local.sh)", codigo=("tests/e2e/test_e2e_web.py",)),
@@ -624,7 +628,10 @@ def main() -> int:
         return 2
     codigo = 0
     for b in elegidas:
-        for _ in range(args.corridas):
+        for i in range(args.corridas):
+            if i and b.pausa_s:
+                print(f"[{b.ident}] pausa de {b.pausa_s} s antes de la corrida siguiente", flush=True)
+                time.sleep(b.pausa_s)
             codigo |= correr(b) != 0
     indice()
     return codigo
