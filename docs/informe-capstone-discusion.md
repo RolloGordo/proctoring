@@ -9,10 +9,10 @@ Esta discusión se apoya en los resultados del informe técnico (sección 5), qu
 | Objetivo | Resultado obtenido | Evidencia | Evaluación |
 |---|---|---|---|
 | OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo | No medido con datos etiquetados: las baterías comprueban que cada detector emite su señal con la severidad correcta, no su exactitud frente a casos reales. | — | Pendiente |
-| OE2 · Alerta de navegador o cámara al docente < 5 s | 0,15 s desde el evento hasta la fila en la pantalla del docente (Realtime) | tests/integracion/corridas/INTEGRATION/corrida-01/results.json, caso IN-14 | Cumple |
-| OE3 · Alerta de IA por voz < 10 s | 12,3 s en integración sin carga; p95 de 9,4 s con 1 estudiante en el estrés | tests/integracion/corridas/INTEGRATION/corrida-01/results.json (IN-11); tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json | No cumple |
+| OE2 · Alerta de navegador o cámara al docente < 5 s | 0,19 s desde el evento hasta la fila en la pantalla del docente (Realtime) | tests/integracion/corridas/INTEGRATION/corrida-03/results.json, caso IN-14 | Cumple |
+| OE3 · Alerta de IA por voz < 10 s | 12,3 s en integración sin carga; p95 de 9,4 s con 1 estudiante en el estrés | tests/integracion/corridas/INTEGRATION/corrida-03/results.json (IN-11); tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json | No cumple |
 | OE4 · Verificación facial P90 < 500 ms | P90 de 549 ms del modelo con 1 estudiante, rostro real | tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json, clave «rostro» | No cumple |
-| Disponibilidad | MTTR de una réplica 1,70 s; sin fallas de la API en 709 h | tests/carga/corridas/AVAILABILITY/corrida-01/metrics.json | Cumple |
+| Disponibilidad | MTTR de una réplica 1,40 s; sin fallas de la API en 808 h | tests/carga/corridas/AVAILABILITY/corrida-02/metrics.json | Cumple |
 
 OE2 se cumple con amplio margen porque Supabase Realtime empuja la fila nueva de alerts por WebSocket sin que la web consulte. OE3 y OE4 dependen del worker de IA en CPU: la transcripción con Whisper small y el modelo de rostro corren en 2 vCPU por worker. Durante estas pruebas se encontró que faster-whisper usaba siempre 4 hilos en contenedores limitados a 2 CPU, y que esa competencia elevaba la transcripción de un fragmento de 5 s de ~9 s a ~14 s (services/ai/audio_runtime.py, función asr_local_threads, commit 4d9852e). La corrección acerca la voz a la meta, pero con más estudiantes la cola de audio crece linealmente: el número de workers de IA, y no la API, es lo primero que hay que escalar.
 
@@ -24,12 +24,12 @@ OE1 no se puede dar por cumplido ni por incumplido: medir accuracy y FPR exige g
 
 | Aspecto | Referencia | Este proyecto | Lectura |
 |---|---|---|---|
-| Tiempo de respuesta percibido | Nielsen (1993): 1 s mantiene el flujo; 10 s es el límite de la atención | Alerta al docente en 0,15 s; análisis de voz en 12,3 s | La alerta está muy por debajo de 1 s; el análisis de voz todavía supera los 10 s |
+| Tiempo de respuesta percibido | Nielsen (1993): 1 s mantiene el flujo; 10 s es el límite de la atención | Alerta al docente en 0,19 s; análisis de voz en 12,3 s | La alerta está muy por debajo de 1 s; el análisis de voz todavía supera los 10 s |
 | Carga de la web | web.dev: LCP ≤ 2,5 s es «bueno» | LCP de la portada: 0.7 s en escritorio y 3.6 s en móvil simulado (4G lenta) | Bueno en escritorio; en móvil lento queda por encima |
 | Supervisión con hardware | Atoum et al. (2017): cámara frontal, cámara vestible y micrófono, 24 sujetos | Solo la cámara del equipo y el micrófono; detección en el cliente | Menor costo de adopción; falta medir la exactitud con datos propios |
 | Decisión humana | Atoum et al. (2017) clasifica automáticamente el comportamiento como trampa | El sistema calcula un riesgo desglosado por señal y nunca decide: la decisión es del docente, con justificación | Alineado con un enfoque de auditor y no de juez |
 
-Fuente: código las baterías citadas en este capítulo; evidencia tests/integracion/corridas/INTEGRATION/corrida-01/results.json (IN-11, IN-14) y tests/web/corridas/LIGHTHOUSE/corrida-03/.
+Fuente: código las baterías citadas en este capítulo; evidencia tests/integracion/corridas/INTEGRATION/corrida-03/results.json (IN-11, IN-14) y tests/web/corridas/LIGHTHOUSE/corrida-03/.
 
 # Conclusiones
 

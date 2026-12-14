@@ -1,0 +1,1 @@
+Error de la prueba, no del sistema: SEC-13 registraba siempre el mismo código de estudiante y la base ya lo tenía de la corrida anterior, así que la segunda vez respondió con razón «ya registrado». Ahora cada cuenta lleva un código nuevo.

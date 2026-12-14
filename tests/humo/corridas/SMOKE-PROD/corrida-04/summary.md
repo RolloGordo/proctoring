@@ -5,6 +5,8 @@
 **Qué cubre:** Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS.
 
 
+
+
 ## Cómo se reproduce
 
 ```bash

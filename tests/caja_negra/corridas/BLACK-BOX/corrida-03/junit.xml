@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.505" timestamp="2026-12-14T22:10:57.067779+01:00" hostname="vmi3744408"><testcase classname="" name="caja_negra.test_caja_negra_web" time="0.000"><error message="collection failure">ImportError while importing test module '$REPO/tests/caja_negra/test_caja_negra_web.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+caja_negra/test_caja_negra_web.py:29: in &lt;module&gt;
+    from playwright.sync_api import Browser, Page, expect, sync_playwright
+E   ModuleNotFoundError: No module named 'playwright'</error></testcase></testsuite></testsuites>

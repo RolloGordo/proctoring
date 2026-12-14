@@ -14,15 +14,15 @@ Según las ejecuciones de las pruebas realizadas, registradas en el repositorio 
 | UNIT-DESKTOP | Unitarias | Proceso principal de la app de escritorio aislado (vitest); sin Electron ni API. | 3 (3 válidas) | 65 de 65 casos sin fallar en ninguna corrida | apps/desktop/src | tests/unitarias/corridas/UNIT-DESKTOP/ |
 | UNIT-AUTOSCALER | Unitarias | El autoescalador aislado, con Docker simulado. | 3 (3 válidas) | 7 de 7 casos sin fallar en ninguna corrida | deploy/autoescalado/test_autoescalador.py | tests/unitarias/corridas/UNIT-AUTOSCALER/ |
 | WHITE-BOX | Caja blanca | Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas. | 3 (3 válidas) | 83 de 83 casos sin fallar en ninguna corrida | tests/caja_blanca/test_caja_blanca.py | tests/caja_blanca/corridas/WHITE-BOX/ |
-| BLACK-BOX | Caja negra | Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio. | 1 (1 válidas) | 105 de 105 casos sin fallar en ninguna corrida | tests/caja_negra/test_caja_negra.py | tests/caja_negra/corridas/BLACK-BOX/ |
+| BLACK-BOX | Caja negra | Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio. | 5 (3 válidas) | 105 de 105 casos sin fallar en ninguna corrida | tests/caja_negra/test_caja_negra.py | tests/caja_negra/corridas/BLACK-BOX/ |
 | BLACK-BOX-WEB | Caja negra | La web real en Chromium (formularios de registro, examen, ajustes y curso) contra una API en memoria; sin base de datos, cámara ni audio. | 3 (3 válidas) | 25 de 25 casos sin fallar en ninguna corrida | tests/caja_negra/test_caja_negra_web.py | tests/caja_negra/corridas/BLACK-BOX-WEB/ |
-| FUNCTIONAL | Funcionales | La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales. | 1 (1 válidas) | 28 de 28 casos sin fallar en ninguna corrida | tests/funcional/test_funcional.py | tests/funcional/corridas/FUNCTIONAL/ |
-| INTEGRATION | Integración | Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez. | 1 (1 válidas) | 18 de 18 casos sin fallar en ninguna corrida | tests/integracion/test_integracion.py | tests/integracion/corridas/INTEGRATION/ |
-| SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 1 (1 válidas) | 41 de 41 casos sin fallar en ninguna corrida | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ |
-| E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 1 (1 válidas) | 15 de 15 casos sin fallar en ninguna corrida | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ |
+| FUNCTIONAL | Funcionales | La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales. | 3 (3 válidas) | 28 de 28 casos sin fallar en ninguna corrida | tests/funcional/test_funcional.py | tests/funcional/corridas/FUNCTIONAL/ |
+| INTEGRATION | Integración | Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez. | 3 (3 válidas) | 18 de 18 casos sin fallar en ninguna corrida | tests/integracion/test_integracion.py | tests/integracion/corridas/INTEGRATION/ |
+| SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 6 (4 válidas) | 41 de 41 casos sin fallar en ninguna corrida | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ |
+| E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 7 (3 válidas) | 15 de 15 casos sin fallar en ninguna corrida | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ |
 | SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 4 (4 válidas) | 29 de 33 casos sin fallar en ninguna corrida; 0 fallan siempre, 4 inestables | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ |
 | STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | 1 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ |
-| AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | 1 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ |
+| AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | 2 (2 válidas) | medición en cada corrida (ver su report.md) | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ |
 | LIGHTHOUSE | Rendimiento de la web | La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/web/lighthouse.sh | tests/web/corridas/LIGHTHOUSE/ |
 | K6-EDGE | Carga sobre producción (solo lectura) | Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, cabeceras). No crea datos ni entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/carga/k6/borde.js<br>tests/carga/k6/borde_remoto.sh | tests/carga/corridas/K6-EDGE/ |
 | CODE-QUALITY | Calidad del código | El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/calidad/metricas_codigo.py | tests/calidad/corridas/CODE-QUALITY/ |
@@ -182,24 +182,24 @@ Se provocaron caídas reales: el proceso del contenedor se mata con SIGKILL desd
 
 | Escenario | Repeticiones | MTTR | Peor | Peticiones fallidas (media) | Corte visible (media) |
 |---|---|---|---|---|---|
-| Se cae una réplica de la API | 3 | 1,70 s | 2,35 s | 0,7 | 0,07 s |
-| Se caen todas las réplicas de la API | 3 | 13,45 s | 13,95 s | 106,3 | 12,61 s |
-| Se cae Redis (cola) | 3 | 0,92 s | 1,04 s | 0,0 | 0,00 s |
+| Se cae una réplica de la API | 10 | 1,40 s | 2,40 s | 0,3 | 0,07 s |
+| Se caen todas las réplicas de la API | 10 | 13,48 s | 24,75 s | 112,5 | 12,39 s |
+| Se cae Redis (cola) | 10 | 1,23 s | 1,76 s | 0,0 | 0,00 s |
 
-Fuente: código tests/carga/disponibilidad.py; evidencia tests/carga/corridas/AVAILABILITY/corrida-01/metrics.json y probe-<escenario>-<n>.csv.
+Fuente: código tests/carga/disponibilidad.py; evidencia tests/carga/corridas/AVAILABILITY/corrida-02/metrics.json y probe-<escenario>-<n>.csv.
 
 **Tabla 11.** *Tiempo medio entre fallas (MTBF) observado en producción*
 
 | Servicio | Horas observadas | Fallas | MTBF |
 |---|---|---|---|
-| ai-worker-rrcohr | 709 | 1 | 709 h |
-| api-m4kgbc | 709 | 0 | > 709 h (sin fallas) |
-| redis-60aco2 | 709 | 0 | > 709 h (sin fallas) |
-| web-5gzl1w | 618 | 0 | > 618 h (sin fallas) |
+| ai-worker-rrcohr | 808 | 0 | > 808 h (sin fallas) |
+| api-m4kgbc | 808 | 0 | > 808 h (sin fallas) |
+| redis-60aco2 | 808 | 0 | > 808 h (sin fallas) |
+| web-5gzl1w | 717 | 0 | > 717 h (sin fallas) |
 
-Fuente: código tests/carga/disponibilidad.py (historial de tareas de Docker Swarm en producción, solo lectura); evidencia tests/carga/corridas/AVAILABILITY/corrida-01/metrics.json (clave «mtbf»).
+Fuente: código tests/carga/disponibilidad.py (historial de tareas de Docker Swarm en producción, solo lectura); evidencia tests/carga/corridas/AVAILABILITY/corrida-02/metrics.json (clave «mtbf»).
 
-Con A = MTBF / (MTBF + MTTR), tomando como MTBF de la API al menos las 709 h observadas sin fallas y como MTTR el de una réplica, la disponibilidad estimada es de al menos 99,9999 %. Si se cayeran todas las réplicas a la vez, el corte visible medido es de unos 13 s; por eso producción corre con dos réplicas o más.
+Con A = MTBF / (MTBF + MTTR), tomando como MTBF de la API al menos las 808 h observadas sin fallas y como MTTR el de una réplica, la disponibilidad estimada es de al menos 100,0000 %. Si se cayeran todas las réplicas a la vez, el corte visible medido es de unos 12 s; por eso producción corre con dos réplicas o más.
 
 ## Seguridad
 
@@ -224,7 +224,7 @@ Con A = MTBF / (MTBF + MTTR), tomando como MTBF de la API al menos las 709 h obs
 | SEC-15 | Validación de entradas | No se crea un examen que empieza en el pasado, ni con duración o tolerancia fuera de rango. | 1/1 |
 | SEC-16 | Abuso automatizado | El registro público admite como mucho 20 intentos por minuto desde una misma IP; después responde 429 con Retry-After. | 1/1 |
 
-Fuente: código tests/seguridad/test_seguridad.py; evidencia tests/seguridad/corridas/SECURITY/corrida-01/results.json, junit.xml y output.txt.
+Fuente: código tests/seguridad/test_seguridad.py; evidencia tests/seguridad/corridas/SECURITY/corrida-06/results.json, junit.xml y output.txt.
 
 ## La web vista por el usuario
 

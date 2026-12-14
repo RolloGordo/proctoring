@@ -1,4 +1,4 @@
-warning: `VIRTUAL_ENV=/home/ubuntu/.cache/uv/builds-v0/.tmpODdqfw` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+warning: `VIRTUAL_ENV=$HOME/.cache/uv/builds-v0/.tmpODdqfw` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
 [2026-12-02 08:33:29,873] vmi3744408/INFO/locust.main: Starting Locust 2.47.0
 [2026-12-02 08:33:29,874] vmi3744408/INFO/locust.main: Starting web interface at http://127.0.0.1:8089, press enter to open your default browser.
 [2026-12-02 08:33:29,930] vmi3744408/INFO/locust.main: Run time limit set to 376 seconds

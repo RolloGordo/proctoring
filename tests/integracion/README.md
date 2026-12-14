@@ -14,6 +14,6 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [INTEGRATION](corridas/INTEGRATION/README.md) | 1 | 1 | pasa |
+| [INTEGRATION](corridas/INTEGRATION/README.md) | 3 | 3 | pasa |
 
 <!-- corridas:fin -->

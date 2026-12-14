@@ -10,10 +10,12 @@
 | Corrida | Fecha (UTC) | Commit | Resultado | Casos que pasan | Duración | Válida | Motivo o nota |
 |---|---|---|---|---:|---:|---|---|
 | [corrida-01](corrida-01/summary.md) | 2026-12-11 01:03 | `543fad1` | pasa | 18/18 | 66.6 s | sí | — |
+| [corrida-02](corrida-02/summary.md) | 2026-12-14 21:14 | `3a59a3a` | pasa | 18/18 | 75.1 s | sí | — |
+| [corrida-03](corrida-03/summary.md) | 2026-12-14 21:15 | `3a59a3a` | pasa | 18/18 | 76.7 s | sí | — |
 
 ## Resultado consolidado
 
-Sobre la única corrida válida: **18 de 18 casos no fallaron en ninguna corrida**.
+Sobre las **3 corridas válidas**: **18 de 18 casos no fallaron en ninguna corrida**.
 
 Ningún caso cambió de resultado entre corridas: la prueba es determinística.
 

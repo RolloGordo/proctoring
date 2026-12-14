@@ -1,0 +1,1 @@
+La batería recogía toda la carpeta caja_negra/, incluido el archivo nuevo de Playwright (que no se corre en este entorno): falló al reunir los casos y no se ejecutó ninguno. Se corrigió el comando para que corra solo test_caja_negra.py (commit 234714b).

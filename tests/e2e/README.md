@@ -14,6 +14,6 @@ Cada prueba guarda **todas** sus corridas con sus logs; el README de cada una re
 
 | Prueba | Corridas | Válidas | Última válida |
 |---|---:|---:|---|
-| [E2E-WEB](corridas/E2E-WEB/README.md) | 1 | 1 | pasa |
+| [E2E-WEB](corridas/E2E-WEB/README.md) | 7 | 3 | pasa |
 
 <!-- corridas:fin -->

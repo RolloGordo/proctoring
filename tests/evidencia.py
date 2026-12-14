@@ -368,7 +368,7 @@ def _anonimizar(carpeta: Path) -> None:
         nuevo = texto
         for v in sorted(variantes, key=len, reverse=True):
             nuevo = nuevo.replace(v, "$REPO")
-        for v in (str(Path.home()), Path.home().as_posix()):
+        for v in (str(Path.home()), Path.home().as_posix(), "/home/ubuntu"):
             nuevo = nuevo.replace(v, "$HOME")
         # Ningún token en la evidencia, ni siquiera la clave pública (anon): un fallo puede imprimir cabeceras.
         nuevo = re.sub(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "[jwt omitido]", nuevo)
