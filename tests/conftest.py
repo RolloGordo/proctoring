@@ -23,8 +23,10 @@ def _partes(item: pytest.Item) -> tuple[str, str, str]:
     doc = (getattr(item, "function", None).__doc__ or "").strip() if hasattr(item, "function") else ""
     primera, _, resto = doc.partition("\n")
     trozos = [t.strip() for t in primera.split("|")]
+    # En los casos parametrizados el ID viene en el parámetro `caso` (CNW-01, CNW-02…).
+    caso = getattr(getattr(item, "callspec", None), "params", {}).get("caso")
     if len(trozos) >= 3:
-        return trozos[0], trozos[1], " | ".join(trozos[2:]) + (" " + " ".join(resto.split()) if resto else "")
+        return caso or trozos[0], trozos[1], " | ".join(trozos[2:]) + (" " + " ".join(resto.split()) if resto else "")
     return item.name, "", doc
 
 

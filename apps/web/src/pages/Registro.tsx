@@ -37,13 +37,16 @@ export function Registro() {
   const [errores, setErrores] = useState<ErroresRegistro>({})
   const [error, setError] = useState<string>()
   const [enviando, setEnviando] = useState(false)
+  /** Solo sin cuentas (modo desarrollo): la cuenta se creó pero no hay con qué iniciar sesión. */
+  const [creada, setCreada] = useState(false)
   const raiz = useRef<HTMLDivElement>(null)
   const lienzo = useRef<HTMLCanvasElement>(null)
   const campos = useRef<Partial<Record<CampoRegistro, HTMLInputElement | null>>>({})
 
   useBurbuja(raiz, lienzo)
 
-  if (!authEnabled) return <Navigate to="/" replace />
+  // Sin Supabase (modo desarrollo y pruebas de caja negra) el formulario se muestra igual: crea la
+  // cuenta en la API y avisa, porque no hay inicio de sesión al que pasar.
   if (!cargando && token && rolActual) return <Navigate to={inicioSegunRol(rolActual)} replace />
 
   function limpiar(campo: CampoRegistro): void {
@@ -69,7 +72,8 @@ export function Registro() {
       })
       // Con la cuenta creada se entra directamente; al llegar el perfil este
       // componente redirige al panel del rol.
-      await entrar(correo.trim(), clave)
+      if (authEnabled) await entrar(correo.trim(), clave)
+      else setCreada(true)
     } catch (fallo) {
       if (fallo instanceof ApiError && fallo.status === 409) {
         setErrores({ correo: fallo.message })
@@ -141,6 +145,11 @@ export function Registro() {
             {error && (
               <p className="pub-error" role="alert">
                 {error}
+              </p>
+            )}
+            {creada && (
+              <p className="pub-campo-ayuda" role="status">
+                Cuenta creada. En este modo de desarrollo no hay inicio de sesión.
               </p>
             )}
 

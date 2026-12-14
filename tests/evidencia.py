@@ -155,6 +155,10 @@ BATERIAS: list[Bateria] = [
             codigo=("tests/caja_blanca/test_caja_blanca.py",)),
     Bateria("BLACK-BOX", "Caja negra", "La API desde fuera: particiones, valores límite, tablas de decisión",
             "tests", PYTEST_TESTS.replace("{d}", "caja_negra"), requiere=ENTORNO, codigo=("tests/caja_negra/test_caja_negra.py",)),
+    Bateria("BLACK-BOX-WEB", "Caja negra", "La interfaz con Playwright: particiones y valores límite de cada formulario, con captura de cada mensaje",
+            "tests", "uv run -q --project carga --with pytest --with playwright python -m pytest caja_negra/test_caja_negra_web.py -v -p no:cacheprovider -o addopts= --junitxml={junit}",
+            requiere="Node y uv en el equipo (levanta una API en memoria y la web en modo prueba; no toca producción)",
+            codigo=("tests/caja_negra/test_caja_negra_web.py",)),
     Bateria("FUNCTIONAL", "Funcionales", "Cada funcionalidad contra su requisito",
             "tests", PYTEST_TESTS.replace("{d}", "funcional"), requiere=ENTORNO, codigo=("tests/funcional/test_funcional.py",)),
     Bateria("INTEGRATION", "Integración", "Fronteras reales: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA, Realtime",
@@ -174,6 +178,14 @@ BATERIAS: list[Bateria] = [
             "tests/carga", "uv run -q python disponibilidad.py --salida {dir}",
             requiere=ENTORNO + "; sudo sin contraseña para matar procesos; lectura de Docker Swarm de producción",
             codigo=("tests/carga/disponibilidad.py",)),
+    Bateria("LIGHTHOUSE", "Rendimiento de la web", "Lighthouse sobre las páginas públicas de producción, escritorio y móvil",
+            "tests/web", "bash lighthouse.sh {dir}", requiere="acceso a internet (producción, solo lectura) y Chrome",
+            codigo=("tests/web/lighthouse.sh",), informe="lighthouse"),
+    Bateria("K6-EDGE", "Carga sobre producción (solo lectura)", "El borde de producción con 250 visitantes, 60 peticiones/s a la API y las defensas (k6)",
+            "tests/carga/k6", "bash borde_remoto.sh {dir}", requiere="acceso SSH al VPS (k6 corre allí en Docker)",
+            codigo=("tests/carga/k6/borde.js", "tests/carga/k6/borde_remoto.sh"), informe="k6_borde"),
+    Bateria("CODE-QUALITY", "Calidad del código", "Cobertura del dominio, complejidad ciclomática y mutación de la API",
+            "tests/calidad", "python metricas_codigo.py --salida {dir}", codigo=("tests/calidad/metricas_codigo.py",)),
 ]
 POR_ID = {b.ident: b for b in BATERIAS}
 
@@ -187,6 +199,8 @@ COBERTURA: dict[str, str] = {
     "UNIT-AUTOSCALER": "El autoescalador aislado, con Docker simulado.",
     "WHITE-BOX": "Las reglas críticas del dominio y el limitador de peticiones, aisladas, con cobertura de ramas.",
     "BLACK-BOX": "Solo la API por HTTP contra el entorno aislado; sin web, cámara ni audio.",
+    "BLACK-BOX-WEB": ("La web real en Chromium (formularios de registro, examen, ajustes y curso) contra una API en memoria; "
+                      "sin base de datos, cámara ni audio."),
     "FUNCTIONAL": "La API por HTTP contra el entorno aislado, un requisito por caso; sin cámara ni audio reales.",
     "INTEGRATION": ("Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de "
                     "IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez."),
@@ -196,6 +210,11 @@ COBERTURA: dict[str, str] = {
     "SMOKE-PROD": "Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS.",
     "STRESS-STEPS": ("Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, "
                      "capturas a Storage y voz con transcripción y similitud en el worker de IA."),
+    "LIGHTHOUSE": ("La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo "
+                   "lectura; no entra al examen."),
+    "K6-EDGE": ("Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, "
+                "cabeceras). No crea datos ni entra al examen."),
+    "CODE-QUALITY": "El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad.",
     "AVAILABILITY": "Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción.",
 }
 
@@ -345,7 +364,9 @@ def correr(b: Bateria) -> int:
         return Path(os.path.relpath(ruta, RAIZ / b.cwd)).as_posix()
 
     comando = b.comando.format(junit=rel(junit), dir=rel(carpeta))
-    entorno = {**os.environ, "RESULTADOS": resultados.as_posix(), "PYTHONUTF8": "1", "NO_COLOR": "1", "FORCE_COLOR": "0"}
+    entorno = {**os.environ, "RESULTADOS": resultados.as_posix(), "PYTHONUTF8": "1", "NO_COLOR": "1", "FORCE_COLOR": "0",
+               # Las capturas de cada caso van con su corrida (no en una carpeta «capturas»: .gitignore las excluye).
+               "CAPTURAS": (carpeta / "pantallas").as_posix()}
     print(f"[{b.ident}] {comando}", flush=True)
     inicio = time.time()
     with (carpeta / "output.txt").open("w", encoding="utf-8") as salida:
