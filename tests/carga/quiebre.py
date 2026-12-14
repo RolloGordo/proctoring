@@ -92,7 +92,8 @@ def main() -> int:
     p.add_argument("--pasos", default="250,500,1000,1500,2000,3000")
     p.add_argument("--duracion-examen", type=int, default=180, help="segundos rindiendo en cada escalón")
     p.add_argument("--ingreso-por-segundo", type=int, default=50)
-    p.add_argument("--procesos", type=int, default=3, help="procesos de Locust (un solo proceso no genera tanta carga)")
+    # Un solo proceso: con --processes cada proceso de Locust asigna estudiantes desde el inicio de la misma
+    # lista y varios usuarios virtuales terminan siendo el mismo estudiante (corrida-01, inválida por eso).
     a = p.parse_args()
     salida = a.salida.resolve()
     salida.mkdir(parents=True, exist_ok=True)
@@ -124,7 +125,7 @@ def main() -> int:
                 subprocess.run(
                     ["uv", "run", "locust", "-f", "locustfile.py", "--headless", "-H", "http://localhost:8080",
                      "-u", str(usuarios), "-r", str(a.ingreso_por_segundo), "-t", f"{segundos}s", "--only-summary",
-                     "--processes", str(a.procesos), "--csv", str(base), "--html", f"{base}.html"],
+                     "--csv", str(base), "--html", f"{base}.html"],
                     cwd=AQUI, env=entorno, check=False, timeout=segundos + 300,
                 )
             except subprocess.TimeoutExpired:
