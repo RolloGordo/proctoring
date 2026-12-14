@@ -25,7 +25,19 @@ from pathlib import Path
 from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
-DESTINO = RAIZ / "docs" / "evidence"
+sys.path.insert(0, str(RAIZ / "tests"))
+from evidencia import dir_bateria  # noqa: E402
+
+
+def destino(ident: str) -> Path:
+    """Estas corridas son la primera de su prueba; las siguientes las agrega tests/evidencia.py."""
+    return dir_bateria(ident) / "corrida-01"
+
+
+def enlace(desde: str, hacia: Path) -> str:
+    import os
+
+    return Path(os.path.relpath(hacia, destino(desde))).as_posix()
 
 
 def commit_hasta(fecha: str) -> str:
@@ -37,7 +49,7 @@ def commit_hasta(fecha: str) -> str:
 
 
 def copiar(archivos: list[Path], ident: str) -> list[str]:
-    carpeta = DESTINO / ident
+    carpeta = destino(ident)
     if carpeta.exists():
         shutil.rmtree(carpeta)
     carpeta.mkdir(parents=True)
@@ -65,7 +77,7 @@ def escribir(ident: str, *, tipo: str, titulo: str, fecha: str, commit: str, cod
         "id": ident, "tipo": tipo, "titulo": titulo, "fecha": f"{fecha}T00:00:00", "commit": commit,
         "comando": comando, "estado": estado, "cobertura": cobertura, "codigo": codigo,
     }
-    carpeta = DESTINO / ident
+    carpeta = destino(ident)
     (carpeta / "run.json").write_text(json.dumps(run, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     texto = [
         f"# {ident} — {titulo}", "",
@@ -230,8 +242,8 @@ def ia_voz(res: Path, fecha: str, commit: str) -> None:
                 "## En producción (análisis reales guardados en la base)", "", *prod, "",
                 "**Después:** el 11/12/2026 los hilos de faster-whisper pasaron a seguir el límite de CPU del "
                 "contenedor (antes, siempre 4). Con eso, un audio de 5 s tarda 9,4 s de punta a punta con un "
-                "estudiante (ver [STRESS-STEPS](../STRESS-STEPS/report.md) e "
-                "[INTEGRATION](../INTEGRATION/summary.md), caso IN-11)."],
+                f"estudiante (ver [STRESS-STEPS]({enlace('AI-VOICE-QUEUE', dir_bateria('STRESS-STEPS') / 'README.md')}) e "
+                f"[INTEGRATION]({enlace('AI-VOICE-QUEUE', dir_bateria('INTEGRATION') / 'README.md')}), caso IN-11)."],
         archivos=nombres,
     )
 
