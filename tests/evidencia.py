@@ -174,8 +174,11 @@ BATERIAS: list[Bateria] = [
     Bateria("STRESS-STEPS", "Estrés", "Carga escalonada 1→5→10→30→50→100→300 estudiantes con todos los servicios (cámara, audio, transcripción)",
             "tests/carga", "uv run -q --with scikit-image python escalones.py --salida {dir}",
             requiere=ENTORNO, codigo=("tests/carga/escalones.py", "tests/carga/locustfile.py", "tests/carga/completa/ia_audio.py")),
+    Bateria("BREAKPOINT", "Estrés hasta la caída", "Examen completo por HTTP de 250 a 3.000 estudiantes hasta que cae, con el autoescalador sumando réplicas",
+            "tests/carga", "uv run -q python quiebre.py --salida {dir}", requiere=ENTORNO,
+            codigo=("tests/carga/quiebre.py", "tests/carga/locustfile.py", "deploy/autoescalado/autoescalador.py")),
     Bateria("AVAILABILITY", "Disponibilidad", "MTTR con caídas provocadas (una réplica, todas, Redis) y MTBF observado en producción",
-            "tests/carga", "uv run -q python disponibilidad.py --salida {dir}",
+            "tests/carga", "uv run -q python disponibilidad.py --salida {dir} --repeticiones 10",
             requiere=ENTORNO + "; sudo sin contraseña para matar procesos; lectura de Docker Swarm de producción",
             codigo=("tests/carga/disponibilidad.py",)),
     Bateria("LIGHTHOUSE", "Rendimiento de la web", "Lighthouse sobre las páginas públicas de producción, escritorio y móvil",
@@ -215,6 +218,8 @@ COBERTURA: dict[str, str] = {
     "K6-EDGE": ("Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, "
                 "cabeceras). No crea datos ni entra al examen."),
     "CODE-QUALITY": "El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad.",
+    "BREAKPOINT": ("Solo la API por HTTP (examen completo con Locust, sin cámara ni voz) con el autoescalador de producción "
+                   "sobre las réplicas del entorno aislado: cuántos estudiantes caben antes de que caiga."),
     "AVAILABILITY": "Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción.",
 }
 
