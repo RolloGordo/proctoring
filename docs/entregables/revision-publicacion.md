@@ -56,9 +56,8 @@ el worker de IA hizo en producción entre el 04/11 y el 18/11/2026 (5 + 96 + 6 +
   la base hay 206 análisis de voz de **4 cuentas de estudiante**, ninguna con correo `@upao.edu.pe`.
 - **Los audios mismos** están en el bucket privado `audio-segments` de Supabase, que solo se lee con
   URL firmada; no están en el repositorio.
-- **Pendiente de confirmar por el equipo:** que las 4 cuentas son de integrantes y que quienes
-  hablaron dieron su consentimiento. Si alguna fuera de un compañero ajeno al equipo, borrar sus
-  audios del bucket (las cifras agregadas pueden quedarse: no lo identifican).
+- **Confirmado por el equipo (16/12/2026):** las 4 cuentas son de integrantes del equipo, que
+  grabaron con su consentimiento en exámenes de prueba propios.
 
 Los audios con los que se midió el WER (`services/ai/datasets/*_own`) son grabaciones de los
 integrantes con identificador seudónimo (`P01`, `P02`…) y tampoco están en git: solo su manifiesto.
