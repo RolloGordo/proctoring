@@ -36,13 +36,13 @@
    "tecnica": "Web",
    "descripcion": "Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s.",
    "archivo": "humo/test_humo.py",
-   "prueba": "test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "prueba": "test_hu01_web_responde[[alias del VPS]-[alias del VPS]]",
    "resultado": "passed",
    "segundos": 0.36,
    "detalle": "",
    "evidencia": [],
    "medidas": {
-    "web.86-48-18-81.sslip.io_ms": 346
+    "[alias del VPS]_ms": 346
    }
   },
   {
@@ -126,13 +126,13 @@
    "tecnica": "API",
    "descripcion": "/health responde ok, en producción y con la autenticación activada.",
    "archivo": "humo/test_humo.py",
-   "prueba": "test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "prueba": "test_hu04_api_salud[[alias del VPS]-[alias del VPS]]",
    "resultado": "passed",
    "segundos": 0.514,
    "detalle": "",
    "evidencia": [],
    "medidas": {
-    "api.86-48-18-81.sslip.io_ms": 500
+    "[alias del VPS]_ms": 500
    }
   },
   {
@@ -164,7 +164,7 @@
    "tecnica": "API",
    "descripcion": "El preflight de CORS autoriza a la web de su dominio.",
    "archivo": "humo/test_humo.py",
-   "prueba": "test_hu05_cors[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]",
+   "prueba": "test_hu05_cors[[alias del VPS]-[alias del VPS]]",
    "resultado": "passed",
    "segundos": 0.397,
    "detalle": "",
@@ -256,13 +256,13 @@
    "tecnica": "TLS",
    "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
    "archivo": "humo/test_humo.py",
-   "prueba": "test_hu07_certificado[web.86-48-18-81.sslip.io]",
+   "prueba": "test_hu07_certificado[[alias del VPS]]",
    "resultado": "passed",
    "segundos": 0.24,
    "detalle": "",
    "evidencia": [],
    "medidas": {
-    "web.86-48-18-81.sslip.io_dias": 60
+    "[alias del VPS]_dias": 60
    }
   },
   {
@@ -270,13 +270,13 @@
    "tecnica": "TLS",
    "descripcion": "El certificado es válido para el dominio y le quedan más de 14 días.",
    "archivo": "humo/test_humo.py",
-   "prueba": "test_hu07_certificado[api.86-48-18-81.sslip.io]",
+   "prueba": "test_hu07_certificado[[alias del VPS]]",
    "resultado": "passed",
    "segundos": 0.322,
    "detalle": "",
    "evidencia": [],
    "medidas": {
-    "api.86-48-18-81.sslip.io_dias": 56
+    "[alias del VPS]_dias": 56
    }
   },
   {

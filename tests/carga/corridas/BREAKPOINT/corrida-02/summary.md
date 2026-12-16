@@ -5,6 +5,15 @@
 **Qué cubre:** Solo la API por HTTP (examen completo con Locust, sin cámara ni voz) con el autoescalador de producción sobre las réplicas del entorno aislado: cuántos estudiantes caben antes de que caiga.
 
 
+
+
+
+
+
+
+
+
+
 ## Cómo se reproduce
 
 ```bash

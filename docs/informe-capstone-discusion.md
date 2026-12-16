@@ -8,7 +8,7 @@ Esta discusión se apoya en los resultados del informe técnico (sección 5), qu
 
 | Objetivo | Resultado obtenido | Evidencia | Evaluación |
 |---|---|---|---|
-| OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo | No medido con datos etiquetados: las baterías comprueban que cada detector emite su señal con la severidad correcta, no su exactitud frente a casos reales. | — | Pendiente |
+| OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo | Identidad 99,07 % (FPR 1,82 %); foco 100,00 % (FPR 0,00 %); mirada 75,47 % (FPR 3,78 %); IA por voz: la alerta no puede dispararse en producción (detector de voz sintética apagado) | tests/eficacia/corridas/EFFICACY-*/ | Cumple en 2 de 4 |
 | OE2 · Alerta de navegador o cámara al docente < 5 s | 0,19 s desde el evento hasta la fila en la pantalla del docente (Realtime) | tests/integracion/corridas/INTEGRATION/corrida-03/results.json, caso IN-14 | Cumple |
 | OE3 · Alerta de IA por voz < 10 s | 12,3 s en integración sin carga; p95 de 8,4 s con 1 estudiante en el estrés | tests/integracion/corridas/INTEGRATION/corrida-03/results.json (IN-11); tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json | No cumple |
 | OE4 · Verificación facial P90 < 500 ms | P90 de 935 ms del modelo con 1 estudiante, rostro real | tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json, clave «rostro» | No cumple |
@@ -16,7 +16,7 @@ Esta discusión se apoya en los resultados del informe técnico (sección 5), qu
 
 OE2 se cumple con amplio margen porque Supabase Realtime empuja la fila nueva de alerts por WebSocket sin que la web consulte. OE3 y OE4 dependen del worker de IA en CPU: la transcripción con Whisper small y el modelo de rostro corren en 2 vCPU por worker. Durante estas pruebas se encontró que faster-whisper usaba siempre 4 hilos en contenedores limitados a 2 CPU, y que esa competencia elevaba la transcripción de un fragmento de 5 s de ~9 s a ~14 s (services/ai/audio_runtime.py, función asr_local_threads, commit 4d9852e). La corrección acerca la voz a la meta, pero con más estudiantes la cola de audio crece linealmente: el número de workers de IA, y no la API, es lo primero que hay que escalar.
 
-OE1 no se puede dar por cumplido ni por incumplido: medir accuracy y FPR exige grabaciones reales y etiquetadas de personas que miran fuera, se ausentan, hablan o consultan un asistente. Se propone un protocolo de grabación con voluntarios para cerrarlo.
+OE1 se cumple en identidad y en foco de ventana, con datos de respuesta conocida y el código de producción. La mirada queda por debajo del 80 % porque la regla por defecto solo mira el giro horizontal de la cabeza y los ojos, no su inclinación: cuando el giro es horizontal sí cumple. La consulta a IA por voz no se puede cumplir tal como está desplegada, porque el detector de voz sintética, una de sus dos condiciones, no está activado en los workers; su otra condición, la similitud con el enunciado, no da falsos positivos pero solo reconoce la mitad de las lecturas, por la transcripción en voz baja o con ruido. Ninguna de estas medidas usó grabaciones de estudiantes en sus casas: confirmarlas así sigue pendiente.
 
 ## Comparación con otros trabajos y estándares
 
@@ -35,13 +35,15 @@ Fuente: código las baterías citadas en este capítulo; evidencia tests/integra
 
 - Todas las pruebas están programadas en tests/ (o en la suite de cada servicio) y su evidencia, generada por la propia ejecución, está en docs/evidence con el comando, el commit y la fecha: cualquier cifra de este capítulo se puede volver a obtener.
 - Con todos los servicios encendidos, el VPS de 12 GB no se queda sin memoria (el 85 % llegaría con ≈ 1 916 estudiantes); el límite es la CPU. El análisis de voz cumple su meta hasta 5 estudiantes simultáneos, así que el umbral para escalar en horizontal es el worker de IA: un segundo nodo con más workers antes que más réplicas de la API.
-- La alerta en vivo al docente cumple con amplio margen. La alerta de IA por voz bajó a 12,3 s tras corregir los hilos de faster-whisper, pero sigue por encima de los 10 s; la exactitud de los detectores (OE1) sigue sin medirse con datos etiquetados.
+- La alerta en vivo al docente cumple con amplio margen. La alerta de IA por voz bajó a 12,3 s tras corregir los hilos de faster-whisper, pero sigue por encima de los 10 s. En exactitud (OE1), identidad y foco cumplen la meta; la mirada se queda en ~75 % por no medir la inclinación de la cabeza, y la alerta de consulta a IA no puede dispararse hasta activar el detector de voz sintética.
 - Las pruebas exploratorias con agentes encontraron 24 defectos reales; hoy 22 corregidos, 2 mitigados, 0 sin corregir (de 24). La batería de seguridad, que los vuelve a comprobar, pasa 41 de 41 casos.
 
 # Recomendaciones
 
 - Escalar los workers de IA en un segundo nodo antes que la API, y bajar la transcripción por debajo de 10 s (modelo más liviano o proveedor externo) (Pierreluiggi y Héctor).
-- Medir accuracy, FPR y P90 de la verificación facial con un protocolo de grabación con voluntarios para cerrar OE1 y OE4 (Jesús y Pierreluiggi).
+- Activar y validar el detector de voz sintética (AUDIO_SYNTHETIC_MODE) en los workers: sin él, la alerta de consulta a IA, el diferencial del proyecto, no se dispara (Pierreluiggi).
+- Encender por defecto el límite de inclinación de la cabeza (pitch_degrees) en la mirada y calibrarlo; y añadir a la lista de procesos los nombres que hoy no detecta: CiscoCollabHost (Webex), TeamViewer_Service, VBoxSVC, WhatsApp.Root y RustDesk (Jesús y Rider).
+- Confirmar la eficacia con grabaciones de voluntarios en condiciones reales de examen (cámara web, luz de casa) y bajar el P90 de la verificación facial (OE4) (Jesús y Pierreluiggi).
 - Encender el aviso de supervisión interrumpida (SUPERVISION_HEARTBEAT_REQUIRED) cuando todos los estudiantes tengan la app 1.2.0 (Héctor y Rider).
 - Reducir el tiempo bloqueado al cargar la web (TBT) dividiendo el bundle, y cachear los recursos estáticos para la avalancha de ingresos (Rider).
 - Prever el límite de ~200 conexiones en vivo del plan gratuito de Supabase para exámenes de más de 200 estudiantes: Supabase propio en el VPS o plan de pago.

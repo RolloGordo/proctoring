@@ -1,0 +1,15 @@
+{
+  "id": "EFFICACY-GAZE",
+  "tipo": "Eficacia de detección",
+  "comando": "uv run -q --no-project --python 3.12 --with mediapipe --with pyarrow --with huggingface_hub --with pillow --with numpy python mirada.py --salida corridas/EFFICACY-GAZE/corrida-03",
+  "cwd": "tests/eficacia",
+  "requiere": "internet la primera vez (descarga Pointing'04, ~440 MB) y Node",
+  "commit": "96180b0",
+  "rama": "fix/EN-041-observaciones-finales",
+  "fecha": "2026-12-16T08:04:36Z",
+  "duracion_s": 58.5,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}

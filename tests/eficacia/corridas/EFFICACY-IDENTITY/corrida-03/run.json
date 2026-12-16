@@ -1,0 +1,15 @@
+{
+  "id": "EFFICACY-IDENTITY",
+  "tipo": "Eficacia de detección",
+  "comando": "uv run -q --no-project --python 3.12 --with scikit-learn --with opencv-python-headless --with numpy --with httpx --with pillow python identidad.py --salida corridas/EFFICACY-IDENTITY/corrida-03",
+  "cwd": "tests/eficacia",
+  "requiere": "internet la primera vez (descarga LFW, ~230 MB)",
+  "commit": "96180b0",
+  "rama": "fix/EN-041-observaciones-finales",
+  "fecha": "2026-12-16T08:01:37Z",
+  "duracion_s": 264.6,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}

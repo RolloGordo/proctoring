@@ -29,10 +29,11 @@ import pytest
 DOMINIOS = [
     ("proctoring-upao.me", "api.proctoring-upao.me"),
     ("proctoring-upao.app", "api.proctoring-upao.app"),
-    ("web.86-48-18-81.sslip.io", "api.86-48-18-81.sslip.io"),
 ]
 SUPABASE = "https://uzuysjmymvtpoxfrdxnm.supabase.co"
-SSH = ["ssh", "-n", "-o", "BatchMode=yes", "-i", os.path.expanduser("~/.ssh/contabo_proctoring"), "ubuntu@86.48.18.81"]
+# La IP del VPS no se escribe en el repo: se resuelve del dominio (o se fija con PROCTORING_VPS_IP).
+VPS = os.environ.get("PROCTORING_VPS_IP") or socket.gethostbyname("proctoring-upao.me")
+SSH = ["ssh", "-n", "-o", "BatchMode=yes", "-i", os.path.expanduser("~/.ssh/contabo_proctoring"), f"ubuntu@{VPS}"]
 
 
 def ssh(cmd: str) -> str:
@@ -212,7 +213,7 @@ def test_hu16_puertos_cerrados() -> None:
     for puerto in (3000, 6379, 8000, 5432):
         with socket.socket() as s:
             s.settimeout(4)
-            assert s.connect_ex(("86.48.18.81", puerto)) != 0, f"puerto {puerto} abierto"
+            assert s.connect_ex((VPS, puerto)) != 0, f"puerto {puerto} abierto"
 
 
 # ------------------------------------------------------------------ distribución y navegador

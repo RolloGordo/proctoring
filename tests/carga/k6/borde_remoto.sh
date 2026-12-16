@@ -6,7 +6,8 @@
 # Solo lee producción (ver borde.js). Deja k6-borde.json (lo que genera k6) y k6-consola.txt.
 set -euo pipefail
 SALIDA=${1:?carpeta de salida}
-VPS=${PROCTORING_VPS:-ubuntu@86.48.18.81}
+# La IP no se escribe en el repo: sale del DNS del dominio.
+VPS=${PROCTORING_VPS:-ubuntu@$(python -c "import socket; print(socket.gethostbyname('proctoring-upao.me'))")}
 LLAVE=${PROCTORING_VPS_KEY:-$HOME/.ssh/contabo_proctoring}
 AQUI=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$SALIDA"

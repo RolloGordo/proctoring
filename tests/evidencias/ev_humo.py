@@ -7,7 +7,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import socket
 import sys
 from datetime import date
 from pathlib import Path
@@ -21,7 +23,7 @@ RAIZ = AQUI.parents[1]
 OUT = Path(sys.argv[1])
 OUT.mkdir(parents=True, exist_ok=True)
 PROMPT = "PS C:\\proctoring\\pruebas>"
-SSH = "ssh -n -o BatchMode=yes -i ~/.ssh/contabo_proctoring ubuntu@86.48.18.81"
+SSH = "ssh -n -o BatchMode=yes -i ~/.ssh/contabo_proctoring ubuntu@" + (os.environ.get("PROCTORING_VPS_IP") or socket.gethostbyname("proctoring-upao.me"))
 ARCH = "tests/humo/test_humo.py"
 HW = "Producción real: VPS Contabo (6 vCPU, 12 GB) con Dokploy, Docker Swarm y Traefik; Supabase Cloud. Cliente: Windows 11 con Google Chrome, desde Perú, por Internet."
 

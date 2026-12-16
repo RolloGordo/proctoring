@@ -155,3 +155,6 @@ tests/carga/resultados/
 # Resultados crudos de las baterías de pruebas (los informes van en PDF aparte).
 pruebas-out/
 tests/**/capturas*/
+
+# Datasets públicos para medir eficacia: se descargan, no se versionan
+tests/eficacia/.datos/

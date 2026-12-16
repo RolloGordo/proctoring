@@ -1,0 +1,15 @@
+{
+  "id": "EFFICACY-DESKTOP",
+  "tipo": "Eficacia de detección",
+  "comando": "python escritorio.py --salida corridas/EFFICACY-DESKTOP/corrida-03",
+  "cwd": "tests/eficacia",
+  "requiere": "Windows y la app compilada (npm run build en apps/desktop)",
+  "commit": "96180b0",
+  "rama": "fix/EN-041-observaciones-finales",
+  "fecha": "2026-12-16T08:22:50Z",
+  "duracion_s": 604.1,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}

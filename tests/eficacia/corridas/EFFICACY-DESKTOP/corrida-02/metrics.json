@@ -1,0 +1,49 @@
+{
+  "electron": "44.10.2",
+  "plataforma": "win32 10.0.26300",
+  "foco": {
+    "n": 64,
+    "vp": 32,
+    "fn": 0,
+    "fp": 0,
+    "vn": 32,
+    "accuracy": 1.0,
+    "fpr": 0.0,
+    "sensibilidad": 1.0,
+    "por_duracion": {
+      "300": 1.0,
+      "1000": 1.0,
+      "3000": 1.0,
+      "8000": 1.0
+    },
+    "eventos_duplicados": 0,
+    "no_evaluables_sin_foco_de_partida": 0,
+    "error_duracion_ms": {
+      "max": 1245,
+      "medio": 53.9
+    }
+  },
+  "procesos": {
+    "n": 33,
+    "vp": 13,
+    "fn": 5,
+    "fp": 0,
+    "vn": 15,
+    "accuracy": 0.8485,
+    "fpr": 0.0,
+    "sensibilidad": 0.7222,
+    "no_detectados": [
+      "CiscoCollabHost.exe",
+      "TeamViewer_Service.exe",
+      "VBoxSVC.exe",
+      "WhatsApp.Root.exe",
+      "RustDesk.exe"
+    ],
+    "falsas_alarmas": [],
+    "no_evaluables_ya_abiertos_en_el_equipo": [
+      "AnyDesk.exe",
+      "Discord.exe"
+    ]
+  },
+  "monitores": "no medido: no se puede conectar un monitor de verdad desde una prueba automática"
+}
