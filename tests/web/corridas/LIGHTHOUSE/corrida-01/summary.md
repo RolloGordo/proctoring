@@ -13,6 +13,12 @@
 
 
 
+
+
+
+
+
+
 - **Fecha de la corrida:** 2026-12-11 · commit `a1aebb1`
 - **Qué cubre:** La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen ni a las pantallas con sesión.
 - **Entorno:** Producción (https://proctoring-upao.me), Lighthouse 12.6.1 con Chrome sin interfaz, desde un PC con Windows 11.

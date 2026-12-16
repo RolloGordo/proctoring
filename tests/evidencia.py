@@ -66,6 +66,7 @@ CARPETA: dict[str, str] = {
     "LIGHTHOUSE": "tests/web",
     "CODE-QUALITY": "tests/calidad",
     "EXPLORATORY-AGENTS": "tests/exploratorias",
+    **{i: "tests/eficacia" for i in ("EFFICACY-IDENTITY", "EFFICACY-DESKTOP", "EFFICACY-GAZE", "EFFICACY-AI-VOICE")},
 }
 
 
@@ -195,6 +196,25 @@ BATERIAS: list[Bateria] = [
             codigo=("tests/carga/k6/borde.js", "tests/carga/k6/borde_remoto.sh"), informe="k6_borde"),
     Bateria("CODE-QUALITY", "Calidad del código", "Cobertura del dominio, complejidad ciclomática y mutación de la API",
             "tests/calidad", "python metricas_codigo.py --salida {dir}", codigo=("tests/calidad/metricas_codigo.py",)),
+    Bateria("EFFICACY-IDENTITY", "Eficacia de detección", "Verificación de identidad: motor y umbral de producción sobre los 6.000 pares de LFW",
+            "tests/eficacia", "uv run -q --no-project --python 3.12 --with scikit-learn --with opencv-python-headless --with numpy "
+            "--with httpx --with pillow python identidad.py --salida {dir}",
+            requiere="internet la primera vez (descarga LFW, ~230 MB)",
+            codigo=("tests/eficacia/identidad.py", "services/ai/vision/opencv_sface.py", "services/api/src/proctoring_api/domain/identity.py"),
+            informe="eficacia_identidad"),
+    Bateria("EFFICACY-DESKTOP", "Eficacia de detección", "Pérdida de foco y procesos sospechosos: la app de escritorio real con situaciones provocadas",
+            "tests/eficacia", "python escritorio.py --salida {dir}", requiere="Windows y la app compilada (npm run build en apps/desktop)",
+            codigo=("tests/eficacia/escritorio.py", "tests/eficacia/escritorio/arnes.cjs", "apps/desktop/src/main/index.ts",
+                    "apps/desktop/src/main/processes.ts"), informe="eficacia_escritorio"),
+    Bateria("EFFICACY-GAZE", "Eficacia de detección", "Mirada fuera de pantalla: modelo y regla de la web sobre fotos con la pose de la cabeza conocida",
+            "tests/eficacia", "uv run -q --no-project --python 3.12 --with mediapipe --with pyarrow --with huggingface_hub --with pillow "
+            "--with numpy python mirada.py --salida {dir}", requiere="internet la primera vez (descarga Pointing'04, ~440 MB) y Node",
+            codigo=("tests/eficacia/mirada.py", "tests/eficacia/mirada/regla.ts", "apps/web/src/supervision/detectores/vision-core.ts"),
+            informe="eficacia_mirada"),
+    Bateria("EFFICACY-AI-VOICE", "Eficacia de detección", "Consulta a IA por voz: configuración de producción y condición de similitud con su modelo",
+            "tests/eficacia", "python voz.py --salida {dir}", requiere="acceso SSH al VPS (lee la configuración de los workers y usa su imagen)",
+            codigo=("tests/eficacia/voz.py", "services/ai/audio_runtime.py", "services/api/src/proctoring_api/domain/audio_analysis.py"),
+            informe="eficacia_voz"),
 ]
 POR_ID = {b.ident: b for b in BATERIAS}
 
@@ -223,6 +243,10 @@ COBERTURA: dict[str, str] = {
                    "lectura; no entra al examen."),
     "K6-EDGE": ("Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, "
                 "cabeceras). No crea datos ni entra al examen."),
+    "EFFICACY-IDENTITY": "El motor facial del worker (YuNet + SFace int8) con el umbral de la API, sobre fotos públicas.",
+    "EFFICACY-DESKTOP": "El proceso principal de la app de escritorio: su detector de foco y su monitor de procesos.",
+    "EFFICACY-GAZE": "El modelo de rostro de la web y las reglas de vision-core.ts (giro de la cabeza y ojos).",
+    "EFFICACY-AI-VOICE": "La configuración de los workers de producción y su modelo de similitud con el enunciado.",
     "CODE-QUALITY": "El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad.",
     "BREAKPOINT": ("Solo la API por HTTP (examen completo con Locust, sin cámara ni voz) con el autoescalador de producción "
                    "sobre las réplicas del entorno aislado: cuántos estudiantes caben antes de que caiga."),

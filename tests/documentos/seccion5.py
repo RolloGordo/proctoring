@@ -356,6 +356,56 @@ def seccion_seguridad(d: Doc) -> None:
     fuente(d, "tests/seguridad/test_seguridad.py", f"{rel('SECURITY')}/results.json, junit.xml y output.txt")
 
 
+def _pct(v: float | None) -> str:
+    return "—" if v is None else f"{num(100 * v, 2)} %"
+
+
+def seccion_eficacia(d: Doc) -> None:
+    ide, esc, mir, voz = (leer(i, "metrics.json") for i in ("EFFICACY-IDENTITY", "EFFICACY-DESKTOP", "EFFICACY-GAZE", "EFFICACY-AI-VOICE"))
+    if not (ide and esc and mir and voz):
+        return
+    d.h("Eficacia de detección", 2)
+    d.p("Se midió cada módulo con datos cuya respuesta correcta se conoce, usando el mismo código y los mismos umbrales que producción: "
+        "fotos públicas con identidad o pose de la cabeza etiquetadas, situaciones provocadas en la app de escritorio real y lecturas "
+        "reales del enunciado ya transcritas. Ninguna prueba grabó a personas.", 0)
+
+    def fila(modulo: str, datos: str, t: dict, nota: str, meta: str | None = None) -> list[str]:
+        cumple = (t["accuracy"] or 0) >= 0.8 and (t["fpr"] if t["fpr"] is not None else 1) < 0.2
+        return [modulo, datos, num(t["n"]), _pct(t["accuracy"]), _pct(t["fpr"]), _pct(t["sensibilidad"]),
+                meta or ("Cumple" if cumple else "No cumple"), nota]
+
+    mp, dp = ide["misma_persona"], ide["distinta_persona"]
+    t_ide = {"n": mp["coincide"] + mp["no_coincide"] + dp["coincide"] + dp["no_coincide"], "accuracy": ide["accuracy_decididos"],
+             # Alerta = «no coincide»; falso positivo = el estudiante verdadero marcado.
+             "fpr": ide["fpr_alerta_no_coincide"], "sensibilidad": round(dp["no_coincide"] / (dp["coincide"] + dp["no_coincide"]), 4)}
+    filas = [
+        fila("Identidad", f"LFW, {num(ide['pares'])} pares", t_ide,
+             f"Suplantación aceptada {_pct(ide['tasa_falsa_aceptacion'])}; {num(ide['no_concluyentes'])} pares no concluyentes (fotos con más de una cara)"),
+        fila("Foco de ventana", "Ensayos provocados en la app", esc["foco"],
+             f"Error medio de la duración {num(esc['foco']['error_duracion_ms']['medio'])} ms" if esc["foco"].get("error_duracion_ms") else ""),
+        fila("Procesos", "Ejecutables con nombres reales y parecidos", esc["procesos"],
+             "No detecta: " + ", ".join(esc["procesos"]["no_detectados"]) if esc["procesos"]["no_detectados"] else ""),
+        fila("Mirada", f"Pointing'04, {num(mir['fotos'])} fotos", mir["regla_completa"],
+             f"Solo giro horizontal: {_pct(mir['solo_giro_horizontal_tilt_0']['accuracy'])} y FPR {_pct(mir['solo_giro_horizontal_tilt_0']['fpr'])}; "
+             "la inclinación (mirar arriba o abajo) no se mide por defecto"),
+        fila("IA por voz: similitud", "20 lecturas y 8 audios ajenos", voz["condicion_similitud"],
+             "Solo reconoce la mitad de las lecturas (falla con voz baja y ruido). La accuracy sale alta por los 92 negativos",
+             None if voz["detector_voz_sintetica_activo"] else "No cumple: la alerta no puede dispararse"),
+    ]
+    d.tabla("Eficacia por módulo frente a la meta (accuracy ≥ 80 % y FPR < 20 %)",
+            ["Módulo", "Datos", "N", "Accuracy", "FPR", "Sensibilidad", "Meta", "Observación"], filas, [2.2, 2.8, 1.2, 1.6, 1.4, 1.8, 1.6, 5.0])
+    fuente(d, "tests/eficacia/ (identidad.py, escritorio.py y escritorio/arnes.cjs, mirada.py y mirada/regla.ts, voz.py)",
+           "tests/eficacia/corridas/EFFICACY-*/corrida-NN/metrics.json y report.md")
+    d.p(("En la consulta a un asistente de IA, la regla exige similitud con el enunciado y una segunda voz sintética. En producción el detector de voz "
+         "sintética no está activado (AUDIO_SYNTHETIC_MODE sin definir en los dos workers), así que esa alerta no puede dispararse: de "
+         f"{voz['lecturas_del_enunciado']} lecturas del enunciado, {voz['alertas_consulta_ia_posibles_en_produccion']} habrían dado alerta. "
+         "Lo que sí llega al docente es el habla misma (speech_detected), con su audio y su transcripción."
+         if not voz["detector_voz_sintetica_activo"] else "El detector de voz sintética está activo en producción."), 0)
+    d.p("Límites de estas mediciones: las fotos públicas tienen mejor luz que una cámara web; la mirada se evalúa por fotograma y sin calibrar "
+        "(el detector real exige 3 s seguidos y calibra el centro); la similitud tiene una sola persona y 4 enunciados; los monitores adicionales "
+        "no se pudieron provocar en una prueba automática.", 0)
+
+
 def seccion_quiebre(d: Doc) -> None:
     m = leer("BREAKPOINT", "metrics.json")
     if not m:
@@ -543,8 +593,16 @@ def discusion(d: Doc) -> None:
     def ev(x: Any, meta: float, unidad: str) -> str:
         return "—" if x is None else ("Cumple" if x < meta else "No cumple")
 
+    ide, esc, mir, vozf = (leer(i, "metrics.json") for i in ("EFFICACY-IDENTITY", "EFFICACY-DESKTOP", "EFFICACY-GAZE", "EFFICACY-AI-VOICE"))
+    if ide and esc and mir and vozf:
+        oe1_texto = (f"Identidad {_pct(ide['accuracy_decididos'])} (FPR {_pct(ide['fpr_alerta_no_coincide'])}); foco {_pct(esc['foco']['accuracy'])} "
+                     f"(FPR {_pct(esc['foco']['fpr'])}); mirada {_pct(mir['regla_completa']['accuracy'])} (FPR {_pct(mir['regla_completa']['fpr'])}); "
+                     "IA por voz: la alerta no puede dispararse en producción (detector de voz sintética apagado)")
+        oe1_eval = "Cumple en 2 de 4"
+    else:
+        oe1_texto, oe1_eval = "No medido", "Pendiente"
     filas = [
-        ["OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo", "No medido con datos etiquetados: las baterías comprueban que cada detector emite su señal con la severidad correcta, no su exactitud frente a casos reales.", "—", "Pendiente"],
+        ["OE1 · Accuracy ≥ 80 % y FPR < 20 % por módulo", oe1_texto, "tests/eficacia/corridas/EFFICACY-*/", oe1_eval],
         ["OE2 · Alerta de navegador o cámara al docente < 5 s", f"{num(alerta, 2)} s desde el evento hasta la fila en la pantalla del docente (Realtime)", f"{rel('INTEGRATION')}/results.json, caso IN-14", ev(alerta, 5, "s")],
         ["OE3 · Alerta de IA por voz < 10 s", f"{num(voz_s, 1)} s en integración sin carga; p95 de {num(voz_p95, 1)} s con 1 estudiante en el estrés", f"{rel('INTEGRATION')}/results.json (IN-11); {rel('STRESS-STEPS')}/metrics.json", ev(max(x for x in (voz_s, voz_p95) if x is not None) if (voz_s or voz_p95) else None, 10, "s")],
         ["OE4 · Verificación facial P90 < 500 ms", f"P90 de {num(rostro_p90)} ms del modelo con 1 estudiante, rostro real", f"{rel('STRESS-STEPS')}/metrics.json, clave «rostro»", ev(rostro_p90, 500, "ms")],
@@ -560,8 +618,12 @@ def discusion(d: Doc) -> None:
         0,
     )
     d.p(
-        "OE1 no se puede dar por cumplido ni por incumplido: medir accuracy y FPR exige grabaciones reales y etiquetadas de personas que miran fuera, se ausentan, "
-        "hablan o consultan un asistente. Se propone un protocolo de grabación con voluntarios para cerrarlo.",
+        "OE1 se cumple en identidad y en foco de ventana, con datos de respuesta conocida y el código de producción. La mirada queda por debajo "
+        "del 80 % porque la regla por defecto solo mira el giro horizontal de la cabeza y los ojos, no su inclinación: cuando el giro es "
+        "horizontal sí cumple. La consulta a IA por voz no se puede cumplir tal como está desplegada, porque el detector de voz sintética, "
+        "una de sus dos condiciones, no está activado en los workers; su otra condición, la similitud con el enunciado, no da falsos positivos "
+        "pero solo reconoce la mitad de las lecturas, por la transcripción en voz baja o con ruido. Ninguna de estas medidas usó grabaciones de "
+        "estudiantes en sus casas: confirmarlas así sigue pendiente.",
         0,
     )
 
@@ -635,7 +697,8 @@ def conclusiones(d: Doc) -> None:
             f"el límite es la CPU. El análisis de voz cumple su meta hasta {audio.get('ultimo_que_cumple', '—')} estudiantes simultáneos, así que el umbral para escalar "
             "en horizontal es el worker de IA: un segundo nodo con más workers antes que más réplicas de la API.")
     items.append(f"La alerta en vivo al docente cumple con amplio margen. La alerta de IA por voz bajó a {num(voz, 1)} s tras corregir los hilos de faster-whisper, "
-                 "pero sigue por encima de los 10 s; la exactitud de los detectores (OE1) sigue sin medirse con datos etiquetados.")
+                 "pero sigue por encima de los 10 s. En exactitud (OE1), identidad y foco cumplen la meta; la mirada se queda en ~75 % por no medir "
+                 "la inclinación de la cabeza, y la alerta de consulta a IA no puede dispararse hasta activar el detector de voz sintética.")
     if ag and sec:
         items.append(f"Las pruebas exploratorias con agentes encontraron 24 defectos reales; hoy {ag['estado']}. La batería de seguridad, que los vuelve a comprobar, "
                      f"pasa {sec['totales']['pasan']} de {sec['totales']['total']} casos.")
@@ -646,7 +709,9 @@ def recomendaciones(d: Doc) -> None:
     d.h("Recomendaciones", 1)
     d.vinetas([
         "Escalar los workers de IA en un segundo nodo antes que la API, y bajar la transcripción por debajo de 10 s (modelo más liviano o proveedor externo) (Pierreluiggi y Héctor).",
-        "Medir accuracy, FPR y P90 de la verificación facial con un protocolo de grabación con voluntarios para cerrar OE1 y OE4 (Jesús y Pierreluiggi).",
+        "Activar y validar el detector de voz sintética (AUDIO_SYNTHETIC_MODE) en los workers: sin él, la alerta de consulta a IA, el diferencial del proyecto, no se dispara (Pierreluiggi).",
+        "Encender por defecto el límite de inclinación de la cabeza (pitch_degrees) en la mirada y calibrarlo; y añadir a la lista de procesos los nombres que hoy no detecta: CiscoCollabHost (Webex), TeamViewer_Service, VBoxSVC, WhatsApp.Root y RustDesk (Jesús y Rider).",
+        "Confirmar la eficacia con grabaciones de voluntarios en condiciones reales de examen (cámara web, luz de casa) y bajar el P90 de la verificación facial (OE4) (Jesús y Pierreluiggi).",
         "Encender el aviso de supervisión interrumpida (SUPERVISION_HEARTBEAT_REQUIRED) cuando todos los estudiantes tengan la app 1.2.0 (Héctor y Rider).",
         "Reducir el tiempo bloqueado al cargar la web (TBT) dividiendo el bundle, y cachear los recursos estáticos para la avalancha de ingresos (Rider).",
         "Prever el límite de ~200 conexiones en vivo del plan gratuito de Supabase para exámenes de más de 200 estudiantes: Supabase propio en el VPS o plan de pago.",
@@ -684,6 +749,7 @@ def escribir(d: Any, salida: Path) -> None:
     d.h("Pruebas ejecutadas y sus corridas", 2)
     tabla_baterias(d)
     seccion_calidad(d)
+    seccion_eficacia(d)
     seccion_estres(d)
     seccion_quiebre(d)
     seccion_carga(d)

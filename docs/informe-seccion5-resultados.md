@@ -20,13 +20,17 @@ Según las ejecuciones de las pruebas realizadas, registradas en el repositorio 
 | INTEGRATION | Integración | Todos los servicios reales del entorno aislado: Auth, PostgreSQL/RLS, Storage, Redis, workers de IA (transcripción, similitud y rostro) y Realtime; un estudiante a la vez. | 3 (3 válidas) | 18 de 18 casos sin fallar en ninguna corrida | tests/integracion/test_integracion.py | tests/integracion/corridas/INTEGRATION/ |
 | SECURITY | Seguridad | La API, PostgREST y Auth del entorno aislado, con tokens reales y falsos; sin web. | 6 (4 válidas) | 41 de 41 casos sin fallar en ninguna corrida | tests/seguridad/test_seguridad.py | tests/seguridad/corridas/SECURITY/ |
 | E2E-WEB | Extremo a extremo | La web en Chromium real (docente y estudiante) contra el entorno aislado; sin la app de escritorio ni cámara física. | 7 (3 válidas) | 15 de 15 casos sin fallar en ninguna corrida | tests/e2e/test_e2e_web.py | tests/e2e/corridas/E2E-WEB/ |
-| SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 4 (4 válidas) | 29 de 33 casos sin fallar en ninguna corrida; 0 fallan siempre, 4 inestables | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ |
+| SMOKE-PROD | Humo | Producción, solo lectura: la web, `/health` de la API, cabeceras y CORS. | 4 (4 válidas) | 28 de 32 casos sin fallar en ninguna corrida; 0 fallan siempre, 4 inestables | tests/humo/test_humo.py | tests/humo/corridas/SMOKE-PROD/ |
 | STRESS-STEPS | Estrés | Un examen real con todos los servicios a la vez: HTTP de la API, verificación de rostro, capturas a Storage y voz con transcripción y similitud en el worker de IA. | 2 (2 válidas) | medición en cada corrida (ver su report.md) | tests/carga/escalones.py<br>tests/carga/locustfile.py<br>tests/carga/completa/ia_audio.py | tests/carga/corridas/STRESS-STEPS/ |
 | BREAKPOINT | Estrés hasta la caída | Solo la API por HTTP (examen completo con Locust, sin cámara ni voz) con el autoescalador de producción sobre las réplicas del entorno aislado: cuántos estudiantes caben antes de que caiga. | 2 (1 válidas) | medición en cada corrida (ver su report.md) | tests/carga/quiebre.py<br>tests/carga/locustfile.py<br>deploy/autoescalado/autoescalador.py | tests/carga/corridas/BREAKPOINT/ |
 | AVAILABILITY | Disponibilidad | Réplicas de la API y Redis del entorno aislado (caídas provocadas) y el historial de producción. | 2 (2 válidas) | medición en cada corrida (ver su report.md) | tests/carga/disponibilidad.py | tests/carga/corridas/AVAILABILITY/ |
 | LIGHTHOUSE | Rendimiento de la web | La web de producción tal como la ve un visitante: portada, ingreso, registro y privacidad. Solo lectura; no entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/web/lighthouse.sh | tests/web/corridas/LIGHTHOUSE/ |
 | K6-EDGE | Carga sobre producción (solo lectura) | Solo lectura de producción: la página con sus recursos, `/health`, CORS y las defensas (413, 404, 401, cabeceras). No crea datos ni entra al examen. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/carga/k6/borde.js<br>tests/carga/k6/borde_remoto.sh | tests/carga/corridas/K6-EDGE/ |
 | CODE-QUALITY | Calidad del código | El código de la API: toda su suite para la cobertura del dominio y el análisis estático para la complejidad. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/calidad/metricas_codigo.py | tests/calidad/corridas/CODE-QUALITY/ |
+| EFFICACY-IDENTITY | Eficacia de detección | El motor facial del worker (YuNet + SFace int8) con el umbral de la API, sobre fotos públicas. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/eficacia/identidad.py<br>services/ai/vision/opencv_sface.py<br>services/api/src/proctoring_api/domain/identity.py | tests/eficacia/corridas/EFFICACY-IDENTITY/ |
+| EFFICACY-DESKTOP | Eficacia de detección | El proceso principal de la app de escritorio: su detector de foco y su monitor de procesos. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/eficacia/escritorio.py<br>tests/eficacia/escritorio/arnes.cjs<br>apps/desktop/src/main/index.ts<br>apps/desktop/src/main/processes.ts | tests/eficacia/corridas/EFFICACY-DESKTOP/ |
+| EFFICACY-GAZE | Eficacia de detección | El modelo de rostro de la web y las reglas de vision-core.ts (giro de la cabeza y ojos). | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/eficacia/mirada.py<br>tests/eficacia/mirada/regla.ts<br>apps/web/src/supervision/detectores/vision-core.ts | tests/eficacia/corridas/EFFICACY-GAZE/ |
+| EFFICACY-AI-VOICE | Eficacia de detección | La configuración de los workers de producción y su modelo de similitud con el enunciado. | 3 (3 válidas) | medición en cada corrida (ver su report.md) | tests/eficacia/voz.py<br>services/ai/audio_runtime.py<br>services/api/src/proctoring_api/domain/audio_analysis.py | tests/eficacia/corridas/EFFICACY-AI-VOICE/ |
 | LOAD | Carga | Solo la API por HTTP, como la usa un examen real: ingreso con código, sala de espera, preguntas, respuestas, señales JSON y entrega, más el docente refrescando la sala y las alertas. **No** incluye cámara, audio, transcripción ni Realtime: los 1.020 estudiantes no son «con todo encendido». Eso lo miden STRESS-STEPS (todos los servicios) y AI-VOICE-QUEUE (la voz). | 1 (1 válidas) | medición completa (metas en summary.md) | ver summary.md | tests/carga/corridas/LOAD/ |
 | LOAD-FULL | Carga y resistencia | La API por HTTP como la usa un examen real (ingreso con código, sala de espera, preguntas, respuestas, señales JSON de todos los módulos y entrega) y el docente refrescando la sala y las alertas. **No** incluye cámara, audio ni transcripción: eso lo miden STRESS-STEPS y AI-VOICE-QUEUE. | 1 (1 válidas) | medición completa (metas en informe.html) | tests/carga/locustfile.py, tests/carga/recursos.py, tests/carga/completa/informe_completo.py | tests/carga/corridas/LOAD-FULL/ |
 | K6-STRESS | Estrés y concurrencia | La API por HTTP: ingreso, señales de supervisión y lectura del docente. Sin cámara, audio ni web. | 1 (1 válidas) | medición completa | tests/carga/k6/estres.js, tests/carga/completa/sembrar.py | tests/carga/corridas/K6-STRESS/ |
@@ -53,11 +57,31 @@ Cada fila se repite con «python tests/evidencia.py <ID> --corridas N» desde la
 
 Fuente: código tests/calidad/metricas_codigo.py y tests/evidencia.py; evidencia tests/calidad/corridas/CODE-QUALITY/corrida-03/ (coverage-domain.json, radon-cc.json, mutmut.json), tests/unitarias/corridas/UNIT-*/ (última corrida válida, run.json) y tests/humo/corridas/SMOKE-PROD/corrida-04/run.json.
 
+## Eficacia de detección
+
+Se midió cada módulo con datos cuya respuesta correcta se conoce, usando el mismo código y los mismos umbrales que producción: fotos públicas con identidad o pose de la cabeza etiquetadas, situaciones provocadas en la app de escritorio real y lecturas reales del enunciado ya transcritas. Ninguna prueba grabó a personas.
+
+**Tabla 3.** *Eficacia por módulo frente a la meta (accuracy ≥ 80 % y FPR < 20 %)*
+
+| Módulo | Datos | N | Accuracy | FPR | Sensibilidad | Meta | Observación |
+|---|---|---|---|---|---|---|---|
+| Identidad | LFW, 6 000 pares | 4 644 | 99,07 % | 1,82 % | 99,96 % | Cumple | Suplantación aceptada 0,04 %; 1 356 pares no concluyentes (fotos con más de una cara) |
+| Foco de ventana | Ensayos provocados en la app | 64 | 100,00 % | 0,00 % | 100,00 % | Cumple | Error medio de la duración 17 ms |
+| Procesos | Ejecutables con nombres reales y parecidos | 33 | 84,85 % | 0,00 % | 72,22 % | Cumple | No detecta: CiscoCollabHost.exe, TeamViewer_Service.exe, VBoxSVC.exe, WhatsApp.Root.exe, RustDesk.exe |
+| Mirada | Pointing'04, 4 650 fotos | 3 922 | 75,47 % | 3,78 % | 72,78 % | No cumple | Solo giro horizontal: 86,06 % y FPR 0,67 %; la inclinación (mirar arriba o abajo) no se mide por defecto |
+| IA por voz: similitud | 20 lecturas y 8 audios ajenos | 112 | 91,07 % | 0,00 % | 50,00 % | No cumple: la alerta no puede dispararse | Solo reconoce la mitad de las lecturas (falla con voz baja y ruido). La accuracy sale alta por los 92 negativos |
+
+Fuente: código tests/eficacia/ (identidad.py, escritorio.py y escritorio/arnes.cjs, mirada.py y mirada/regla.ts, voz.py); evidencia tests/eficacia/corridas/EFFICACY-*/corrida-NN/metrics.json y report.md.
+
+En la consulta a un asistente de IA, la regla exige similitud con el enunciado y una segunda voz sintética. En producción el detector de voz sintética no está activado (AUDIO_SYNTHETIC_MODE sin definir en los dos workers), así que esa alerta no puede dispararse: de 20 lecturas del enunciado, 0 habrían dado alerta. Lo que sí llega al docente es el habla misma (speech_detected), con su audio y su transcripción.
+
+Límites de estas mediciones: las fotos públicas tienen mejor luz que una cámara web; la mirada se evalúa por fotograma y sin calibrar (el detector real exige 3 s seguidos y calibra el centro); la similitud tiene una sola persona y 4 enunciados; los monitores adicionales no se pudieron provocar en una prueba automática.
+
 ## Estrés escalonado con todos los servicios
 
 Se aumentó la carga por escalones de 1, 5, 10, 30, 50, 100, 300 estudiantes simultáneos, 3,0 minutos cada uno, con todos los servicios activos: la API (ingreso, preguntas, respuestas, eventos y entrega simulados con Locust), la verificación facial con un rostro real (InsightFace en el worker de IA), una captura de cámara cada 30 s subida a Storage, y un fragmento de voz por estudiante transcrito con faster-whisper y comparado con el enunciado. Se registró la CPU y la memoria del VPS (6 vCPU, 12 GB) y de cada contenedor.
 
-**Tabla 3.** *Resultados por escalón de estudiantes simultáneos*
+**Tabla 4.** *Resultados por escalón de estudiantes simultáneos*
 
 | Estudiantes | Peticiones | Errores | p95 HTTP (ms) | Rostro P90 (ms) | Voz p95 (s) | Voz analizados | CPU máx | RAM máx (MiB) | kbps/estud. |
 |---|---|---|---|---|---|---|---|---|---|
@@ -77,7 +101,7 @@ Fuente: código tests/carga/escalones.py (con tests/carga/locustfile.py y tests/
 
 *Nota.* Fuente: Elaboración propia con tests/carga/corridas/STRESS-STEPS/corrida-02/metrics.json.
 
-**Tabla 4.** *Capacidad del VPS y umbral para escalar en horizontal*
+**Tabla 5.** *Capacidad del VPS y umbral para escalar en horizontal*
 
 | Dimensión | Resultado |
 |---|---|
@@ -96,7 +120,7 @@ Lectura: la API no tuvo ningún error hasta 100 estudiantes simultáneos y con 3
 
 Se subió la carga del examen completo por HTTP (sin cámara ni voz) por escalones de estudiantes simultáneos hasta que el sistema cayó, con el autoescalador de producción sumando réplicas de la API (de 2 a 5; sube si la CPU media de las réplicas pasa del 70 % durante 45 s). Un escalón cae si los errores pasan del 5 % o el p95 pasa de 15 s.
 
-**Tabla 5.** *Escalones hasta la caída, con las réplicas que fue sumando el autoescalador*
+**Tabla 6.** *Escalones hasta la caída, con las réplicas que fue sumando el autoescalador*
 
 | Estudiantes | Peticiones | Errores | Mediana (ms) | p95 (ms) | Réplicas | CPU media máx | ¿Cae? |
 |---|---|---|---|---|---|---|---|
@@ -113,7 +137,7 @@ El sistema cae con 1500 estudiantes simultáneos: el p95 pasa de 15 s aunque cas
 
 Estas corridas usan solo la API por HTTP, como la usa un examen real (ingreso, sala, preguntas, respuestas, señales y entrega). No incluyen cámara, audio ni transcripción; esos servicios están en el estrés escalonado y en la cola de IA. Se separan para que ninguna cifra de miles de estudiantes se lea como «con todo encendido».
 
-**Tabla 6.** *Examen completo por HTTP con Locust*
+**Tabla 7.** *Examen completo por HTTP con Locust*
 
 | Escenario | Peticiones | Fallos | Mediana (ms) | p95 (ms) | p99 (ms) |
 |---|---|---|---|---|---|
@@ -135,7 +159,7 @@ Fuente: código tests/carga/k6/estres.js; evidencia tests/carga/corridas/K6-STRE
 
 ## Concurrencia: alertas en vivo
 
-**Tabla 7.** *Alertas al docente por Supabase Realtime con estudiantes haciendo trampa a la vez*
+**Tabla 8.** *Alertas al docente por Supabase Realtime con estudiantes haciendo trampa a la vez*
 
 | Estudiantes | Canales suscritos | Señales vistas | Alertas perdidas | p50 (ms) | p95 (ms) | p99 (ms) |
 |---|---|---|---|---|---|---|
@@ -148,7 +172,7 @@ Los canales que no llegan a suscribirse son el límite de conexiones simultánea
 
 ## Servicio de IA por voz
 
-**Tabla 8.** *Cola de IA por voz con worker real (faster-whisper small), 18/11*
+**Tabla 9.** *Cola de IA por voz con worker real (faster-whisper small), 18/11*
 
 | Audios a la vez | Analizados | Proceso p50 (s) | Cola p95 (s) | Total p95 (s) | Bajo 10 s | Último (s) |
 |---|---|---|---|---|---|---|
@@ -163,7 +187,7 @@ Fuente: código tests/carga/completa/ia_audio.py; services/ai/tasks.py; evidenci
 
 El 18/11 un solo audio tardaba entre 20,1 y 36,8 s. Tras fijar los hilos de faster-whisper al límite de CPU del contenedor (commit 4d9852e), el estrés del 11/12 midió 8,4 s de p95 con un estudiante. Con varios audios a la vez el tiempo de proceso casi no cambia, pero la espera en la cola crece con cada audio: se escala con más workers, no con una CPU más rápida.
 
-**Tabla 9.** *Codificador de similitud: PyTorch frente a ONNX*
+**Tabla 10.** *Codificador de similitud: PyTorch frente a ONNX*
 
 | Variante | Disco (MiB) | RSS (MiB) | Carga (s) | Primera similitud (ms) | Coseno vs PyTorch |
 |---|---|---|---|---|---|
@@ -176,7 +200,7 @@ Fuente: código services/ai/spikes (exportación ONNX y medición de memoria); e
 
 ## Ancho de banda
 
-**Tabla 10.** *Tráfico medido por escalón*
+**Tabla 11.** *Tráfico medido por escalón*
 
 | Estudiantes | Respuestas HTTP (MB) | Subidas a Storage (MB) | Mbps medios | kbps por estudiante |
 |---|---|---|---|---|
@@ -196,7 +220,7 @@ Como no se envía video continuo (solo eventos, capturas cada 30 s y fragmentos 
 
 Se provocaron caídas reales: el proceso del contenedor se mata con SIGKILL desde el host (no con «docker kill», que la política de reinicio no trata como falla) mientras un sondeo pide la salud de la API cada 100 ms. El tiempo de recuperación va desde la caída hasta la primera respuesta correcta.
 
-**Tabla 11.** *Tiempo medio de recuperación (MTTR) por escenario de falla*
+**Tabla 12.** *Tiempo medio de recuperación (MTTR) por escenario de falla*
 
 | Escenario | Repeticiones | MTTR | Peor | Peticiones fallidas (media) | Corte visible (media) |
 |---|---|---|---|---|---|
@@ -206,7 +230,7 @@ Se provocaron caídas reales: el proceso del contenedor se mata con SIGKILL desd
 
 Fuente: código tests/carga/disponibilidad.py; evidencia tests/carga/corridas/AVAILABILITY/corrida-02/metrics.json y probe-<escenario>-<n>.csv.
 
-**Tabla 12.** *Tiempo medio entre fallas (MTBF) observado en producción*
+**Tabla 13.** *Tiempo medio entre fallas (MTBF) observado en producción*
 
 | Servicio | Horas observadas | Fallas | MTBF |
 |---|---|---|---|
@@ -221,7 +245,7 @@ Con A = MTBF / (MTBF + MTTR), tomando como MTBF de la API al menos las 808 h obs
 
 ## Seguridad
 
-**Tabla 13.** *Casos de seguridad y resultado*
+**Tabla 14.** *Casos de seguridad y resultado*
 
 | ID | Técnica | Qué se comprueba | Pasan |
 |---|---|---|---|
@@ -246,7 +270,7 @@ Fuente: código tests/seguridad/test_seguridad.py; evidencia tests/seguridad/cor
 
 ## La web vista por el usuario
 
-**Tabla 14.** *Lighthouse sobre producción (11/12)*
+**Tabla 15.** *Lighthouse sobre producción (11/12)*
 
 | Página | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | TBT | CLS |
 |---|---|---|---|---|---|---|---|---|
@@ -263,7 +287,7 @@ Fuente: código tests/web/lighthouse.sh; evidencia tests/web/corridas/LIGHTHOUSE
 
 La accesibilidad y las buenas prácticas están al 100 % en todas las páginas. El SEO bajo es a propósito: la web responde con «X-Robots-Tag: noindex» porque una plataforma de exámenes no debe aparecer en buscadores. El rendimiento en móvil baja por el tiempo bloqueado al cargar la aplicación (TBT).
 
-**Tabla 15.** *El borde de producción con 250 visitantes y 60 peticiones/s a la API (k6, 11/12)*
+**Tabla 16.** *El borde de producción con 250 visitantes y 60 peticiones/s a la API (k6, 11/12)*
 
 | Qué | Mediana (ms) | p95 (ms) | p99 (ms) | Umbral | Evaluación |
 |---|---|---|---|---|---|

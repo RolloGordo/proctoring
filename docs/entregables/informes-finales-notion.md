@@ -20,7 +20,7 @@ evidencia. Cada cifra se volvió a sacar del archivo que se indica.
 | 6 | Corridas repetidas que no aparecían | — | Están en `main` desde el PR de release que sigue al #130: cada prueba en `tests/<tipo>/corridas/<ID>/corrida-NN/`, con el índice en `docs/evidence/README.md`. Son las que cita el artículo | https://github.com/RolloGordo/proctoring/blob/main/docs/evidence/README.md |
 | 7 | Licencias | sin licencia | Código **MIT** (`LICENSE`); datos y documentación **CC BY 4.0** (`LICENSE-DATA.md`) | https://github.com/RolloGordo/proctoring/blob/main/LICENSE |
 | 8 | Revisión antes de hacer público el repositorio | — | Capturas revisadas una por una (ninguna con personas reales ni claves de producción); la IP del servidor ya no está en código ni logs; origen de los 138 audios documentado | https://github.com/RolloGordo/proctoring/blob/main/docs/entregables/revision-publicacion.md |
-| 9 | Evidencia de eficacia de detección | — | *(ver la fila que se añada al cerrar esta observación)* | — |
+| 9 | Evidencia de eficacia de detección | sin medir | **Medida con el código y los umbrales de producción, 3 corridas cada una.** Identidad: accuracy 99,07 %, FPR 1,82 % (6 000 pares de LFW). Foco de ventana: 100 %, FPR 0 % (64 ensayos en la app real). Mirada: 75,47 %, FPR 3,78 % (4 650 fotos de Pointing'04; no cumple porque no mide la inclinación de la cabeza; con giro horizontal, 86,06 %). Consulta a IA por voz: **no cumple**, porque el detector de voz sintética está apagado en producción y la alerta no puede dispararse; la similitud con el enunciado no da falsos positivos pero reconoce solo la mitad de las lecturas. Resultado: OE1 se cumple en 2 de 4 módulos | https://github.com/RolloGordo/proctoring/tree/main/tests/eficacia |
 
 ---
 
@@ -88,6 +88,7 @@ https://github.com/RolloGordo/proctoring/blob/main/docs/evidence/README.md
 | Carga | https://github.com/RolloGordo/proctoring/tree/main/tests/carga | estrés 1→300 (2 corridas), punto de quiebre (1 válida + 1 inválida), disponibilidad (10 repeticiones), k6, Locust | **cae con 1.500 estudiantes** solo HTTP (el autoescalador sube de 2 a 5 réplicas desde 480); con todo encendido la voz cumple < 10 s hasta 5 estudiantes y la CPU se satura desde 30; MTTR 1,4 s por réplica |
 | Humo | https://github.com/RolloGordo/proctoring/tree/main/tests/humo | 4 válidas | 33 de 33; dos corridas detectaron una caída real de Supabase (526) |
 | Integración | https://github.com/RolloGordo/proctoring/tree/main/tests/integracion | 3 válidas | 18 de 18 |
+| Eficacia de detección | https://github.com/RolloGordo/proctoring/tree/main/tests/eficacia | 3 válidas por módulo | identidad 99,07 %; foco 100 %; mirada 75,47 %; voz: alerta apagada en producción (ver fila 9 de correcciones) |
 | Agentes | https://github.com/RolloGordo/proctoring/tree/main/tests/exploratorias | 1 | 24 hallazgos: 22 corregidos, 2 mitigados |
 | Extremo a extremo | https://github.com/RolloGordo/proctoring/tree/main/tests/e2e | 3 válidas + 4 inválidas | 15 de 15 |
 | Resultados y discusión | Resultados: informe técnico (arriba). Discusión: va en el **Informe Capstone** (abajo). | | |
