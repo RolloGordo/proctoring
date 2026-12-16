@@ -6,25 +6,25 @@ collecting ... collected 33 items
 
 humo/test_humo.py::test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me] PASSED [  3%]
 humo/test_humo.py::test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app] PASSED [  6%]
-humo/test_humo.py::test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [  9%]
+humo/test_humo.py::test_hu01_web_responde[[alias del VPS]-[alias del VPS]] PASSED [  9%]
 humo/test_humo.py::test_hu02_assets[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 12%]
 humo/test_humo.py::test_hu02_assets[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 15%]
 humo/test_humo.py::test_hu03_ruta_spa[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 18%]
 humo/test_humo.py::test_hu03_ruta_spa[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 21%]
 humo/test_humo.py::test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 24%]
 humo/test_humo.py::test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 27%]
-humo/test_humo.py::test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [ 30%]
+humo/test_humo.py::test_hu04_api_salud[[alias del VPS]-[alias del VPS]] PASSED [ 30%]
 humo/test_humo.py::test_hu05_cors[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 33%]
 humo/test_humo.py::test_hu05_cors[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 36%]
-humo/test_humo.py::test_hu05_cors[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io] PASSED [ 39%]
+humo/test_humo.py::test_hu05_cors[[alias del VPS]-[alias del VPS]] PASSED [ 39%]
 humo/test_humo.py::test_hu06_protegido_sin_token[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 42%]
 humo/test_humo.py::test_hu06_protegido_sin_token[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 45%]
 humo/test_humo.py::test_hu07_certificado[proctoring-upao.me] PASSED      [ 48%]
 humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.me] PASSED  [ 51%]
 humo/test_humo.py::test_hu07_certificado[proctoring-upao.app] PASSED     [ 54%]
 humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.app] PASSED [ 57%]
-humo/test_humo.py::test_hu07_certificado[web.86-48-18-81.sslip.io] PASSED [ 60%]
-humo/test_humo.py::test_hu07_certificado[api.86-48-18-81.sslip.io] PASSED [ 63%]
+humo/test_humo.py::test_hu07_certificado[[alias del VPS]] PASSED [ 60%]
+humo/test_humo.py::test_hu07_certificado[[alias del VPS]] PASSED [ 63%]
 humo/test_humo.py::test_hu08_http_a_https_y_hsts[proctoring-upao.me-api.proctoring-upao.me] PASSED [ 66%]
 humo/test_humo.py::test_hu08_http_a_https_y_hsts[proctoring-upao.app-api.proctoring-upao.app] PASSED [ 69%]
 humo/test_humo.py::test_hu09_supabase_auth PASSED                        [ 72%]
@@ -41,13 +41,13 @@ humo/test_humo.py::test_hu18_navegador_real PASSED                       [100%]
 ============================== warnings summary ===============================
 humo/test_humo.py::test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me]
 humo/test_humo.py::test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app]
-humo/test_humo.py::test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]
+humo/test_humo.py::test_hu01_web_responde[[alias del VPS]-[alias del VPS]]
   humo\test_humo.py:58: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
     @pytest.mark.parametrize(("web", "api"), DOMINIOS)
 
 humo/test_humo.py::test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me]
 humo/test_humo.py::test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app]
-humo/test_humo.py::test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]
+humo/test_humo.py::test_hu04_api_salud[[alias del VPS]-[alias del VPS]]
   humo\test_humo.py:91: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
     @pytest.mark.parametrize(("web", "api"), DOMINIOS)
 
@@ -55,8 +55,8 @@ humo/test_humo.py::test_hu07_certificado[proctoring-upao.me]
 humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.me]
 humo/test_humo.py::test_hu07_certificado[proctoring-upao.app]
 humo/test_humo.py::test_hu07_certificado[api.proctoring-upao.app]
-humo/test_humo.py::test_hu07_certificado[web.86-48-18-81.sslip.io]
-humo/test_humo.py::test_hu07_certificado[api.86-48-18-81.sslip.io]
+humo/test_humo.py::test_hu07_certificado[[alias del VPS]]
+humo/test_humo.py::test_hu07_certificado[[alias del VPS]]
   humo\test_humo.py:121: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
     @pytest.mark.parametrize("host", [h for par in DOMINIOS for h in par])
 

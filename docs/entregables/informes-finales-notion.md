@@ -5,6 +5,25 @@ GitHub: funcionan cuando `develop` se fusione a `main`.
 
 ---
 
+## Correcciones a las observaciones del docente (13/12 y 16/12/2026)
+
+Pegar este bloque al inicio de la página, para que quede registro de qué se corrigió y dónde está la
+evidencia. Cada cifra se volvió a sacar del archivo que se indica.
+
+| # | Observación | Antes decía | Corregido | Evidencia |
+|---|---|---|---|---|
+| 1 | Alertas perdidas del Realtime con 300 estudiantes | (otra cifra) | **1 de 2 458** alertas perdidas | `tests/carga/corridas/REALTIME/corrida-01/realtime-300.json` |
+| 2 | Operaciones bajo 500 ms con 300 estudiantes | (otra cifra) | **8 de 11** operaciones con p95 < 500 ms (las 3 que no: entrega 810 ms, guardar respuestas 680 ms, preguntas 520 ms) | `tests/carga/corridas/LOAD/corrida-01/simultaneo-300_stats.csv` |
+| 3 | Ancho de banda por estudiante | «< 35 kbps» | **de 45 a 65 kbps** por estudiante mientras el servidor no está saturado (1 a 30 estudiantes, dos corridas) | `tests/carga/corridas/STRESS-STEPS/corrida-01/metrics.json` y `corrida-02/metrics.json`, clave `ancho_de_banda` |
+| 4 | «Accuracy superior al 88 %» | accuracy > 88 % | **Se retira.** No hay medición que la respalde | — |
+| 5 | WER de la transcripción | 16,04 % | **42,00 % con N = 28** (faster-whisper `small`, audios propios y MediaSpeech). El 16,04 % era de solo 8 audios de MediaSpeech | `tests/ia/corridas/AI-MODELS/corrida-01/asr-comparison.json`, `candidates.faster-whisper-small.combined_summary` |
+| 6 | Corridas repetidas que no aparecían | — | Están en `main` desde el PR de release que sigue al #130: cada prueba en `tests/<tipo>/corridas/<ID>/corrida-NN/`, con el índice en `docs/evidence/README.md`. Son las que cita el artículo | https://github.com/RolloGordo/proctoring/blob/main/docs/evidence/README.md |
+| 7 | Licencias | sin licencia | Código **MIT** (`LICENSE`); datos y documentación **CC BY 4.0** (`LICENSE-DATA.md`) | https://github.com/RolloGordo/proctoring/blob/main/LICENSE |
+| 8 | Revisión antes de hacer público el repositorio | — | Capturas revisadas una por una (ninguna con personas reales ni claves de producción); la IP del servidor ya no está en código ni logs; origen de los 138 audios documentado | https://github.com/RolloGordo/proctoring/blob/main/docs/entregables/revision-publicacion.md |
+| 9 | Evidencia de eficacia de detección | — | *(ver la fila que se añada al cerrar esta observación)* | — |
+
+---
+
 ## Informe Técnico
 
 - Subir el Word actualizado: `informe-seccion5-resultados.docx` (sección 5, Resultados), que ya no lleva

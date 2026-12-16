@@ -8,7 +8,7 @@ terminar el corte. La web sigue en Vercel y los datos en Supabase Cloud.
 |---|---|
 | Plan | Contabo Cloud VPS 6: 6 vCPU, 12 GB, 200 GB SSD, EE. UU. Este. Mes a mes |
 | Sistema | Ubuntu 24.04, Docker 28 en Swarm, Dokploy v0.31 (Traefik en 80/443) |
-| API | `https://api.proctoring-upao.app` (alias `api.86-48-18-81.sslip.io`) — 3 réplicas, 1 CPU y 768 MB cada una |
+| API | `https://api.proctoring-upao.app` (alias `api.<ip-con-guiones>.sslip.io`) — 3 réplicas, 1 CPU y 768 MB cada una |
 | Worker de IA | 2 réplicas, 2 CPU y 2 GB cada una. Whisper `small`, similitud ONNX int8, motor facial OpenCV |
 | Redis | 1 instancia interna, con contraseña. Cola de trabajos y límite de peticiones compartido |
 
@@ -28,7 +28,7 @@ si la nueva falla se vuelve atrás sola.
   Swarm están cerrados.
 - **El panel de Dokploy (3000) no se abre a internet.** Docker se salta `ufw`, así que lo cierra una
   regla en la cadena `DOCKER-USER` (`proctoring-firewall.service`). Se entra por túnel:
-  `ssh -L 3000:localhost:3000 ubuntu@86.48.18.81` y luego `http://localhost:3000`.
+  `ssh -L 3000:localhost:3000 ubuntu@<IP del VPS>` y luego `http://localhost:3000`.
 - HTTPS con Let's Encrypt, HTTP redirige a HTTPS, TLS 1.1 rechazado. Traefik añade HSTS,
   `X-Content-Type-Options`, `X-Frame-Options` y quita la cabecera `Server`.
 - Traefik pasa la IP real del cliente y la API solo se la cree a él (`TRUSTED_PROXIES`), así que el

@@ -23,7 +23,7 @@ navegador ──► Traefik (HTTPS, Let's Encrypt, HSTS) ──► web × 2 (ngi
 ## Pasos
 
 1. Servicio `web` en Dokploy (lo crea `~/provisionar.py`), dominio de prueba
-   `web.86-48-18-81.sslip.io` (puerto 80, HTTPS con Let's Encrypt).
+   `web.<ip-con-guiones>.sslip.io` (puerto 80, HTTPS con Let's Encrypt).
 2. Añadir ese origen a `CORS_ORIGINS` de la API.
 3. Probar el flujo entero en el dominio nuevo: inicio de sesión, crear examen, rendir desde la app
    de escritorio y ver la actividad. Comprobar en la consola `crossOriginIsolated === true`.
@@ -45,7 +45,7 @@ Registrado en **Name.com** con la oferta del GitHub Student Developer Pack: grat
 | Web (docente y examen) | `https://proctoring-upao.app` |
 | API | `https://api.proctoring-upao.app` |
 
-Los dominios `web.86-48-18-81.sslip.io` y `api.86-48-18-81.sslip.io` siguen respondiendo como
+Los dominios `web.<ip-con-guiones>.sslip.io` y `api.<ip-con-guiones>.sslip.io` siguen respondiendo como
 alias para los instaladores ya repartidos; se retiran cuando todos tengan el instalador nuevo.
 
 **Por qué `.app`:** está en la lista de precarga HSTS de los navegadores, así que ninguno lo abre por
@@ -59,8 +59,8 @@ activados. Si se pierde el control del DNS, se pierde el sitio: la cuenta es sol
 
 | Tipo | Nombre | Valor |
 |---|---|---|
-| A | `@` | `86.48.18.81` |
-| A | `api` | `86.48.18.81` |
+| A | `@` | `<IP del VPS>` |
+| A | `api` | `<IP del VPS>` |
 
 El panel de Name.com no ofrece registros CAA; no son imprescindibles. Traefik pide el certificado de
 Let's Encrypt la primera vez que alguien entra.
@@ -86,7 +86,7 @@ vez**, con la misma web y la misma API:
 - **La app de escritorio desde la 1.1.4** abre `proctoring-upao.me`.
 - **`.me` no está en la precarga HSTS**: la primera visita por HTTP la redirige Traefik a HTTPS, y
   desde ahí la cabecera HSTS (un año) obliga al navegador a no volver a HTTP.
-- DNS: los mismos dos registros A (`@` y `api` → `86.48.18.81`). No pulsar «Setup GitHub Pages» en
+- DNS: los mismos dos registros A (`@` y `api` → `<IP del VPS>`). No pulsar «Setup GitHub Pages» en
   Namecheap: apunta el dominio a GitHub.
 
 ## Endurecimiento tras la migración (18/11/2026)

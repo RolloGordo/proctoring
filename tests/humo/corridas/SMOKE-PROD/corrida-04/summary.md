@@ -8,6 +8,9 @@
 
 
 
+
+
+
 ## Cómo se reproduce
 
 ```bash
@@ -38,25 +41,25 @@ Requiere: acceso a internet (producción, solo lectura).
 |---|---|---|---|---|
 | HU-01 | `test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me]` | Web | passed | Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s. |
 | HU-01 | `test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app]` | Web | passed | Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s. |
-| HU-01 | `test_hu01_web_responde[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]` | Web | passed | Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s. |
+| HU-01 | `test_hu01_web_responde[[alias del VPS]-[alias del VPS]]` | Web | passed | Cada dominio sirve la web (200, HTML de la aplicación) en menos de 3 s. |
 | HU-02 | `test_hu02_assets[proctoring-upao.me-api.proctoring-upao.me]` | Web | passed | Los JS y CSS del índice cargan con su tipo MIME correcto y caché larga. |
 | HU-02 | `test_hu02_assets[proctoring-upao.app-api.proctoring-upao.app]` | Web | passed | Los JS y CSS del índice cargan con su tipo MIME correcto y caché larga. |
 | HU-03 | `test_hu03_ruta_spa[proctoring-upao.me-api.proctoring-upao.me]` | Web | passed | Una ruta interna (/login) devuelve la aplicación, y un archivo oculto (/.env) devuelve 404. |
 | HU-03 | `test_hu03_ruta_spa[proctoring-upao.app-api.proctoring-upao.app]` | Web | passed | Una ruta interna (/login) devuelve la aplicación, y un archivo oculto (/.env) devuelve 404. |
 | HU-04 | `test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me]` | API | passed | /health responde ok, en producción y con la autenticación activada. |
 | HU-04 | `test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app]` | API | passed | /health responde ok, en producción y con la autenticación activada. |
-| HU-04 | `test_hu04_api_salud[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]` | API | passed | /health responde ok, en producción y con la autenticación activada. |
+| HU-04 | `test_hu04_api_salud[[alias del VPS]-[alias del VPS]]` | API | passed | /health responde ok, en producción y con la autenticación activada. |
 | HU-05 | `test_hu05_cors[proctoring-upao.me-api.proctoring-upao.me]` | API | passed | El preflight de CORS autoriza a la web de su dominio. |
 | HU-05 | `test_hu05_cors[proctoring-upao.app-api.proctoring-upao.app]` | API | passed | El preflight de CORS autoriza a la web de su dominio. |
-| HU-05 | `test_hu05_cors[web.86-48-18-81.sslip.io-api.86-48-18-81.sslip.io]` | API | passed | El preflight de CORS autoriza a la web de su dominio. |
+| HU-05 | `test_hu05_cors[[alias del VPS]-[alias del VPS]]` | API | passed | El preflight de CORS autoriza a la web de su dominio. |
 | HU-06 | `test_hu06_protegido_sin_token[proctoring-upao.me-api.proctoring-upao.me]` | API | passed | Un endpoint protegido sin token responde 401 (la autenticación está puesta). |
 | HU-06 | `test_hu06_protegido_sin_token[proctoring-upao.app-api.proctoring-upao.app]` | API | passed | Un endpoint protegido sin token responde 401 (la autenticación está puesta). |
 | HU-07 | `test_hu07_certificado[proctoring-upao.me]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
 | HU-07 | `test_hu07_certificado[api.proctoring-upao.me]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
 | HU-07 | `test_hu07_certificado[proctoring-upao.app]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
 | HU-07 | `test_hu07_certificado[api.proctoring-upao.app]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
-| HU-07 | `test_hu07_certificado[web.86-48-18-81.sslip.io]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
-| HU-07 | `test_hu07_certificado[api.86-48-18-81.sslip.io]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
+| HU-07 | `test_hu07_certificado[[alias del VPS]]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
+| HU-07 | `test_hu07_certificado[[alias del VPS]]` | TLS | passed | El certificado es válido para el dominio y le quedan más de 14 días. |
 | HU-08 | `test_hu08_http_a_https_y_hsts[proctoring-upao.me-api.proctoring-upao.me]` | TLS | passed | HTTP redirige a HTTPS y la respuesta trae HSTS de un año y nosniff. |
 | HU-08 | `test_hu08_http_a_https_y_hsts[proctoring-upao.app-api.proctoring-upao.app]` | TLS | passed | HTTP redirige a HTTPS y la respuesta trae HSTS de un año y nosniff. |
 | HU-09 | `test_hu09_supabase_auth` | Supabase | passed | Auth responde (el proyecto no está pausado). |

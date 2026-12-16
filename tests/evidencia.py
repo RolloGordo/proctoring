@@ -358,11 +358,24 @@ def anonimizar_todo() -> None:
                 _anonimizar(sub)
 
 
+def _ip_vps() -> str:
+    """La IP del servidor, sacada del DNS del dominio para no escribirla en el repo."""
+    import socket
+
+    try:
+        return os.environ.get("PROCTORING_VPS_IP") or socket.gethostbyname("proctoring-upao.me")
+    except OSError:
+        return ""
+
+
+_IP_VPS = _ip_vps()
+
+
 def _anonimizar(carpeta: Path) -> None:
     """Cambia la ruta del equipo por `$REPO` en lo que escribieron las herramientas."""
     variantes = {str(RAIZ), RAIZ.as_posix(), str(RAIZ).replace("\\", "\\\\")}
     for ruta in carpeta.iterdir():
-        if ruta.suffix not in (".txt", ".xml", ".json", ".csv", ".html"):
+        if ruta.suffix not in (".txt", ".xml", ".json", ".csv", ".html", ".md"):
             continue
         texto = ruta.read_text(encoding="utf-8", errors="replace")
         nuevo = texto
@@ -373,6 +386,10 @@ def _anonimizar(carpeta: Path) -> None:
         # Ningún token en la evidencia, ni siquiera la clave pública (anon): un fallo puede imprimir cabeceras.
         nuevo = re.sub(r"eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", "[jwt omitido]", nuevo)
         nuevo = re.sub(r"sb_(secret|publishable)_[A-Za-z0-9_-]{8,}", "[clave omitida]", nuevo)
+        # Ni la IP del servidor ni sus alias (sslip.io la lleva en el nombre): la evidencia nombra el dominio.
+        nuevo = re.sub(r"(?:web|api)\.\d{1,3}-\d{1,3}-\d{1,3}-\d{1,3}\.sslip\.io", "[alias del VPS]", nuevo)
+        if _IP_VPS:
+            nuevo = nuevo.replace(_IP_VPS, "[IP del VPS]")
         if nuevo != texto:
             ruta.write_text(nuevo, encoding="utf-8")
 

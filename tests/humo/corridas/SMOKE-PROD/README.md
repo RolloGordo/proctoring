@@ -16,7 +16,7 @@
 
 ## Resultado consolidado
 
-Sobre las **4 corridas válidas**: **29 de 33 casos no fallaron en ninguna corrida**.
+Sobre las **4 corridas válidas**: **28 de 32 casos no fallaron en ninguna corrida**.
 
 Resultado distinto entre corridas (inestables):
 
