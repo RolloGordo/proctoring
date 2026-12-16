@@ -1,0 +1,136 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- $HOME/.cache/uv/builds-v0/.tmpI9wgMG/bin/python
+rootdir: $REPO/tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 15 items
+
+e2e/test_e2e_web.py::test_e2e01_docente_inicia_sesion PASSED             [  6%]
+e2e/test_e2e_web.py::test_e2e02_docente_crea_examen PASSED               [ 13%]
+e2e/test_e2e_web.py::test_e2e03_docente_agrega_preguntas FAILED          [ 20%]
+e2e/test_e2e_web.py::test_e2e03b_resumen_se_actualiza FAILED             [ 26%]
+e2e/test_e2e_web.py::test_e2e04_estudiante_entra_con_codigo PASSED       [ 33%]
+e2e/test_e2e_web.py::test_e2e05_consentimiento PASSED                    [ 40%]
+e2e/test_e2e_web.py::test_e2e06_docente_admite_en_vivo PASSED            [ 46%]
+e2e/test_e2e_web.py::test_e2e07_rinde_y_guarda PASSED                    [ 53%]
+e2e/test_e2e_web.py::test_e2e08_sin_rostro_genera_senal PASSED           [ 60%]
+e2e/test_e2e_web.py::test_e2e09_docente_ve_alertas PASSED                [ 66%]
+e2e/test_e2e_web.py::test_e2e10_entrega PASSED                           [ 73%]
+e2e/test_e2e_web.py::test_e2e11_docente_revisa_y_decide PASSED           [ 80%]
+e2e/test_e2e_web.py::test_e2e12_estudiante_no_entra_al_panel_docente PASSED [ 86%]
+e2e/test_e2e_web.py::test_e2e13_tema_oscuro_persiste PASSED              [ 93%]
+e2e/test_e2e_web.py::test_e2e14_cerrar_sesion PASSED                     [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_e2e03_docente_agrega_preguntas ______________________
+
+docente_pg = <Page url='http://localhost:5173/sesiones/3bb1b23f-7643-47f4-8cca-b5208536b375/editar'>
+record_property = <function record_property.<locals>.append_property at 0x76d6ea1976a0>
+
+    def test_e2e03_docente_agrega_preguntas(docente_pg: Page, record_property: Any) -> None:
+        """E2E-03 | Gestión de exámenes | El docente escribe dos preguntas de opción múltiple en el editor y quedan guardadas."""
+        p = docente_pg
+        preguntas = [
+            ("¿Qué capa de la arquitectura hexagonal no importa frameworks?", ["Dominio", "Adaptadores"]),
+            ("¿Qué servicio desacopla el análisis de audio de la API?", ["Redis", "Vercel"]),
+        ]
+        for enunciado, (correcta, otra) in preguntas:
+            p.get_by_role("textbox", name="Enunciado", exact=True).fill(enunciado)
+            p.get_by_role("textbox", name="Opción 1", exact=True).fill(correcta)
+            p.get_by_role("textbox", name="Opción 2", exact=True).fill(otra)
+            p.get_by_role("button", name="Añadir pregunta").click()
+            expect(p.get_by_text(enunciado).first).to_be_visible()
+            # El formulario se vacía cuando el servidor confirma: hasta entonces no se escribe la siguiente.
+            expect(p.get_by_role("textbox", name="Enunciado", exact=True)).to_have_value("")
+>       expect(p.get_by_text(re.compile(r"^2 preguntas"))).to_be_visible()
+E       AssertionError: Locator expected to be visible
+E       Actual value: None
+E       Error: strict mode violation: get_by_text(re.compile(r"^2 preguntas")) resolved to 2 elements:
+E           1) <p class="subtitulo">2 preguntas · 2 puntos en total</p> aka get_by_text("preguntas · 2 puntos en total")
+E           2) <p aria-live="polite" class="preguntas-conteo">2 preguntas</p> aka get_by_text("2 preguntas", exact=True)
+E        
+E       Call log:
+E         - Expect "to_be_visible" get_by_text(re.compile(r"^2 preguntas")) with timeout 5000ms
+E         - waiting for get_by_text(re.compile(r"^2 preguntas"))
+
+e2e/test_e2e_web.py:148: AssertionError
+_______________________ test_e2e03b_resumen_se_actualiza _______________________
+
+docente_pg = <Page url='http://localhost:5173/sesiones/3bb1b23f-7643-47f4-8cca-b5208536b375/editar'>
+record_property = <function record_property.<locals>.append_property at 0x76d6ea1c0ae0>
+
+    def test_e2e03b_resumen_se_actualiza(docente_pg: Page, record_property: Any) -> None:
+        """E2E-03b | Gestión de exámenes | Al añadir preguntas a mano, el resumen «N preguntas en el examen · puntos» se actualiza sin recargar la página."""
+>       assert estado["resumen_sin_recargar"] == "2 preguntas en el examen", (
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"Tras añadir 2 preguntas el resumen decía «{estado['resumen_sin_recargar']}» hasta recargar"
+        )
+E       KeyError: 'resumen_sin_recargar'
+
+e2e/test_e2e_web.py:161: KeyError
+=============================== warnings summary ===============================
+e2e/test_e2e_web.py::test_e2e01_docente_inicia_sesion
+  e2e/test_e2e_web.py:104: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e01_docente_inicia_sesion(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e02_docente_crea_examen
+  e2e/test_e2e_web.py:113: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e02_docente_crea_examen(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e03_docente_agrega_preguntas
+  e2e/test_e2e_web.py:133: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e03_docente_agrega_preguntas(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e03b_resumen_se_actualiza
+  e2e/test_e2e_web.py:159: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e03b_resumen_se_actualiza(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e04_estudiante_entra_con_codigo
+  e2e/test_e2e_web.py:169: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e04_estudiante_entra_con_codigo(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e05_consentimiento
+  e2e/test_e2e_web.py:183: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e05_consentimiento(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e06_docente_admite_en_vivo
+  e2e/test_e2e_web.py:196: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e06_docente_admite_en_vivo(docente_pg: Page, alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e07_rinde_y_guarda
+  e2e/test_e2e_web.py:211: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e07_rinde_y_guarda(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e08_sin_rostro_genera_senal
+  e2e/test_e2e_web.py:243: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e08_sin_rostro_genera_senal(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e09_docente_ve_alertas
+  e2e/test_e2e_web.py:266: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e09_docente_ve_alertas(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e10_entrega
+  e2e/test_e2e_web.py:275: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e10_entrega(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e11_docente_revisa_y_decide
+  e2e/test_e2e_web.py:294: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e11_docente_revisa_y_decide(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e12_estudiante_no_entra_al_panel_docente
+  e2e/test_e2e_web.py:315: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e12_estudiante_no_entra_al_panel_docente(alumno_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e13_tema_oscuro_persiste
+  e2e/test_e2e_web.py:324: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e13_tema_oscuro_persiste(docente_pg: Page, record_property: Any) -> None:
+
+e2e/test_e2e_web.py::test_e2e14_cerrar_sesion
+  e2e/test_e2e_web.py:335: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_e2e14_cerrar_sesion(docente_pg: Page, record_property: Any) -> None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: $REPO/tests/e2e/corridas/E2E-WEB/corrida-04/junit.xml -
+=========================== short test summary info ============================
+FAILED e2e/test_e2e_web.py::test_e2e03_docente_agrega_preguntas - AssertionEr...
+FAILED e2e/test_e2e_web.py::test_e2e03b_resumen_se_actualiza - KeyError: 'res...
+================== 2 failed, 13 passed, 15 warnings in 39.03s ==================

@@ -1,0 +1,1 @@
+No se ejecutó ningún caso: «--with playwright» trajo una versión nueva de Playwright cuyo Chromium no estaba instalado en el VPS. Se instaló (playwright install chromium) y se repitió.

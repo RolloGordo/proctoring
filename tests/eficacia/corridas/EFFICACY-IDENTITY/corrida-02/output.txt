@@ -1,0 +1,25 @@
+[ WARN:0@35.114] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+[ WARN:0@35.189] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+{
+  "datos": "LFW vista 2 (10 folds), 6 000 pares; scikit-learn fetch_lfw_pairs(color=True, resize=1.0, slice_=None)",
+  "motor": "opencv/yunet-2023mar+sface-2021dec-int8-cpu",
+  "umbral_coseno": 0.363,
+  "pares": 6000,
+  "misma_persona": {
+    "coincide": 2264,
+    "no_coincide": 42,
+    "no_concluyente": 694
+  },
+  "distinta_persona": {
+    "coincide": 1,
+    "no_coincide": 2337,
+    "no_concluyente": 662
+  },
+  "accuracy_decididos": 0.9907,
+  "accuracy_con_no_concluyentes_como_error": 0.7668,
+  "tasa_falsa_aceptacion": 0.0004,
+  "fpr_alerta_no_coincide": 0.0182,
+  "no_concluyentes": 1356,
+  "segundos": 239.0,
+  "ms_por_par": 39.8
+}

@@ -1,0 +1,1030 @@
+{
+  "electron": "44.10.2",
+  "plataforma": "win32 10.0.26300",
+  "eventos_antes_de_empezar": [
+    {
+      "t": 1797408766305,
+      "tipo": "suspicious_process",
+      "duracion_ms": 0,
+      "detalle": "anydesk"
+    },
+    {
+      "t": 1797408766305,
+      "tipo": "suspicious_process",
+      "duracion_ms": 0,
+      "detalle": "discord"
+    }
+  ],
+  "ensayos": [
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        322
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1011
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3018
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        322
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1014
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3016
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8012
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        322
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1023
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8022
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        321
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1023
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3018
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        319
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3019
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8014
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        323
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3022
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8017
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        321
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1015
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3022
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8014
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 300 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 300,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        320
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 300 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 1000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 1000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        1012
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 1000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 3000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 3000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        3010
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 3000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "foco",
+      "caso": "otra ventana toma el foco 8000 ms",
+      "positivo": true,
+      "evaluable": true,
+      "duracion_real_ms": 8000,
+      "detectado": true,
+      "eventos": 1,
+      "duracion_medida_ms": [
+        8020
+      ]
+    },
+    {
+      "modulo": "foco",
+      "caso": "trabajo dentro de la ventana 8000 ms",
+      "positivo": false,
+      "evaluable": true,
+      "duracion_real_ms": 0,
+      "detectado": false,
+      "eventos": 0,
+      "duracion_medida_ms": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Zoom.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "zoom"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "AnyDesk.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "TeamViewer.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "teamviewer"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "obs64.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "obs64"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "obs32.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "obs32"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Discord.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Teams.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "teams"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "ms-teams.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "ms-teams"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Skype.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "skype"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "WhatsApp.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "whatsapp"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "vmware.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "vmware"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "vmware-vmx.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "vmware-vmx"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "VirtualBoxVM.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "virtualboxvm"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "VBoxService.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "vboxservice"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "CptHost.exe",
+      "positivo": true,
+      "detectado": true,
+      "eventos": 1,
+      "detalle": [
+        "cpthost"
+      ]
+    },
+    {
+      "modulo": "procesos",
+      "caso": "CiscoCollabHost.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "TeamViewer_Service.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "VBoxSVC.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "WhatsApp.Root.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "RustDesk.exe",
+      "positivo": true,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "notepad.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Code.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "vlc.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "calc.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "zoomit.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Obsidian.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "teamsbackup.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "meeting-notes.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "discordbot.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "skypehost2.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "virtualbox-docs.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "obsmerge.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "anydeskinstaller.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "Explorer2.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    },
+    {
+      "modulo": "procesos",
+      "caso": "python3.exe",
+      "positivo": false,
+      "detectado": false,
+      "eventos": 0,
+      "detalle": []
+    }
+  ]
+}

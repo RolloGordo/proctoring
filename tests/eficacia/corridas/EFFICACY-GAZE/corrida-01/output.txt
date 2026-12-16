@@ -1,0 +1,76 @@
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000017E797BAF80, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000017ED6F2D8B0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0000017E79D1FE20, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0000017E797BAF80, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0000017ED6F2D8B0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0000017E79D1FE20, name=CpuAccelerator
+{
+  "datos": "Pointing'04 Head Pose (copia HF StevenLe456/head-pose, archivo 1 de 3)",
+  "modelo": "face_landmarker.task de la web (MediaPipe para Python)",
+  "regla": "vision-core.ts: |yaw| > 25° o reglaOjos con LIMITES_OJOS_POR_DEFECTO (sin calibrar)",
+  "fotos": 4650,
+  "sin_rostro_detectado": 728,
+  "sin_rostro_por_pose": {
+    "pan -45": 1,
+    "pan -60": 13,
+    "pan -75": 85,
+    "pan -90": 149,
+    "pan 0": 52,
+    "pan 30": 5,
+    "pan 45": 23,
+    "pan 60": 72,
+    "pan 75": 136,
+    "pan 90": 192
+  },
+  "regla_completa": {
+    "n": 3922,
+    "vp": 2527,
+    "fn": 945,
+    "fp": 17,
+    "vn": 433,
+    "accuracy": 0.7547,
+    "fpr": 0.0378,
+    "sensibilidad": 0.7278
+  },
+  "solo_giro_de_cabeza": {
+    "n": 3922,
+    "vp": 2221,
+    "fn": 1251,
+    "fp": 5,
+    "vn": 445,
+    "accuracy": 0.6798,
+    "fpr": 0.0111,
+    "sensibilidad": 0.6397
+  },
+  "solo_giro_horizontal_tilt_0": {
+    "n": 581,
+    "vp": 351,
+    "fn": 80,
+    "fp": 1,
+    "vn": 149,
+    "accuracy": 0.8606,
+    "fpr": 0.0067,
+    "sensibilidad": 0.8144
+  },
+  "todas_contando_sin_rostro_como_no_detectado": {
+    "n": 4650,
+    "vp": 2527,
+    "fn": 1673,
+    "fp": 17,
+    "vn": 433,
+    "accuracy": 0.6366,
+    "fpr": 0.0378,
+    "sensibilidad": 0.6017
+  },
+  "segundos": 59.1
+}

@@ -1,0 +1,22 @@
+{
+  "id": "UNIT-API",
+  "tipo": "Unitarias",
+  "comando": "uv run pytest -v -p no:cacheprovider --junitxml=../../tests/unitarias/corridas/UNIT-API/corrida-03/junit.xml",
+  "cwd": "services/api",
+  "requiere": "ninguno",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:04:42Z",
+  "duracion_s": 42.1,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {
+    "total": 1189,
+    "pasan": 1182,
+    "fallan": 0,
+    "errores": 0,
+    "omitidas": 7,
+    "segundos": 33.13
+  }
+}

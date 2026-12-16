@@ -1,0 +1,613 @@
+t,contenedor,grupo,cpu_pct,mem_mib
+3.7,carga-ia-2,worker IA,25.86,666.5
+3.7,carga-ia-1,worker IA,0.03,654.0
+3.7,carga-lb-1,balanceador,3.55,15.2
+3.7,carga-api-2,api (réplicas),57.87,102.8
+3.7,carga-api-1,api (réplicas),54.7,109.0
+3.7,carga-redis-1,redis,6.92,7.5
+3.7,supabase_db_proctoring,postgres,71.73,184.0
+3.7,supabase_storage_proctoring,storage,67.92,86.2
+3.7,supabase_rest_proctoring,postgrest,29.2,56.8
+3.7,supabase_realtime_proctoring,realtime,3.09,210.5
+3.7,supabase_auth_proctoring,auth,0.44,14.8
+3.7,supabase_kong_proctoring,kong,18.38,185.3
+3.7,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+3.7,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.33,68.9
+3.7,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.25,71.3
+3.7,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+3.7,dokploy-traefik,prod: traefik,0.12,42.0
+8.6,carga-ia-2,worker IA,0.02,666.5
+8.6,carga-ia-1,worker IA,13.98,655.8
+8.6,carga-lb-1,balanceador,1.15,15.2
+8.6,carga-api-2,api (réplicas),4.15,103.7
+8.6,carga-api-1,api (réplicas),0.41,109.9
+8.6,carga-redis-1,redis,1.37,7.5
+8.6,supabase_db_proctoring,postgres,1.99,188.8
+8.6,supabase_storage_proctoring,storage,0.07,87.6
+8.6,supabase_rest_proctoring,postgrest,4.04,56.7
+8.6,supabase_realtime_proctoring,realtime,2.15,210.5
+8.6,supabase_auth_proctoring,auth,0.0,14.8
+8.6,supabase_kong_proctoring,kong,1.88,184.9
+8.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+8.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.76,68.9
+8.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,52.69,71.3
+8.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+8.6,dokploy-traefik,prod: traefik,0.2,42.0
+12.6,carga-ia-2,worker IA,0.04,666.5
+12.6,carga-ia-1,worker IA,0.02,655.8
+12.6,carga-lb-1,balanceador,0.88,15.2
+12.6,carga-api-2,api (réplicas),3.74,103.7
+12.6,carga-api-1,api (réplicas),10.75,109.8
+12.6,carga-redis-1,redis,1.08,7.5
+12.6,supabase_db_proctoring,postgres,4.57,190.3
+12.6,supabase_storage_proctoring,storage,6.97,87.6
+12.6,supabase_rest_proctoring,postgrest,8.06,56.6
+12.6,supabase_realtime_proctoring,realtime,0.61,210.5
+12.6,supabase_auth_proctoring,auth,8.36,14.8
+12.6,supabase_kong_proctoring,kong,24.65,184.9
+12.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+12.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.52,68.9
+12.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.7,71.3
+12.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+12.6,dokploy-traefik,prod: traefik,3.84,42.0
+17.6,carga-ia-2,worker IA,0.04,666.5
+17.6,carga-ia-1,worker IA,0.03,655.8
+17.6,carga-lb-1,balanceador,0.63,15.2
+17.6,carga-api-2,api (réplicas),1.61,103.5
+17.6,carga-api-1,api (réplicas),2.81,109.7
+17.6,carga-redis-1,redis,1.0,7.5
+17.6,supabase_db_proctoring,postgres,1.59,192.3
+17.6,supabase_storage_proctoring,storage,0.11,87.7
+17.6,supabase_rest_proctoring,postgrest,2.9,56.7
+17.6,supabase_realtime_proctoring,realtime,0.81,210.5
+17.6,supabase_auth_proctoring,auth,0.05,14.8
+17.6,supabase_kong_proctoring,kong,1.1,184.9
+17.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+17.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.84,68.9
+17.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.46,71.3
+17.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+17.6,dokploy-traefik,prod: traefik,0.0,42.0
+22.6,carga-ia-2,worker IA,210.01,787.0
+22.6,carga-ia-1,worker IA,0.03,655.8
+22.6,carga-lb-1,balanceador,1.02,15.2
+22.6,carga-api-2,api (réplicas),10.85,103.5
+22.6,carga-api-1,api (réplicas),10.0,109.7
+22.6,carga-redis-1,redis,1.18,7.5
+22.6,supabase_db_proctoring,postgres,7.85,194.4
+22.6,supabase_storage_proctoring,storage,6.41,88.6
+22.6,supabase_rest_proctoring,postgrest,12.13,56.7
+22.6,supabase_realtime_proctoring,realtime,0.54,210.5
+22.6,supabase_auth_proctoring,auth,4.93,14.8
+22.6,supabase_kong_proctoring,kong,24.99,184.9
+22.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,4.54,6.1
+22.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.43,68.9
+22.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.28,71.3
+22.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+22.6,dokploy-traefik,prod: traefik,0.0,40.4
+28.0,carga-ia-2,worker IA,222.89,666.6
+28.0,carga-ia-1,worker IA,0.42,655.8
+28.0,carga-lb-1,balanceador,1.7,15.2
+28.0,carga-api-2,api (réplicas),19.45,103.5
+28.0,carga-api-1,api (réplicas),18.42,109.7
+28.0,carga-redis-1,redis,2.13,7.5
+28.0,supabase_db_proctoring,postgres,20.41,195.9
+28.0,supabase_storage_proctoring,storage,0.12,88.6
+28.0,supabase_rest_proctoring,postgrest,23.03,56.7
+28.0,supabase_realtime_proctoring,realtime,0.85,210.8
+28.0,supabase_auth_proctoring,auth,0.1,14.8
+28.0,supabase_kong_proctoring,kong,12.18,184.9
+28.0,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+28.0,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.72,68.9
+28.0,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,3.2,71.3
+28.0,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+28.0,dokploy-traefik,prod: traefik,0.75,40.4
+33.3,carga-ia-2,worker IA,0.04,595.9
+33.3,carga-ia-1,worker IA,19.54,656.1
+33.3,carga-lb-1,balanceador,1.93,15.2
+33.3,carga-api-2,api (réplicas),11.66,103.5
+33.3,carga-api-1,api (réplicas),16.96,109.7
+33.3,carga-redis-1,redis,2.9,7.5
+33.3,supabase_db_proctoring,postgres,27.13,197.5
+33.3,supabase_storage_proctoring,storage,26.52,89.8
+33.3,supabase_rest_proctoring,postgrest,13.82,56.7
+33.3,supabase_realtime_proctoring,realtime,4.48,210.8
+33.3,supabase_auth_proctoring,auth,0.0,14.8
+33.3,supabase_kong_proctoring,kong,30.2,184.9
+33.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+33.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.58,68.9
+33.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,2.19,71.3
+33.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+33.3,dokploy-traefik,prod: traefik,1.36,40.4
+38.7,carga-ia-2,worker IA,0.13,595.9
+38.7,carga-ia-1,worker IA,204.24,679.1
+38.7,carga-lb-1,balanceador,0.99,15.2
+38.7,carga-api-2,api (réplicas),14.62,103.7
+38.7,carga-api-1,api (réplicas),13.72,109.8
+38.7,carga-redis-1,redis,3.37,7.5
+38.7,supabase_db_proctoring,postgres,19.19,197.7
+38.7,supabase_storage_proctoring,storage,33.39,90.4
+38.7,supabase_rest_proctoring,postgrest,13.56,56.8
+38.7,supabase_realtime_proctoring,realtime,7.51,210.8
+38.7,supabase_auth_proctoring,auth,0.4,14.8
+38.7,supabase_kong_proctoring,kong,9.0,184.9
+38.7,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+38.7,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.61,68.9
+38.7,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,1.4,71.3
+38.7,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+38.7,dokploy-traefik,prod: traefik,0.93,40.4
+43.7,carga-ia-2,worker IA,0.03,596.0
+43.7,carga-ia-1,worker IA,0.24,655.8
+43.7,carga-lb-1,balanceador,4.28,15.2
+43.7,carga-api-2,api (réplicas),9.25,103.7
+43.7,carga-api-1,api (réplicas),10.99,109.9
+43.7,carga-redis-1,redis,1.58,7.5
+43.7,supabase_db_proctoring,postgres,20.14,198.3
+43.7,supabase_storage_proctoring,storage,0.1,90.5
+43.7,supabase_rest_proctoring,postgrest,9.5,57.0
+43.7,supabase_realtime_proctoring,realtime,2.86,210.8
+43.7,supabase_auth_proctoring,auth,0.38,14.8
+43.7,supabase_kong_proctoring,kong,16.04,184.9
+43.7,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+43.7,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,1.79,68.9
+43.7,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.49,71.3
+43.7,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+43.7,dokploy-traefik,prod: traefik,1.68,40.4
+49.9,carga-ia-2,worker IA,181.48,593.6
+49.9,carga-ia-1,worker IA,0.05,655.8
+49.9,carga-lb-1,balanceador,1.53,15.2
+49.9,carga-api-2,api (réplicas),35.46,103.8
+49.9,carga-api-1,api (réplicas),15.84,110.0
+49.9,carga-redis-1,redis,1.05,7.5
+49.9,supabase_db_proctoring,postgres,12.91,199.1
+49.9,supabase_storage_proctoring,storage,0.05,90.9
+49.9,supabase_rest_proctoring,postgrest,17.73,56.9
+49.9,supabase_realtime_proctoring,realtime,18.38,210.8
+49.9,supabase_auth_proctoring,auth,0.0,14.8
+49.9,supabase_kong_proctoring,kong,11.93,184.9
+49.9,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+49.9,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.43,68.9
+49.9,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,2.14,71.3
+49.9,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.06,8.2
+49.9,dokploy-traefik,prod: traefik,0.0,40.4
+55.4,carga-ia-2,worker IA,238.56,622.5
+55.4,carga-ia-1,worker IA,1.96,655.8
+55.4,carga-lb-1,balanceador,0.4,15.2
+55.4,carga-api-2,api (réplicas),14.44,104.1
+55.4,carga-api-1,api (réplicas),11.66,110.1
+55.4,carga-redis-1,redis,1.57,7.5
+55.4,supabase_db_proctoring,postgres,10.7,200.1
+55.4,supabase_storage_proctoring,storage,0.16,90.6
+55.4,supabase_rest_proctoring,postgrest,15.03,57.0
+55.4,supabase_realtime_proctoring,realtime,4.41,210.8
+55.4,supabase_auth_proctoring,auth,0.28,14.8
+55.4,supabase_kong_proctoring,kong,7.82,184.9
+55.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+55.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.49,68.9
+55.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.37,71.3
+55.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+55.4,dokploy-traefik,prod: traefik,0.04,40.4
+60.5,carga-ia-2,worker IA,10.74,668.7
+60.5,carga-ia-1,worker IA,198.72,655.8
+60.5,carga-lb-1,balanceador,0.74,15.2
+60.5,carga-api-2,api (réplicas),14.35,104.0
+60.5,carga-api-1,api (réplicas),6.77,110.0
+60.5,carga-redis-1,redis,2.01,7.6
+60.5,supabase_db_proctoring,postgres,10.81,200.8
+60.5,supabase_storage_proctoring,storage,0.02,90.7
+60.5,supabase_rest_proctoring,postgrest,14.46,57.2
+60.5,supabase_realtime_proctoring,realtime,1.85,210.8
+60.5,supabase_auth_proctoring,auth,0.54,14.8
+60.5,supabase_kong_proctoring,kong,6.96,184.8
+60.5,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+60.5,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.43,68.9
+60.5,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,2.04,71.3
+60.5,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+60.5,dokploy-traefik,prod: traefik,0.0,40.4
+65.6,carga-ia-2,worker IA,0.04,668.7
+65.6,carga-ia-1,worker IA,92.0,655.8
+65.6,carga-lb-1,balanceador,2.05,15.2
+65.6,carga-api-2,api (réplicas),18.78,104.3
+65.6,carga-api-1,api (réplicas),11.06,108.7
+65.6,carga-redis-1,redis,2.24,7.6
+65.6,supabase_db_proctoring,postgres,18.04,188.9
+65.6,supabase_storage_proctoring,storage,11.0,90.7
+65.6,supabase_rest_proctoring,postgrest,19.71,57.0
+65.6,supabase_realtime_proctoring,realtime,0.6,210.8
+65.6,supabase_auth_proctoring,auth,0.07,14.8
+65.6,supabase_kong_proctoring,kong,10.14,184.8
+65.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+65.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.75,68.9
+65.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.82,71.3
+65.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+65.6,dokploy-traefik,prod: traefik,0.0,40.4
+70.4,carga-ia-2,worker IA,160.57,771.9
+70.4,carga-ia-1,worker IA,0.03,655.8
+70.4,carga-lb-1,balanceador,0.63,15.2
+70.4,carga-api-2,api (réplicas),8.98,104.4
+70.4,carga-api-1,api (réplicas),8.07,108.8
+70.4,carga-redis-1,redis,0.93,7.6
+70.4,supabase_db_proctoring,postgres,6.31,191.9
+70.4,supabase_storage_proctoring,storage,2.55,90.9
+70.4,supabase_rest_proctoring,postgrest,8.12,57.3
+70.4,supabase_realtime_proctoring,realtime,1.22,210.8
+70.4,supabase_auth_proctoring,auth,0.03,14.8
+70.4,supabase_kong_proctoring,kong,4.69,184.8
+70.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+70.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.3,68.9
+70.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,58.32,71.3
+70.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+70.4,dokploy-traefik,prod: traefik,0.09,40.4
+75.5,carga-ia-2,worker IA,210.35,677.8
+75.5,carga-ia-1,worker IA,0.04,655.8
+75.5,carga-lb-1,balanceador,0.61,15.2
+75.5,carga-api-2,api (réplicas),7.0,104.4
+75.5,carga-api-1,api (réplicas),8.31,108.8
+75.5,carga-redis-1,redis,1.96,7.6
+75.5,supabase_db_proctoring,postgres,13.22,192.3
+75.5,supabase_storage_proctoring,storage,0.06,90.9
+75.5,supabase_rest_proctoring,postgrest,10.47,57.2
+75.5,supabase_realtime_proctoring,realtime,1.05,210.8
+75.5,supabase_auth_proctoring,auth,0.11,14.8
+75.5,supabase_kong_proctoring,kong,4.19,184.8
+75.5,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+75.5,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,1.49,68.9
+75.5,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.87,71.3
+75.5,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+75.5,dokploy-traefik,prod: traefik,0.12,40.4
+80.4,carga-ia-2,worker IA,0.02,561.0
+80.4,carga-ia-1,worker IA,0.1,655.7
+80.4,carga-lb-1,balanceador,0.86,15.2
+80.4,carga-api-2,api (réplicas),6.97,104.7
+80.4,carga-api-1,api (réplicas),8.57,108.7
+80.4,carga-redis-1,redis,1.05,7.8
+80.4,supabase_db_proctoring,postgres,5.12,192.6
+80.4,supabase_storage_proctoring,storage,0.02,90.9
+80.4,supabase_rest_proctoring,postgrest,7.94,57.2
+80.4,supabase_realtime_proctoring,realtime,0.85,210.8
+80.4,supabase_auth_proctoring,auth,0.05,14.8
+80.4,supabase_kong_proctoring,kong,2.88,184.8
+80.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+80.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.41,68.9
+80.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.41,71.3
+80.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,5.3,8.0
+80.4,dokploy-traefik,prod: traefik,0.1,40.4
+85.5,carga-ia-2,worker IA,0.03,561.0
+85.5,carga-ia-1,worker IA,199.89,656.0
+85.5,carga-lb-1,balanceador,0.2,15.2
+85.5,carga-api-2,api (réplicas),7.15,104.8
+85.5,carga-api-1,api (réplicas),4.49,108.8
+85.5,carga-redis-1,redis,2.53,7.5
+85.5,supabase_db_proctoring,postgres,11.47,193.0
+85.5,supabase_storage_proctoring,storage,0.0,91.6
+85.5,supabase_rest_proctoring,postgrest,4.39,57.4
+85.5,supabase_realtime_proctoring,realtime,0.9,210.8
+85.5,supabase_auth_proctoring,auth,0.06,14.8
+85.5,supabase_kong_proctoring,kong,1.82,184.8
+85.5,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+85.5,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,1.19,68.9
+85.5,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.58,71.3
+85.5,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+85.5,dokploy-traefik,prod: traefik,0.43,40.4
+90.4,carga-ia-2,worker IA,0.04,561.0
+90.4,carga-ia-1,worker IA,0.03,655.7
+90.4,carga-lb-1,balanceador,0.55,15.2
+90.4,carga-api-2,api (réplicas),4.2,104.9
+90.4,carga-api-1,api (réplicas),8.78,108.9
+90.4,carga-redis-1,redis,0.97,7.5
+90.4,supabase_db_proctoring,postgres,5.22,193.0
+90.4,supabase_storage_proctoring,storage,0.0,91.6
+90.4,supabase_rest_proctoring,postgrest,7.69,57.5
+90.4,supabase_realtime_proctoring,realtime,0.6,210.8
+90.4,supabase_auth_proctoring,auth,0.17,14.8
+90.4,supabase_kong_proctoring,kong,2.22,184.8
+90.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+90.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.3,68.9
+90.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.45,71.3
+90.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+90.4,dokploy-traefik,prod: traefik,0.0,40.4
+95.6,carga-ia-2,worker IA,204.95,583.0
+95.6,carga-ia-1,worker IA,0.06,655.7
+95.6,carga-lb-1,balanceador,1.07,15.2
+95.6,carga-api-2,api (réplicas),12.09,103.7
+95.6,carga-api-1,api (réplicas),8.01,108.9
+95.6,carga-redis-1,redis,2.07,7.5
+95.6,supabase_db_proctoring,postgres,22.52,193.0
+95.6,supabase_storage_proctoring,storage,11.95,91.3
+95.6,supabase_rest_proctoring,postgrest,7.99,57.4
+95.6,supabase_realtime_proctoring,realtime,1.19,210.8
+95.6,supabase_auth_proctoring,auth,0.05,14.8
+95.6,supabase_kong_proctoring,kong,26.48,184.8
+95.6,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+95.6,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.73,68.9
+95.6,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.6,71.3
+95.6,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+95.6,dokploy-traefik,prod: traefik,0.42,40.4
+100.8,carga-ia-2,worker IA,214.59,666.3
+100.8,carga-ia-1,worker IA,0.04,655.7
+100.8,carga-lb-1,balanceador,0.77,15.2
+100.8,carga-api-2,api (réplicas),5.37,104.0
+100.8,carga-api-1,api (réplicas),7.0,109.3
+100.8,carga-redis-1,redis,1.34,7.5
+100.8,supabase_db_proctoring,postgres,4.05,193.9
+100.8,supabase_storage_proctoring,storage,0.29,91.8
+100.8,supabase_rest_proctoring,postgrest,5.62,57.7
+100.8,supabase_realtime_proctoring,realtime,1.69,210.8
+100.8,supabase_auth_proctoring,auth,0.06,14.8
+100.8,supabase_kong_proctoring,kong,2.07,184.8
+100.8,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+100.8,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.38,68.9
+100.8,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,52.16,71.3
+100.8,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+100.8,dokploy-traefik,prod: traefik,0.2,40.4
+105.3,carga-ia-2,worker IA,0.04,595.9
+105.3,carga-ia-1,worker IA,13.76,655.8
+105.3,carga-lb-1,balanceador,0.76,15.2
+105.3,carga-api-2,api (réplicas),10.1,104.1
+105.3,carga-api-1,api (réplicas),12.64,109.5
+105.3,carga-redis-1,redis,1.49,7.5
+105.3,supabase_db_proctoring,postgres,15.98,193.9
+105.3,supabase_storage_proctoring,storage,7.41,91.8
+105.3,supabase_rest_proctoring,postgrest,8.92,57.4
+105.3,supabase_realtime_proctoring,realtime,3.01,210.8
+105.3,supabase_auth_proctoring,auth,0.04,14.8
+105.3,supabase_kong_proctoring,kong,27.0,184.8
+105.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+105.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.32,68.9
+105.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.51,71.3
+105.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+105.3,dokploy-traefik,prod: traefik,0.59,40.4
+110.7,carga-ia-2,worker IA,0.02,595.9
+110.7,carga-ia-1,worker IA,213.12,747.4
+110.7,carga-lb-1,balanceador,2.88,15.2
+110.7,carga-api-2,api (réplicas),17.52,104.1
+110.7,carga-api-1,api (réplicas),11.88,109.9
+110.7,carga-redis-1,redis,1.74,7.5
+110.7,supabase_db_proctoring,postgres,7.62,193.3
+110.7,supabase_storage_proctoring,storage,0.0,91.7
+110.7,supabase_rest_proctoring,postgrest,20.27,57.8
+110.7,supabase_realtime_proctoring,realtime,1.02,210.8
+110.7,supabase_auth_proctoring,auth,0.1,14.8
+110.7,supabase_kong_proctoring,kong,7.23,184.8
+110.7,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+110.7,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.38,68.9
+110.7,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.43,71.3
+110.7,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,15.9,8.0
+110.7,dokploy-traefik,prod: traefik,0.0,40.4
+116.2,carga-ia-2,worker IA,0.02,596.0
+116.2,carga-ia-1,worker IA,31.11,655.7
+116.2,carga-lb-1,balanceador,0.86,15.2
+116.2,carga-api-2,api (réplicas),14.11,104.2
+116.2,carga-api-1,api (réplicas),12.42,110.0
+116.2,carga-redis-1,redis,1.34,7.6
+116.2,supabase_db_proctoring,postgres,17.09,193.3
+116.2,supabase_storage_proctoring,storage,0.08,91.7
+116.2,supabase_rest_proctoring,postgrest,13.26,57.6
+116.2,supabase_realtime_proctoring,realtime,1.66,210.9
+116.2,supabase_auth_proctoring,auth,0.02,14.8
+116.2,supabase_kong_proctoring,kong,21.17,184.8
+116.2,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+116.2,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.42,68.9
+116.2,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.46,71.3
+116.2,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+116.2,dokploy-traefik,prod: traefik,0.22,40.4
+121.0,carga-ia-2,worker IA,199.6,706.9
+121.0,carga-ia-1,worker IA,0.04,655.7
+121.0,carga-lb-1,balanceador,0.38,15.2
+121.0,carga-api-2,api (réplicas),7.58,104.8
+121.0,carga-api-1,api (réplicas),5.87,110.1
+121.0,carga-redis-1,redis,1.97,7.6
+121.0,supabase_db_proctoring,postgres,6.91,194.6
+121.0,supabase_storage_proctoring,storage,0.09,91.8
+121.0,supabase_rest_proctoring,postgrest,10.56,57.6
+121.0,supabase_realtime_proctoring,realtime,2.79,210.9
+121.0,supabase_auth_proctoring,auth,0.0,13.9
+121.0,supabase_kong_proctoring,kong,4.84,184.8
+121.0,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+121.0,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.83,68.9
+121.0,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.95,71.3
+121.0,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+121.0,dokploy-traefik,prod: traefik,0.05,40.4
+126.2,carga-ia-2,worker IA,206.28,669.7
+126.2,carga-ia-1,worker IA,0.03,655.8
+126.2,carga-lb-1,balanceador,2.06,15.2
+126.2,carga-api-2,api (réplicas),13.74,104.9
+126.2,carga-api-1,api (réplicas),16.47,110.3
+126.2,carga-redis-1,redis,2.25,7.6
+126.2,supabase_db_proctoring,postgres,20.89,194.5
+126.2,supabase_storage_proctoring,storage,15.32,91.7
+126.2,supabase_rest_proctoring,postgrest,16.57,57.8
+126.2,supabase_realtime_proctoring,realtime,1.1,210.9
+126.2,supabase_auth_proctoring,auth,0.0,13.9
+126.2,supabase_kong_proctoring,kong,29.31,184.8
+126.2,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+126.2,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.57,68.9
+126.2,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.34,71.3
+126.2,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+126.2,dokploy-traefik,prod: traefik,0.46,40.4
+131.3,carga-ia-2,worker IA,0.03,599.0
+131.3,carga-ia-1,worker IA,201.37,655.8
+131.3,carga-lb-1,balanceador,1.0,15.2
+131.3,carga-api-2,api (réplicas),9.61,105.8
+131.3,carga-api-1,api (réplicas),8.73,110.6
+131.3,carga-redis-1,redis,2.0,7.6
+131.3,supabase_db_proctoring,postgres,8.42,194.8
+131.3,supabase_storage_proctoring,storage,0.21,92.1
+131.3,supabase_rest_proctoring,postgrest,19.88,56.8
+131.3,supabase_realtime_proctoring,realtime,2.87,210.9
+131.3,supabase_auth_proctoring,auth,0.0,13.9
+131.3,supabase_kong_proctoring,kong,4.96,184.8
+131.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+131.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.43,68.9
+131.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,69.57,84.3
+131.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+131.3,dokploy-traefik,prod: traefik,0.14,40.4
+136.4,carga-ia-2,worker IA,0.02,599.0
+136.4,carga-ia-1,worker IA,223.48,673.4
+136.4,carga-lb-1,balanceador,2.67,15.2
+136.4,carga-api-2,api (réplicas),14.75,106.1
+136.4,carga-api-1,api (réplicas),3.5,110.6
+136.4,carga-redis-1,redis,3.03,7.6
+136.4,supabase_db_proctoring,postgres,8.19,195.3
+136.4,supabase_storage_proctoring,storage,0.05,92.1
+136.4,supabase_rest_proctoring,postgrest,17.61,57.1
+136.4,supabase_realtime_proctoring,realtime,1.42,210.9
+136.4,supabase_auth_proctoring,auth,0.0,13.9
+136.4,supabase_kong_proctoring,kong,50.16,184.8
+136.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+136.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,2.5,68.9
+136.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.46,71.3
+136.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+136.4,dokploy-traefik,prod: traefik,0.4,40.7
+141.1,carga-ia-2,worker IA,0.03,599.0
+141.1,carga-ia-1,worker IA,0.02,655.8
+141.1,carga-lb-1,balanceador,0.7,15.2
+141.1,carga-api-2,api (réplicas),5.7,106.1
+141.1,carga-api-1,api (réplicas),5.39,110.7
+141.1,carga-redis-1,redis,0.88,7.6
+141.1,supabase_db_proctoring,postgres,2.61,195.4
+141.1,supabase_storage_proctoring,storage,0.0,92.1
+141.1,supabase_rest_proctoring,postgrest,3.9,57.1
+141.1,supabase_realtime_proctoring,realtime,1.2,210.9
+141.1,supabase_auth_proctoring,auth,0.0,13.9
+141.1,supabase_kong_proctoring,kong,1.31,184.8
+141.1,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+141.1,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.35,68.9
+141.1,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.49,71.3
+141.1,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,5.13,8.0
+141.1,dokploy-traefik,prod: traefik,0.1,40.5
+146.4,carga-ia-2,worker IA,0.02,599.0
+146.4,carga-ia-1,worker IA,97.7,655.7
+146.4,carga-lb-1,balanceador,0.69,15.2
+146.4,carga-api-2,api (réplicas),6.33,106.1
+146.4,carga-api-1,api (réplicas),3.68,110.7
+146.4,carga-redis-1,redis,3.18,7.6
+146.4,supabase_db_proctoring,postgres,12.84,194.9
+146.4,supabase_storage_proctoring,storage,2.05,92.1
+146.4,supabase_rest_proctoring,postgrest,1.91,57.0
+146.4,supabase_realtime_proctoring,realtime,1.57,210.9
+146.4,supabase_auth_proctoring,auth,0.0,13.9
+146.4,supabase_kong_proctoring,kong,1.8,184.8
+146.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+146.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,3.75,68.9
+146.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,1.0,71.3
+146.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+146.4,dokploy-traefik,prod: traefik,0.31,40.5
+151.3,carga-ia-2,worker IA,102.0,619.3
+151.3,carga-ia-1,worker IA,0.32,655.7
+151.3,carga-lb-1,balanceador,0.0,15.2
+151.3,carga-api-2,api (réplicas),0.54,106.1
+151.3,carga-api-1,api (réplicas),0.4,110.7
+151.3,carga-redis-1,redis,1.23,7.6
+151.3,supabase_db_proctoring,postgres,0.43,194.6
+151.3,supabase_storage_proctoring,storage,0.0,92.1
+151.3,supabase_rest_proctoring,postgrest,0.92,57.0
+151.3,supabase_realtime_proctoring,realtime,1.0,210.9
+151.3,supabase_auth_proctoring,auth,0.0,13.9
+151.3,supabase_kong_proctoring,kong,0.03,184.8
+151.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+151.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.33,68.9
+151.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.31,71.3
+151.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+151.3,dokploy-traefik,prod: traefik,0.06,40.6
+156.3,carga-ia-2,worker IA,0.05,599.0
+156.3,carga-ia-1,worker IA,0.03,655.7
+156.3,carga-lb-1,balanceador,0.91,15.2
+156.3,carga-api-2,api (réplicas),5.68,106.1
+156.3,carga-api-1,api (réplicas),5.97,110.7
+156.3,carga-redis-1,redis,1.2,7.6
+156.3,supabase_db_proctoring,postgres,16.27,194.6
+156.3,supabase_storage_proctoring,storage,12.38,92.0
+156.3,supabase_rest_proctoring,postgrest,6.31,56.8
+156.3,supabase_realtime_proctoring,realtime,0.82,210.9
+156.3,supabase_auth_proctoring,auth,0.0,13.9
+156.3,supabase_kong_proctoring,kong,4.22,184.8
+156.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+156.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.35,68.9
+156.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.31,71.3
+156.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+156.3,dokploy-traefik,prod: traefik,0.1,40.6
+161.3,carga-ia-2,worker IA,0.03,599.0
+161.3,carga-ia-1,worker IA,0.03,655.7
+161.3,carga-lb-1,balanceador,0.41,15.1
+161.3,carga-api-2,api (réplicas),54.92,106.2
+161.3,carga-api-1,api (réplicas),6.31,110.7
+161.3,carga-redis-1,redis,0.94,7.6
+161.3,supabase_db_proctoring,postgres,3.79,194.8
+161.3,supabase_storage_proctoring,storage,0.13,92.2
+161.3,supabase_rest_proctoring,postgrest,3.56,57.1
+161.3,supabase_realtime_proctoring,realtime,0.73,210.9
+161.3,supabase_auth_proctoring,auth,0.0,13.9
+161.3,supabase_kong_proctoring,kong,1.24,184.8
+161.3,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+161.3,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.37,68.9
+161.3,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,4.11,75.2
+161.3,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+161.3,dokploy-traefik,prod: traefik,0.26,40.6
+166.4,carga-ia-2,worker IA,0.02,599.0
+166.4,carga-ia-1,worker IA,0.02,655.7
+166.4,carga-lb-1,balanceador,0.57,15.1
+166.4,carga-api-2,api (réplicas),4.96,106.3
+166.4,carga-api-1,api (réplicas),6.34,110.8
+166.4,carga-redis-1,redis,1.11,7.6
+166.4,supabase_db_proctoring,postgres,9.39,194.5
+166.4,supabase_storage_proctoring,storage,0.06,92.2
+166.4,supabase_rest_proctoring,postgrest,3.42,56.8
+166.4,supabase_realtime_proctoring,realtime,1.07,210.9
+166.4,supabase_auth_proctoring,auth,0.0,13.9
+166.4,supabase_kong_proctoring,kong,1.44,184.8
+166.4,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+166.4,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.39,68.9
+166.4,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.39,71.3
+166.4,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+166.4,dokploy-traefik,prod: traefik,1.65,40.7
+171.5,carga-ia-2,worker IA,0.03,599.0
+171.5,carga-ia-1,worker IA,0.04,655.7
+171.5,carga-lb-1,balanceador,0.24,15.1
+171.5,carga-api-2,api (réplicas),5.05,106.4
+171.5,carga-api-1,api (réplicas),3.55,110.8
+171.5,carga-redis-1,redis,0.92,7.6
+171.5,supabase_db_proctoring,postgres,0.62,194.7
+171.5,supabase_storage_proctoring,storage,0.0,92.2
+171.5,supabase_rest_proctoring,postgrest,0.99,56.9
+171.5,supabase_realtime_proctoring,realtime,0.83,210.9
+171.5,supabase_auth_proctoring,auth,0.0,13.9
+171.5,supabase_kong_proctoring,kong,0.01,184.8
+171.5,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+171.5,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.37,68.9
+171.5,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.31,71.3
+171.5,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,4.7,8.0
+171.5,dokploy-traefik,prod: traefik,0.34,40.7
+176.2,carga-ia-2,worker IA,0.03,599.0
+176.2,carga-ia-1,worker IA,0.07,655.7
+176.2,carga-lb-1,balanceador,0.0,15.1
+176.2,carga-api-2,api (réplicas),1.05,106.4
+176.2,carga-api-1,api (réplicas),0.44,110.8
+176.2,carga-redis-1,redis,1.14,7.6
+176.2,supabase_db_proctoring,postgres,13.66,194.8
+176.2,supabase_storage_proctoring,storage,0.0,92.2
+176.2,supabase_rest_proctoring,postgrest,1.04,56.9
+176.2,supabase_realtime_proctoring,realtime,1.18,211.1
+176.2,supabase_auth_proctoring,auth,0.0,13.9
+176.2,supabase_kong_proctoring,kong,0.01,184.8
+176.2,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+176.2,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.86,68.9
+176.2,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,2.43,71.3
+176.2,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+176.2,dokploy-traefik,prod: traefik,0.57,40.7
+181.1,carga-ia-2,worker IA,0.09,599.0
+181.1,carga-ia-1,worker IA,0.03,655.7
+181.1,carga-lb-1,balanceador,0.0,15.1
+181.1,carga-api-2,api (réplicas),0.44,106.5
+181.1,carga-api-1,api (réplicas),0.37,110.8
+181.1,carga-redis-1,redis,1.11,7.6
+181.1,supabase_db_proctoring,postgres,0.46,195.0
+181.1,supabase_storage_proctoring,storage,0.0,92.2
+181.1,supabase_rest_proctoring,postgrest,0.81,56.9
+181.1,supabase_realtime_proctoring,realtime,12.38,210.9
+181.1,supabase_auth_proctoring,auth,0.0,13.9
+181.1,supabase_kong_proctoring,kong,0.13,184.8
+181.1,web-5gzl1w.2.7m8ihbpksi9qo2168o3beb344,prod: web,0.0,6.1
+181.1,api-m4kgbc.1.i2f3t4jbarnmwe9149vasz3pz,prod: api,0.54,68.9
+181.1,api-m4kgbc.2.m15g7zm77xytmlo8vg3ta5rbx,prod: api,0.59,71.3
+181.1,web-5gzl1w.1.mu0xecibz76uztja4zuxmje0n,prod: web,0.0,8.0
+181.1,dokploy-traefik,prod: traefik,0.0,40.7

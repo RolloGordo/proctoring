@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- $HOME\AppData\Local\uv\cache\builds-v0\.tmpJhfzfy\Scripts\python.exe
+rootdir: $REPO\tests
+plugins: anyio-4.16.0, locust-2.47.0
+collecting ... collected 25 items
+
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-01-datos0-nombre-Escribe tu nombre completo] PASSED [  4%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-02-datos1-nombre-solo puede tener letras] PASSED [  8%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-03-datos2-nombre-al menos un apellido] PASSED [ 12%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-04-datos3-correo-revisa que tenga @] PASSED [ 16%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-05-datos4-correo-revisa que tenga @] PASSED [ 20%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-06-datos5-clave-al menos 8 caracteres] PASSED [ 24%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-07-datos6-clave-al menos 8 caracteres] PASSED [ 28%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-08-datos7-clave-una letra y un n\xfamero] PASSED [ 32%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-09-datos8-confirmacion-no coinciden] PASSED [ 36%]
+caja_negra/test_caja_negra_web.py::test_registro_rechaza[CNW-10-datos9-codigo-de 6 a 12 d\xedgitos] PASSED [ 40%]
+caja_negra/test_caja_negra_web.py::test_cnw11_codigo_no_admite_letras PASSED [ 44%]
+caja_negra/test_caja_negra_web.py::test_cnw12_datos_validos_crean_la_cuenta PASSED [ 48%]
+caja_negra/test_caja_negra_web.py::test_cnw13_correo_repetido PASSED     [ 52%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-14-datos0-al menos 3 letras o n\xfameros] PASSED [ 56%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-15-datos1-Escribe el t\xedtulo] PASSED [ 60%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-16-datos2-ya pasaron] PASSED [ 64%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-17-datos3-mayor que cero] PASSED [ 68%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-18-datos4-mayor que cero] PASSED [ 72%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-19-datos5-no puede pasar de 300] PASSED [ 76%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-20-datos6-no puede pasar de 60] PASSED [ 80%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-21-datos7-desde 0] PASSED [ 84%]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-22-datos8-no puede ser mayor que la duraci\xf3n] PASSED [ 88%]
+caja_negra/test_caja_negra_web.py::test_cnw23_examen_valido_en_los_limites PASSED [ 92%]
+caja_negra/test_caja_negra_web.py::test_cnw24_mas_preguntas_de_las_que_hay PASSED [ 96%]
+caja_negra/test_caja_negra_web.py::test_cnw25_matricular_correo_inexistente PASSED [100%]
+
+============================== warnings summary ===============================
+caja_negra/test_caja_negra_web.py: 10 warnings
+  caja_negra\test_caja_negra_web.py:128: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(
+
+caja_negra/test_caja_negra_web.py::test_cnw11_codigo_no_admite_letras
+  caja_negra\test_caja_negra_web.py:152: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw11_codigo_no_admite_letras(pagina: Page, record_property: Any) -> None:
+
+caja_negra/test_caja_negra_web.py::test_cnw12_datos_validos_crean_la_cuenta
+  caja_negra\test_caja_negra_web.py:162: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw12_datos_validos_crean_la_cuenta(pagina: Page, record_property: Any) -> None:
+
+caja_negra/test_caja_negra_web.py::test_cnw13_correo_repetido
+  caja_negra\test_caja_negra_web.py:170: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw13_correo_repetido(pagina: Page, record_property: Any) -> None:
+
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-14-datos0-al menos 3 letras o n\xfameros]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-15-datos1-Escribe el t\xedtulo]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-16-datos2-ya pasaron]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-17-datos3-mayor que cero]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-18-datos4-mayor que cero]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-19-datos5-no puede pasar de 300]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-20-datos6-no puede pasar de 60]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-21-datos7-desde 0]
+caja_negra/test_caja_negra_web.py::test_examen_rechaza[CNW-22-datos8-no puede ser mayor que la duraci\xf3n]
+  caja_negra\test_caja_negra_web.py:196: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    @pytest.mark.parametrize(
+
+caja_negra/test_caja_negra_web.py::test_cnw23_examen_valido_en_los_limites
+  caja_negra\test_caja_negra_web.py:221: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw23_examen_valido_en_los_limites(pagina: Page, record_property: Any) -> None:
+
+caja_negra/test_caja_negra_web.py::test_cnw24_mas_preguntas_de_las_que_hay
+  caja_negra\test_caja_negra_web.py:232: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw24_mas_preguntas_de_las_que_hay(pagina: Page, record_property: Any) -> None:
+
+caja_negra/test_caja_negra_web.py::test_cnw25_matricular_correo_inexistente
+  caja_negra\test_caja_negra_web.py:249: PytestWarning: record_property is incompatible with junit_family 'xunit2' (use 'legacy' or 'xunit1')
+    def test_cnw25_matricular_correo_inexistente(pagina: Page, record_property: Any) -> None:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: $REPO\tests\caja_negra\corridas\BLACK-BOX-WEB\corrida-02\junit.xml -
+====================== 25 passed, 25 warnings in 49.40s =======================

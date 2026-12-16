@@ -1,0 +1,1 @@
+$REPO\tests\calidad\corridas\CODE-QUALITY\corrida-02 0

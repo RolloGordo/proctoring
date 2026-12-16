@@ -1,0 +1,22 @@
+{
+  "id": "SECURITY",
+  "tipo": "Seguridad",
+  "comando": "uv run -q --project carga --with pytest --with websockets==15.0.1 python -m pytest seguridad -v -p no:cacheprovider -o addopts= --junitxml=seguridad/corridas/SECURITY/corrida-03/junit.xml",
+  "cwd": "tests",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:16:25Z",
+  "duracion_s": 17.3,
+  "codigo_salida": 1,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {
+    "total": 41,
+    "pasan": 32,
+    "fallan": 9,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 12.34
+  }
+}

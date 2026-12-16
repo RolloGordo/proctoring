@@ -235,7 +235,7 @@ es un servicio aparte, y se crean en su panel.
 
 ### Docente
 
-Ya existe: `hfsv123456@gmail.com`, con rol `teacher`. Si no recuerdas su
+Ya existe: `<correo del docente de prueba>`, con rol `teacher`. Si no recuerdas su
 contraseña, en el panel de Supabase: **Authentication → Users**, los tres puntos
 de esa fila → **Send password recovery**, o **Reset password**.
 
@@ -244,7 +244,7 @@ de esa fila → **Send password recovery**, o **Reset password**.
 En el panel de Supabase: **Authentication → Users → Add user → Create new user**.
 
 - **Email:** uno distinto del docente. Con Gmail sirve un alias que llega a tu
-  misma bandeja, por ejemplo `hfsv123456+estudiante@gmail.com`.
+  misma bandeja, por ejemplo `<tu-correo>+estudiante@gmail.com`.
 - **Password:** la que quieras.
 - **Marca `Auto Confirm User`.** Si no, el login responde *"Falta confirmar el
   correo"* y no puedes entrar.

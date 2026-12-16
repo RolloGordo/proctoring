@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="33" time="65.759" timestamp="2026-12-14T16:08:44.241767-05:00" hostname="DESKTOP-28P7FLC"><testcase classname="humo.test_humo" name="test_hu01_web_responde[proctoring-upao.me-api.proctoring-upao.me]" time="0.863"><properties><property name="medida_proctoring-upao.me_ms" value="672" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu01_web_responde[proctoring-upao.app-api.proctoring-upao.app]" time="0.683"><properties><property name="medida_proctoring-upao.app_ms" value="669" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu01_web_responde[[alias del VPS]-[alias del VPS]]" time="0.565"><properties><property name="medida_[alias del VPS]_ms" value="551" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu02_assets[proctoring-upao.me-api.proctoring-upao.me]" time="1.758" /><testcase classname="humo.test_humo" name="test_hu02_assets[proctoring-upao.app-api.proctoring-upao.app]" time="1.765" /><testcase classname="humo.test_humo" name="test_hu03_ruta_spa[proctoring-upao.me-api.proctoring-upao.me]" time="0.832" /><testcase classname="humo.test_humo" name="test_hu03_ruta_spa[proctoring-upao.app-api.proctoring-upao.app]" time="0.842" /><testcase classname="humo.test_humo" name="test_hu04_api_salud[proctoring-upao.me-api.proctoring-upao.me]" time="0.553"><properties><property name="medida_api.proctoring-upao.me_ms" value="539" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu04_api_salud[proctoring-upao.app-api.proctoring-upao.app]" time="0.463"><properties><property name="medida_api.proctoring-upao.app_ms" value="448" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu04_api_salud[[alias del VPS]-[alias del VPS]]" time="0.559"><properties><property name="medida_[alias del VPS]_ms" value="544" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu05_cors[proctoring-upao.me-api.proctoring-upao.me]" time="0.380" /><testcase classname="humo.test_humo" name="test_hu05_cors[proctoring-upao.app-api.proctoring-upao.app]" time="0.370" /><testcase classname="humo.test_humo" name="test_hu05_cors[[alias del VPS]-[alias del VPS]]" time="0.363" /><testcase classname="humo.test_humo" name="test_hu06_protegido_sin_token[proctoring-upao.me-api.proctoring-upao.me]" time="0.369" /><testcase classname="humo.test_humo" name="test_hu06_protegido_sin_token[proctoring-upao.app-api.proctoring-upao.app]" time="0.357" /><testcase classname="humo.test_humo" name="test_hu07_certificado[proctoring-upao.me]" time="0.246"><properties><property name="medida_proctoring-upao.me_dias" value="71" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu07_certificado[api.proctoring-upao.me]" time="0.241"><properties><property name="medida_api.proctoring-upao.me_dias" value="71" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu07_certificado[proctoring-upao.app]" time="0.256"><properties><property name="medida_proctoring-upao.app_dias" value="63" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu07_certificado[api.proctoring-upao.app]" time="0.309"><properties><property name="medida_api.proctoring-upao.app_dias" value="63" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu07_certificado[[alias del VPS]]" time="0.405"><properties><property name="medida_[alias del VPS]_dias" value="60" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu07_certificado[[alias del VPS]]" time="0.239"><properties><property name="medida_[alias del VPS]_dias" value="56" /></properties></testcase><testcase classname="humo.test_humo" name="test_hu08_http_a_https_y_hsts[proctoring-upao.me-api.proctoring-upao.me]" time="0.619" /><testcase classname="humo.test_humo" name="test_hu08_http_a_https_y_hsts[proctoring-upao.app-api.proctoring-upao.app]" time="0.645" /><testcase classname="humo.test_humo" name="test_hu09_supabase_auth" time="9.954"><failure message="AssertionError: &lt;!DOCTYPE html&gt;&#10;  &lt;!--[if lt IE 7]&gt; &lt;html class=&quot;no-js ie6 oldie&quot; lang=&quot;en-US&quot;&gt; &lt;![endif]--&gt;&#10;  &lt;!--[if IE 7]&gt;    &lt;html class=&quot;no-js ie7 oldie&quot; lang=&quot;en-US&quot;&gt; &lt;![endif]--&gt;&#10;  &lt;!--[if IE 8]&gt;    &lt;html class=&quot;no-&#10;assert 526 == 200&#10; +  where 526 = &lt;Response [526 &lt;none&gt;]&gt;.status_code">clave_publicable = '[jwt omitido]'
+
+    def test_hu09_supabase_auth(clave_publicable: str) -&gt; None:
+        """HU-09 | Supabase | Auth responde (el proyecto no está pausado)."""
+        r = httpx.get(f"{SUPABASE}/auth/v1/health", headers={"apikey": clave_publicable}, timeout=20)
+&gt;       assert r.status_code == 200, r.text[:200]
+E       AssertionError: &lt;!DOCTYPE html&gt;
+E         &lt;!--[if lt IE 7]&gt; &lt;html class="no-js ie6 oldie" lang="en-US"&gt; &lt;![endif]--&gt;
+E         &lt;!--[if IE 7]&gt;    &lt;html class="no-js ie7 oldie" lang="en-US"&gt; &lt;![endif]--&gt;
+E         &lt;!--[if IE 8]&gt;    &lt;html class="no-
+E       assert 526 == 200
+E        +  where 526 = &lt;Response [526 &lt;none&gt;]&gt;.status_code
+
+humo\test_humo.py:151: AssertionError</failure></testcase><testcase classname="humo.test_humo" name="test_hu10_supabase_rest_rls" time="0.809"><failure message="assert (526 in (200, 401))&#10; +  where 526 = &lt;Response [526 &lt;none&gt;]&gt;.status_code">clave_publicable = '[jwt omitido]'
+
+    def test_hu10_supabase_rest_rls(clave_publicable: str) -&gt; None:
+        """HU-10 | Supabase | La base responde y, sin sesión, RLS no deja leer ningún evento."""
+        r = httpx.get(f"{SUPABASE}/rest/v1/events?select=id&amp;limit=1", headers={"apikey": clave_publicable}, timeout=20)
+&gt;       assert r.status_code in (200, 401) and (r.status_code == 401 or r.json() == [])
+E       assert (526 in (200, 401))
+E        +  where 526 = &lt;Response [526 &lt;none&gt;]&gt;.status_code
+
+humo\test_humo.py:157: AssertionError</failure></testcase><testcase classname="humo.test_humo" name="test_hu11_supabase_realtime" time="3.086"><failure message="AssertionError: assert 'error' == 'ok'&#10;  &#10;  - ok&#10;  + error">clave_publicable = '[jwt omitido]'
+
+    def test_hu11_supabase_realtime(clave_publicable: str) -&gt; None:
+        """HU-11 | Supabase | Realtime acepta una conexión WebSocket y la unión a un canal."""
+        import websockets
+    
+        async def unir() -&gt; str:
+            url = f"wss://uzuysjmymvtpoxfrdxnm.supabase.co/realtime/v1/websocket?apikey={clave_publicable}&amp;vsn=1.0.0"
+            async with websockets.connect(url, open_timeout=20) as ws:
+                await ws.send(json.dumps({"topic": "realtime:humo", "event": "phx_join", "payload": {"config": {}}, "ref": "1"}))
+                m = json.loads(await asyncio.wait_for(ws.recv(), 15))
+                return (m.get("payload") or {}).get("status", "")
+    
+&gt;       assert asyncio.run(unir()) == "ok"
+E       AssertionError: assert 'error' == 'ok'
+E         
+E         - ok
+E         + error
+
+humo\test_humo.py:171: AssertionError</failure></testcase><testcase classname="humo.test_humo" name="test_hu12_replicas" time="3.559" /><testcase classname="humo.test_humo" name="test_hu13_autoescalador" time="1.766" /><testcase classname="humo.test_humo" name="test_hu14_worker_ia_y_redis" time="4.075" /><testcase classname="humo.test_humo" name="test_hu15_recursos" time="3.290" /><testcase classname="humo.test_humo" name="test_hu16_puertos_cerrados" time="16.037" /><testcase classname="humo.test_humo" name="test_hu17_instalador_publicado" time="0.445"><failure message="AssertionError: assert 'v1.2.0' == 'v1.1.4'&#10;  &#10;  - v1.1.4&#10;  + v1.2.0">def test_hu17_instalador_publicado() -&gt; None:
+        """HU-17 | Distribución | La última versión publicada de la app de escritorio es la 1.1.4 y su instalador se puede descargar."""
+        rel = httpx.get("https://api.github.com/repos/RolloGordo/proctoring/releases/latest", timeout=20).json()
+&gt;       assert rel["tag_name"] == "v1.1.4"
+E       AssertionError: assert 'v1.2.0' == 'v1.1.4'
+E         
+E         - v1.1.4
+E         + v1.2.0
+
+humo\test_humo.py:224: AssertionError</failure></testcase><testcase classname="humo.test_humo" name="test_hu18_navegador_real" time="8.357"><properties><property name="evidencia" value="$REPO/tests/humo/corridas/SMOKE-PROD/corrida-02/pantallas\hu18-login-me.png" /></properties></testcase></testsuite></testsuites>

@@ -21,7 +21,19 @@ from pathlib import Path
 from typing import Any
 
 RAIZ = Path(__file__).resolve().parents[2]
-DESTINO = RAIZ / "docs" / "evidence"
+sys.path.insert(0, str(RAIZ / "tests"))
+from evidencia import dir_bateria  # noqa: E402
+
+
+def destino(ident: str) -> Path:
+    """Estas corridas son históricas: van como la primera corrida de su prueba."""
+    return dir_bateria(ident) / "corrida-01"
+
+
+def enlace(desde: str, hacia: Path) -> str:
+    import os
+
+    return Path(os.path.relpath(hacia, destino(desde))).as_posix()
 FECHA_ISO = "2026-12-02"
 
 # Hallazgo → caso de la batería SECURITY que lo comprueba hoy (tests/seguridad/test_seguridad.py).
@@ -108,7 +120,7 @@ COBERTURA = {
 
 
 def escribir(ident: str, tipo: str, titulo: str, estado: str, d: dict[str, Any], cuerpo: list[str], archivos: list[str], commit: str) -> None:
-    carpeta = DESTINO / ident
+    carpeta = destino(ident)
     run = {
         "id": ident,
         "tipo": tipo,
@@ -148,7 +160,7 @@ def escribir(ident: str, tipo: str, titulo: str, estado: str, d: dict[str, Any],
 
 def carga(ev: Path, commit: str) -> None:
     d = json.loads((ev / "carga" / "escenarios.json").read_text(encoding="utf-8"))
-    archivos = copiar(ev / "carga", DESTINO / "LOAD")
+    archivos = copiar(ev / "carga", destino("LOAD"))
     cuerpo = ["## Escenarios", ""]
     for e in d["escenarios"]:
         cuerpo += [f"### {e['nombre']}", "", e["datos_entrada"], "", e["resumen_resultados"], ""]
@@ -159,8 +171,8 @@ def carga(ev: Path, commit: str) -> None:
 def agentes(ev: Path, commit: str) -> None:
     d = json.loads((ev / "agentes" / "escenarios.json").read_text(encoding="utf-8"))
     repro: dict[str, str] = json.loads((ev / "agentes-repro" / "repro.json").read_text(encoding="utf-8"))
-    archivos = copiar(ev / "agentes", DESTINO / "EXPLORATORY-AGENTS")
-    destino_repro = DESTINO / "EXPLORATORY-AGENTS" / "repro"
+    archivos = copiar(ev / "agentes", destino("EXPLORATORY-AGENTS"))
+    destino_repro = destino("EXPLORATORY-AGENTS") / "repro"
     archivos += [f"repro/{a}" for a in copiar(ev / "agentes-repro", destino_repro)]
     cuerpo = [
         "## Hallazgos confirmados",
@@ -189,8 +201,9 @@ def agentes(ev: Path, commit: str) -> None:
         "",
         f"**{corregidos} de {total} corregidos, {mitigados} mitigados y {abiertos} sin corregir.** "
         "Cada corregido, salvo el que se indica, tiene un caso automático que falla si el hallazgo vuelve "
-        "(los SEC-xx están en [SECURITY](../SECURITY/summary.md)). Lo que queda abierto de los mitigados "
-        "está en [ADR-0012](../../adr/0012-limites-de-confiar-en-el-cliente.md).",
+        f"(los SEC-xx están en [SECURITY]({enlace('EXPLORATORY-AGENTS', dir_bateria('SECURITY') / 'README.md')})). "
+        "Lo que queda abierto de los mitigados está en "
+        f"[ADR-0012]({enlace('EXPLORATORY-AGENTS', RAIZ / 'docs' / 'adr' / '0012-limites-de-confiar-en-el-cliente.md')}).",
         "",
         "## Agentes",
         "",

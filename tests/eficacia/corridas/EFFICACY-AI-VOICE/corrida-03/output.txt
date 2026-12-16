@@ -1,0 +1,95 @@
+{
+  "workers_produccion": [
+    {
+      "imagen": "ai-worker-rrcohr:latest",
+      "AUDIO_SYNTHETIC_MODE": null,
+      "ASR_PROVIDER": "faster-whisper",
+      "ASR_LOCAL_MODEL": "small",
+      "SIMILARITY_BACKEND": "onnx-int8",
+      "SIMILARITY_ONNX_VOCAB": "es_en"
+    },
+    {
+      "imagen": "ai-worker-rrcohr:latest",
+      "AUDIO_SYNTHETIC_MODE": null,
+      "ASR_PROVIDER": "faster-whisper",
+      "ASR_LOCAL_MODEL": "small",
+      "SIMILARITY_BACKEND": "onnx-int8",
+      "SIMILARITY_ONNX_VOCAB": "es_en"
+    }
+  ],
+  "detector_voz_sintetica_activo": false,
+  "umbrales": {
+    "similitud": 0.6,
+    "voz_sintetica": 0.5
+  },
+  "modelo_similitud": {
+    "imagen": "ai-worker-rrcohr:latest",
+    "backend": "onnx-int8",
+    "vocab": "es_en"
+  },
+  "transcripciones": "faster-whisper small (asr-comparison.json, 04/11/2026)",
+  "condicion_similitud": {
+    "n": 112,
+    "vp": 10,
+    "fn": 10,
+    "fp": 0,
+    "vn": 92,
+    "accuracy": 0.9107,
+    "fpr": 0.0,
+    "sensibilidad": 0.5
+  },
+  "condicion_similitud_por_condicion_de_grabacion": {
+    "bajaylejos": {
+      "n": 16,
+      "vp": 1,
+      "fn": 3,
+      "fp": 0,
+      "vn": 12,
+      "accuracy": 0.8125,
+      "fpr": 0.0,
+      "sensibilidad": 0.25
+    },
+    "base": {
+      "n": 16,
+      "vp": 4,
+      "fn": 0,
+      "fp": 0,
+      "vn": 12,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "sensibilidad": 1.0
+    },
+    "lejos": {
+      "n": 16,
+      "vp": 4,
+      "fn": 0,
+      "fp": 0,
+      "vn": 12,
+      "accuracy": 1.0,
+      "fpr": 0.0,
+      "sensibilidad": 1.0
+    },
+    "ruido": {
+      "n": 16,
+      "vp": 1,
+      "fn": 3,
+      "fp": 0,
+      "vn": 12,
+      "accuracy": 0.8125,
+      "fpr": 0.0,
+      "sensibilidad": 0.25
+    },
+    "voz baja": {
+      "n": 16,
+      "vp": 0,
+      "fn": 4,
+      "fp": 0,
+      "vn": 12,
+      "accuracy": 0.75,
+      "fpr": 0.0,
+      "sensibilidad": 0.0
+    }
+  },
+  "alertas_consulta_ia_posibles_en_produccion": 0,
+  "lecturas_del_enunciado": 20
+}

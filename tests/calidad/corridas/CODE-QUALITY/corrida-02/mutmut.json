@@ -1,0 +1,63 @@
+{
+ "version": "3.3.1",
+ "primera_corrida": {
+  "total": 234,
+  "killed": 224,
+  "survived": 10,
+  "otros": 0
+ },
+ "total": {
+  "total": 234,
+  "killed": 229,
+  "survived": 5,
+  "otros": 0
+ },
+ "por_archivo": {
+  "domain/grading.py": {
+   "total": 117,
+   "killed": 116,
+   "survived": 1,
+   "otros": 0
+  },
+  "domain/question_bank.py": {
+   "total": 46,
+   "killed": 42,
+   "survived": 4,
+   "otros": 0
+  },
+  "domain/risk.py": {
+   "total": 55,
+   "killed": 55,
+   "survived": 0,
+   "otros": 0
+  },
+  "domain/severity.py": {
+   "total": 16,
+   "killed": 16,
+   "survived": 0,
+   "otros": 0
+  }
+ },
+ "sobrevivientes_explicados": [
+  {
+   "mutante": "_semilla: int.from_bytes(..., 'big') → sin 'big'",
+   "explicacion": "Equivalente: desde Python 3.11 el orden de bytes por defecto ya es 'big'. Ningún comportamiento cambia."
+  },
+  {
+   "mutante": "_semilla: digest()[:8] → [:9]",
+   "explicacion": "Cambia la semilla pero sigue siendo estable y distinta por matrícula: los estudiantes recibirían otro sorteo igual de válido. Solo lo mataría fijar el orden exacto esperado, lo que haría frágil la prueba."
+  },
+  {
+   "mutante": "draw_questions: 0 < pool_size < len → <= len",
+   "explicacion": "Equivalente: con pool igual al total, sortear todas y reordenarlas da el mismo resultado que no sortear."
+  },
+  {
+   "mutante": "draw_questions: reordenar tras el pool sin desempate por id",
+   "explicacion": "Hueco menor: con posiciones repetidas (dos bancos), tras recortar el pool el desempate quedaría en el orden del sorteo en vez del id. Sigue siendo determinista; se anota para una prueba futura."
+  },
+  {
+   "mutante": "_is_correct: return False final → return True",
+   "explicacion": "Equivalente en la práctica: esa línea es inalcanzable (el único tipo sin regla, desarrollo, se desvía antes en grade_answer)."
+  }
+ ]
+}

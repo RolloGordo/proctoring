@@ -1,0 +1,15 @@
+{
+  "id": "LIGHTHOUSE",
+  "tipo": "Rendimiento de la web",
+  "comando": "bash lighthouse.sh corridas/LIGHTHOUSE/corrida-03",
+  "cwd": "tests/web",
+  "requiere": "acceso a internet (producción, solo lectura) y Chrome",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:15:43Z",
+  "duracion_s": 146.3,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}

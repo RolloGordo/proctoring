@@ -272,3 +272,8 @@ Una tarea está terminada cuando cumple **todo** esto:
 - No integrarse con Blackboard/Canvas (se importa QTI, nada más).
 - No mezclar lógica de negocio en routers ni en adaptadores.
 - No subir secretos, datasets pesados ni modelos al repo.
+
+## Licencia
+
+- Código: [MIT](LICENSE).
+- Datos, resultados de pruebas y documentación propios: [CC BY 4.0](LICENSE-DATA.md).

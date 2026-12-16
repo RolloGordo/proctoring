@@ -1,26 +1,25 @@
 """Métricas de calidad del código de la API: cobertura del dominio, complejidad y mutación.
 
-    python tests/calidad/metricas_codigo.py [pruebas-out/mutmut.json]
+    python tests/calidad/metricas_codigo.py --salida <carpeta> [--mutmut pruebas-out/mutmut.json]
 
 - **Cobertura del dominio** (ramas incluidas) con toda la suite de la API: pytest-cov.
 - **Complejidad ciclomática** de todo `services/api/src` (McCabe, 1976): radon.
 - **Mutación** del dominio: mutmut es lento (horas), así que se lee la corrida guardada si se pasa.
 
-Deja todo en docs/evidence/CODE-QUALITY con su summary.md; ninguna cifra se escribe a mano.
+Deja los archivos de las herramientas y `report.md` en la carpeta de la corrida; ninguna cifra se
+escribe a mano. Lo corre `python tests/evidencia.py CODE-QUALITY`.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
-import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 API = RAIZ / "services" / "api"
-SALIDA = RAIZ / "docs" / "evidence" / "CODE-QUALITY"
 RANGOS = [(5, "A"), (10, "B"), (20, "C"), (30, "D"), (40, "E")]
 
 
@@ -34,9 +33,12 @@ def rango(cc: float) -> str:
 
 
 def main() -> int:
-    if SALIDA.exists():
-        shutil.rmtree(SALIDA)
-    SALIDA.mkdir(parents=True)
+    a = argparse.ArgumentParser()
+    a.add_argument("--salida", required=True)
+    a.add_argument("--mutmut", default=str(RAIZ / "pruebas-out" / "mutmut.json"))
+    args = a.parse_args()
+    SALIDA = Path(args.salida).resolve()
+    SALIDA.mkdir(parents=True, exist_ok=True)
     cov = SALIDA / "coverage-domain.json"
     c1 = correr(f'uv run -q --with pytest-cov pytest -q -p no:cacheprovider --cov=proctoring_api.domain --cov-branch '
                 f'--cov-report=json:"{cov}" --cov-report=term', SALIDA / "coverage-output.txt")
@@ -60,36 +62,26 @@ def main() -> int:
         f"{'Cumple' if rango(media) == 'A' else 'No cumple'} |",
     ]
     mutacion = []
-    if len(sys.argv) > 1 and Path(sys.argv[1]).exists():
-        shutil.copy2(sys.argv[1], SALIDA / "mutmut.json")
-        m = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["total"]
+    if Path(args.mutmut).exists():
+        shutil.copy2(args.mutmut, SALIDA / "mutmut.json")
+        m = json.loads(Path(args.mutmut).read_text(encoding="utf-8"))["total"]
         puntaje = 100 * m["killed"] / m["total"]
         filas.append(f"| Puntaje de mutación del dominio (mutmut, corrida del 27/11) | {puntaje:.1f} % ({m['killed']}/{m['total']}) | "
                      f"≥ 90 % | {'Cumple' if puntaje >= 90 else 'No cumple'} |")
         mutacion = ["", "La mutación se corrió el 27/11/2026 (mutmut 3.3.1, horas de cómputo); `mutmut.json` explica cada mutante "
                     "que sobrevive."]
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
-    ahora = datetime.now(UTC).isoformat(timespec="seconds")
-    (SALIDA / "run.json").write_text(json.dumps({
-        "id": "CODE-QUALITY", "tipo": "Calidad del código", "fecha": ahora, "commit": commit,
-        "titulo": "Cobertura del dominio, complejidad ciclomática y mutación de la API",
-        "comando": "python tests/calidad/metricas_codigo.py pruebas-out/mutmut.json", "codigo": "tests/calidad/metricas_codigo.py",
-        "estado": "medición completa" if c1 == 0 else f"la suite terminó con código {c1}",
-        "cobertura": "El código de la API: toda su suite de pruebas para la cobertura del dominio y el análisis estático para la complejidad.",
-    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     texto = [
         "# CODE-QUALITY — Cobertura del dominio, complejidad ciclomática y mutación de la API", "",
-        f"- **Fecha:** {ahora} · commit `{commit}`",
         "- **Qué cubre:** el código de la API (services/api): toda su suite para la cobertura del dominio y el análisis estático "
         "para la complejidad.",
         "- **Código:** tests/calidad/metricas_codigo.py",
-        "- **Comando:** `python tests/calidad/metricas_codigo.py pruebas-out/mutmut.json`", "",
+        "",
         "## Resultados", "", *filas, *mutacion, "",
         "## Funciones más complejas", "", "| Función | Complejidad | Rango |", "|---|---:|---|",
         *[f"| `{b.get('classname', '') + '.' if b.get('classname') else ''}{b['name']}` | {b['complexity']} | {b['rank']} |" for b in peores],
-        "", "## Archivos", "", *[f"- `{p.name}`" for p in sorted(SALIDA.iterdir())], "",
+        "",
     ]
-    (SALIDA / "summary.md").write_text("\n".join(texto), encoding="utf-8")
+    (SALIDA / "report.md").write_text("\n".join(texto), encoding="utf-8")
     print(SALIDA, c1)
     return c1
 

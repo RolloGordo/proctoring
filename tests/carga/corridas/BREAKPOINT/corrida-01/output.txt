@@ -1,0 +1,91 @@
+ Container carga-redis-1 Running 
+ Container carga-api-1 Running 
+ Container carga-api-2 Running 
+ Container carga-lb-1 Running 
+ Container carga-redis-1 Waiting 
+ Container carga-redis-1 Healthy 
+Creando 4 docentes y 240 estudiantes en Auth local…
+  examen 1/4: f5856528-78c4-4a01-b7c9-913171905905 · código TWG2N8
+  examen 2/4: cb95266e-4b83-4a1e-9d5f-8d50900eb58e · código WKCJWN
+  examen 3/4: 0144a3ff-2464-428b-a60b-637237791661 · código 25QGRS
+  examen 4/4: 9c7f141b-90b5-4aad-b1bd-1235cc2754ae · código T9KWNV
+Listo: 4 exámenes, 240 estudiantes -> .datos/escenario.json
+[2026-12-14 23:21:24,687] vmi3744408/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-14 23:21:24,827] vmi3744408/INFO/locust.runners: vmi3744408_c9a776d1d1d64f86849ff50934f92447 (index 0) reported as ready. 1 workers connected.
+[2026-12-14 23:21:24,828] vmi3744408/INFO/locust.runners: vmi3744408_d556a65a093e4a6ba5a6cfd048f1e0f3 (index 1) reported as ready. 2 workers connected.
+[2026-12-14 23:21:24,829] vmi3744408/INFO/locust.runners: vmi3744408_15ebec4eb4554973b7caed451647d806 (index 2) reported as ready. 3 workers connected.
+[2026-12-14 23:21:25,807] vmi3744408/INFO/locust.main: Run time limit set to 314 seconds
+[2026-12-14 23:21:25,808] vmi3744408/INFO/locust.runners: Sending spawn jobs of 244 users at 50.00 spawn rate to 3 ready workers
+[2026-12-14 23:21:30,088] vmi3744408/INFO/locust.runners: All users spawned: {"Docente": 4, "Estudiante": 240} (244 total users)
+[2026-12-14 23:26:39,808] vmi3744408/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-14 23:26:39,812] vmi3744408/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-14 23:26:39,812] vmi3744408/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-14 23:26:39,814] vmi3744408/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-14 23:26:39,905] vmi3744408/INFO/locust.main: Shutting down (exit code 0)
+Presupuestos cumplidos.
+[2026-12-14 23:26:39,907] vmi3744408/INFO/locust.runners: Worker 'vmi3744408_d556a65a093e4a6ba5a6cfd048f1e0f3' (index 1) quit. 0 workers ready.
+[2026-12-14 23:26:39,907] vmi3744408/INFO/locust.main: Shutting down (exit code 0)
+Presupuestos cumplidos.
+[2026-12-14 23:26:39,908] vmi3744408/INFO/locust.runners: Worker 'vmi3744408_c9a776d1d1d64f86849ff50934f92447' (index 0) quit. 0 workers ready.
+[2026-12-14 23:26:39,935] vmi3744408/INFO/locust.main: Shutting down (exit code 0)
+Presupuestos cumplidos.
+[2026-12-14 23:26:39,935] vmi3744408/INFO/locust.runners: Worker 'vmi3744408_15ebec4eb4554973b7caed451647d806' (index 2) quit. 0 workers ready.
+[2026-12-14 23:26:39,935] vmi3744408/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-14 23:26:40,928] vmi3744408/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     docente: admitir                                                                 196   43(21.94%) |    130       6    1738     81 |    0.62        0.14
+GET      docente: alertas                                                                 234     0(0.00%) |     88      19    1565     52 |    0.75        0.00
+GET      docente: sala de espera                                                          234     0(0.00%) |    205      46    3122     92 |    0.75        0.00
+POST     entrega                                                                          240  160(66.67%) |    118      20     885     60 |    0.76        0.51
+PUT      examen: guardar respuestas                                                      2428   162(6.67%) |    327      32    3170    170 |    7.74        0.52
+GET      examen: mi estado                                                                174     0(0.00%) |    110      18    1312     44 |    0.55        0.00
+GET      examen: preguntas                                                                240     0(0.00%) |    447      94    2046    200 |    0.76        0.00
+POST     examen: señal de supervisión                                                     856     0(0.00%) |    166      24    2383     86 |    2.73        0.00
+POST     ingreso: código                                                                  240     0(0.00%) |   2345     722    4281   2600 |    0.76        0.00
+POST     ingreso: matrícula                                                               240     0(0.00%) |   2829     754    4188   2900 |    0.76        0.00
+GET      sala de espera: mi estado                                                        901     0(0.00%) |    492      17    3178    110 |    2.87        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5983   365(6.10%) |    480       6    4281    150 |   19.06        1.16
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     docente: admitir                                                                       81     95    130    160    270    500    700   1100   1700   1700   1700    196
+GET      docente: alertas                                                                       52     67     77     91    140    250    570    640   1600   1600   1600    234
+GET      docente: sala de espera                                                                92    120    150    180    310    810   1200   2600   3100   3100   3100    234
+POST     entrega                                                                                60    140    180    200    260    360    460    650    890    890    890    240
+PUT      examen: guardar respuestas                                                            170    220    290    340    770   1300   1900   2300   3000   3200   3200   2428
+GET      examen: mi estado                                                                      44     57     88     99    280    490    850   1100   1300   1300   1300    174
+GET      examen: preguntas                                                                     200    350    550    800   1300   1500   2000   2000   2000   2000   2000    240
+POST     examen: señal de supervisión                                                           86    120    150    180    340    670    980   1400   2400   2400   2400    856
+POST     ingreso: código                                                                      2600   2900   2900   3000   3300   3500   3700   3700   4300   4300   4300    240
+POST     ingreso: matrícula                                                                   2900   3100   3100   3300   3500   3700   3900   4100   4200   4200   4200    240
+GET      sala de espera: mi estado                                                             110    320    650   1100   1800   2000   2200   2400   3200   3200   3200    901
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            150    220    350    550   1700   2600   3100   3300   3900   4300   4300   5983
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+43                 POST docente: admitir: HTTPError('429 Client Error: Too Many Requests for url: docente: admitir')   
+160                POST entrega: HTTPError('400 Client Error: Bad Request for url: entrega')                           
+162                PUT examen: guardar respuestas: HTTPError('403 Client Error: Forbidden for url: examen: guardar respuestas')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+PRESUPUESTO ROTO: errores 6.10% > 1%; p95 de «docente: sala de espera» 810 ms > 500 ms; p95 de «ingreso: código» 3500 ms > 500 ms; p95 de «ingreso: matrícula» 3700 ms > 500 ms; p95 de «sala de espera: mi estado» 2000 ms > 500 ms; p95 de «examen: preguntas» 1500 ms > 500 ms; p95 de «examen: señal de supervisión» 670 ms > 500 ms; p95 de «examen: guardar respuestas» 1300 ms > 500 ms
+grupo            CPU media %  CPU máx %  máx por contenedor %  mem máx MiB
+api (réplicas)            79        201                   111          114
+auth                       1         19                    19           20
+balanceador                3         35                    35           19
+kong                      20         81                    81          188
+postgres                  24         54                    54          190
+postgrest                 36         96                    96           63
+prod: api                  6         73                    73           79
+prod: traefik              1         10                    10           45
+prod: web                  0          7                     7           10
+realtime                   2         15                    15          210
+redis                      4         21                    21           11
+storage                    1         41                    41           89
+worker IA                 11        169                   130          502
+[quiebre] 240 estudiantes: {'peticiones': 5983, 'fallos': 365, 'tasa_error': 0.06100618418853418, 'mediana_ms': 150.0, 'p95_ms': 2600.0, 'p99_ms': 3300.0, 'rps': 19.06390417755328, 'replicas_min': 2, 'replicas_max': 2, 'cpu_media_max': 92.3, 'subidas': 0}

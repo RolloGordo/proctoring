@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="15" failures="0" skipped="0" tests="15" time="8.032" timestamp="2026-12-14T22:16:29.940815+01:00" hostname="vmi3744408"><testcase classname="e2e.test_e2e_web" name="test_e2e01_docente_inicia_sesion" time="1.163"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e02_docente_crea_examen" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e03_docente_agrega_preguntas" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e03b_resumen_se_actualiza" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e04_estudiante_entra_con_codigo" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e05_consentimiento" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e06_docente_admite_en_vivo" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e07_rinde_y_guarda" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e08_sin_rostro_genera_senal" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e09_docente_ve_alertas" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e10_entrega" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e11_docente_revisa_y_decide" time="0.000"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e12_estudiante_no_entra_al_panel_docente" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e13_tema_oscuro_persiste" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase><testcase classname="e2e.test_e2e_web" name="test_e2e14_cerrar_sesion" time="0.001"><error message="failed on setup with &quot;playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell&#10;╔════════════════════════════════════════════════════════════╗&#10;║ Looks like Playwright was just installed or updated.       ║&#10;║ Please run the following command to download new browsers: ║&#10;║                                                            ║&#10;[+4 more lines; full report in element text]">@pytest.fixture(scope="module")
+    def navegador() -&gt; Browser:
+        with sync_playwright() as pw:
+&gt;           b = pw.chromium.launch(
+                args=["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"]
+            )
+
+e2e/test_e2e_web.py:56: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/sync_api/_generated.py:4193: in launch
+    self._sync(
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:394: in finish
+    raise e from None
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/utils/zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/browser_type.py:166: in launch
+    await self._channel.launch(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+awaitable = &lt;Future finished exception=Error("Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shel...right Team                                         ║\n╚════════════════════════════════════════════════════════════╝")&gt;
+mapper = &lt;function BrowserTypeChannel.launch.&lt;locals&gt;.&lt;lambda&gt; at 0x7f54fea94f40&gt;
+
+    async def _mapped(awaitable: Awaitable[Any], mapper: Callable[[Any], Any]) -&gt; Any:
+        # Python: the result of a channel call, mapped by the generated channel method.
+&gt;       return mapper(await awaitable)
+                      ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.Error: BrowserType.launch: Executable doesn't exist at $HOME/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell
+E       ╔════════════════════════════════════════════════════════════╗
+E       ║ Looks like Playwright was just installed or updated.       ║
+E       ║ Please run the following command to download new browsers: ║
+E       ║                                                            ║
+E       ║     playwright install                                     ║
+E       ║                                                            ║
+E       ║ &lt;3 Playwright Team                                         ║
+E       ╚════════════════════════════════════════════════════════════╝
+
+../../.cache/uv/archive-v0/YkFGpq02-GpAFMok/lib/python3.12/site-packages/playwright/_impl/channel_owner.py:410: Error</error></testcase></testsuite></testsuites>

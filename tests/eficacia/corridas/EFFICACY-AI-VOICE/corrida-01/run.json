@@ -1,0 +1,15 @@
+{
+  "id": "EFFICACY-AI-VOICE",
+  "tipo": "Eficacia de detección",
+  "comando": "python voz.py --salida corridas/EFFICACY-AI-VOICE/corrida-01",
+  "cwd": "tests/eficacia",
+  "requiere": "acceso SSH al VPS (lee la configuración de los workers y usa su imagen)",
+  "commit": "96180b0",
+  "rama": "fix/EN-041-observaciones-finales",
+  "fecha": "2026-12-16T07:48:10Z",
+  "duracion_s": 17.0,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}

@@ -1,0 +1,22 @@
+{
+  "id": "E2E-WEB",
+  "tipo": "Extremo a extremo",
+  "comando": "uv run -q --project carga --with pytest --with playwright python -m pytest e2e/test_e2e_web.py -v -p no:cacheprovider -o addopts= --junitxml=e2e/corridas/E2E-WEB/corrida-05/junit.xml",
+  "cwd": "tests",
+  "requiere": "entorno aislado (tests/carga/README.md): Supabase local, réplicas de la API, Redis y workers de IA y la web de carga (tests/carga/video/web-local.sh)",
+  "commit": "99c8cb4",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:33:22Z",
+  "duracion_s": 59.4,
+  "codigo_salida": 1,
+  "python": "3.12.3",
+  "sistema": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+  "totales": {
+    "total": 15,
+    "pasan": 13,
+    "fallan": 2,
+    "errores": 0,
+    "omitidas": 0,
+    "segundos": 57.08
+  }
+}

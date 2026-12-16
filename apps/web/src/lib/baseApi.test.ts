@@ -19,7 +19,7 @@ describe('baseApi', () => {
   })
 
   it('un dominio que no está en la lista usa la de por defecto', () => {
-    expect(baseApi('https://api.proctoring-upao.app', MAPA, 'web.86-48-18-81.sslip.io')).toBe(
+    expect(baseApi('https://api.proctoring-upao.app', MAPA, 'web.otro-dominio.test')).toBe(
       'https://api.proctoring-upao.app'
     )
   })

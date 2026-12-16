@@ -1,0 +1,21 @@
+Unable to find image 'grafana/k6:0.57.0' locally
+0.57.0: Pulling from grafana/k6
+66a3d608f3fa: Pulling fs layer
+f073781953be: Pulling fs layer
+f860ff442d92: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Waiting
+f073781953be: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+66a3d608f3fa: Verifying Checksum
+66a3d608f3fa: Download complete
+f860ff442d92: Verifying Checksum
+f860ff442d92: Download complete
+66a3d608f3fa: Pull complete
+f073781953be: Pull complete
+f860ff442d92: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:70af91f86cd8e142e0544a4edaf79835a80033f71974b92edd5ac36fd4442a7b
+Status: Downloaded newer image for grafana/k6:0.57.0
+time="2026-12-14T21:19:46Z" level=error msg="thresholds on metrics 'http_req_duration{scenario:api}, http_req_duration{scenario:visitantes}, pagina_completa' have been crossed"

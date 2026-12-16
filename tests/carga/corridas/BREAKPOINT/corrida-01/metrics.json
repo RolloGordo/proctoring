@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-14T22:26:44+00:00",
+  "criterio_caida": {
+    "errores": 0.05,
+    "p95_ms": 15000
+  },
+  "pasos": [
+    {
+      "estudiantes": 240,
+      "usuarios": 244,
+      "segundos": 321,
+      "cae": true,
+      "peticiones": 5983,
+      "fallos": 365,
+      "tasa_error": 0.06100618418853418,
+      "mediana_ms": 150.0,
+      "p95_ms": 2600.0,
+      "p99_ms": 3300.0,
+      "rps": 19.06390417755328,
+      "replicas_min": 2,
+      "replicas_max": 2,
+      "cpu_media_max": 92.3,
+      "subidas": 0
+    }
+  ],
+  "cae_en": 240
+}

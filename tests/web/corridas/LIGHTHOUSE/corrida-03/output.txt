@@ -1,0 +1,8 @@
+portada desktop listo
+portada mobile listo
+login desktop listo
+login mobile listo
+registro desktop listo
+registro mobile listo
+privacidad desktop listo
+privacidad mobile listo

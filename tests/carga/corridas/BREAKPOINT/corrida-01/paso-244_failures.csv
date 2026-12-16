@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,docente: admitir,HTTPError('429 Client Error: Too Many Requests for url: docente: admitir'),43,2026-12-14T22:22:19Z,2026-12-14T22:22:35Z
+POST,entrega,HTTPError('400 Client Error: Bad Request for url: entrega'),160,2026-12-14T22:24:34Z,2026-12-14T22:25:40Z
+PUT,examen: guardar respuestas,HTTPError('403 Client Error: Forbidden for url: examen: guardar respuestas'),162,2026-12-14T22:24:34Z,2026-12-14T22:25:26Z

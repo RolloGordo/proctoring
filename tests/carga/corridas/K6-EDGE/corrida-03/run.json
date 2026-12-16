@@ -1,0 +1,15 @@
+{
+  "id": "K6-EDGE",
+  "tipo": "Carga sobre producción (solo lectura)",
+  "comando": "bash borde_remoto.sh ../corridas/K6-EDGE/corrida-03",
+  "cwd": "tests/carga/k6",
+  "requiere": "acceso SSH al VPS (k6 corre allí en Docker)",
+  "commit": "3a59a3a",
+  "rama": "test/EN-040-corridas-y-logs",
+  "fecha": "2026-12-14T21:24:00Z",
+  "duracion_s": 246.2,
+  "codigo_salida": 0,
+  "python": "3.11.9",
+  "sistema": "Windows-10-10.0.26300-SP0",
+  "totales": {}
+}
